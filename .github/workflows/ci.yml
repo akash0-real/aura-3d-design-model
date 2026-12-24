@@ -1,0 +1,51 @@
+name: Dataset & Notebook CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Build & Validate AURA-3D Dataset
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python syntax
+        run: python3 -m py_compile *.py
+
+      - name: Rebuild dataset and preview gallery
+        run: python3 build_dataset.py
+
+      - name: Validate JSONL schema, HTML completeness, and token budget
+        run: python3 validate_dataset.py
+
+      - name: Validate Colab notebook JSON
+        run: |
+          python3 -c '
+          import json
+          nb = json.load(open("train_and_export_gguf.ipynb"))
+          assert nb.get("nbformat") == 4, "Invalid nbformat"
+          assert len(nb.get("cells", [])) >= 8, "Unexpected cell count"
+          print(f"[OK] Notebook valid with {len(nb[\"cells\"])} cells")
+          '
+
+      - name: Upload validated dataset artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: aura-3d-dataset
+          path: |
+            data/train.jsonl
+            data/val.jsonl
+            train_and_export_gguf.ipynb
+          retention-days: 30
