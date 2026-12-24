@@ -45,17 +45,13 @@ def check_file(path: Path) -> list[dict]:
         user_msg = msgs[1]["content"]
         asst = msgs[2]["content"]
 
-        m_mode = re.match(r"^\[MODE: (PROFESSIONAL|CRAZY)\]", user_msg)
-        if not m_mode:
-            raise ValueError(f"{path.name}:{idx} missing [MODE: PROFESSIONAL|CRAZY]")
-        mode = m_mode.group(1)
+        if len(user_msg.strip()) < 20:
+            raise ValueError(f"{path.name}:{idx} user prompt too short")
 
-        m_src = re.search(r"SOURCE:\s*url=(\S+)\s+domain=(\S+)\s+mode=(\S+)", asst)
+        m_src = re.search(r"SOURCE:\s*url=(\S+)\s+domain=(\S+)\s+mode=(PROFESSIONAL|CRAZY)", asst)
         if not m_src:
             raise ValueError(f"{path.name}:{idx} missing real-website SOURCE provenance header")
-        url, domain, src_mode = m_src.groups()
-        if src_mode != mode:
-            raise ValueError(f"{path.name}:{idx} mode mismatch: {mode} vs {src_mode}")
+        url, domain, mode = m_src.groups()
 
         est_tokens = int(sum(len(m["content"]) for m in msgs) / 3.4)
         if est_tokens > MAX_EST_TOKENS:

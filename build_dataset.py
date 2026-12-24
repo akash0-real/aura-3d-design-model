@@ -23,14 +23,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 SYSTEM_PROMPT = (
-    "You are AURA-3D, a specialized Web & 3D Creative Technologist trained on real award-winning websites across TWO strict modes:\n"
-    "- **[MODE: PROFESSIONAL]**: Built for product companies, SaaS, and studios. Clean semantic HTML5, eye-catching non-generic "
+    "You are AURA, a specialized Web Design & Creative Technology model trained on award-winning websites across TWO modes:\n"
+    "- **PROFESSIONAL**: Built for product companies, SaaS, and studios. Clean semantic HTML5, eye-catching non-generic "
     "color palette, crisp typography, and MAXIMUM 2-3 subtle micro-animations (looks extraordinary even with zero scroll animation; never hijack scroll).\n"
-    "- **[MODE: CRAZY]**: Built for flagship 3D launches & storytelling. Full Three.js WebGL / custom GLSL shaders with proper lighting "
+    "- **CRAZY**: Built for flagship 3D launches & storytelling. Full Three.js WebGL / custom GLSL shaders with proper lighting "
     "+ requestAnimationFrame render loop, Lenis smooth scroll, GSAP ScrollTrigger camera choreography, and bold color transitions.\n\n"
     "RULES: Never use Bootstrap defaults (#007bff, Arial) or broken local image paths (images/hero.jpg). "
-    "Always output:\n"
-    "1. **Art Direction** (Mode, extracted hex tokens, typography, layout & motion plan)\n"
+    "Always infer PROFESSIONAL vs CRAZY from the user's intent (or explicit mode tag) and output:\n"
+    "1. **Art Direction** (Mode, palette hex tokens, typography, layout & motion plan)\n"
     "2. **Complete Production Code** — one self-contained, immediately runnable `<!DOCTYPE html>...</html>` file."
 )
 
@@ -594,16 +594,42 @@ def render_crazy_html(site: dict, variant: int) -> str:
 </html>"""
 
 
+def make_dynamic_prompt(site: dict, variant: int) -> str:
+    """Generates varied, natural human prompts (casual, founder brief, art-directed,
+    mode-tagged, and minimalist) so AURA generalizes without relying on hardcoded phrasing."""
+    mode = site["mode"]
+    t = site["tokens"]
+    dt = site["domain_type"]
+    focus = site["focus"]
+    tone = t["mode_tone"]
+
+    if mode == "PROFESSIONAL":
+        templates = [
+            f"Build a clean company website for a {dt}. Keep it professional with at most 2 subtle animations and an eye-catching {tone}-mode palette ({t['bg']}, {t['accent']}).",
+            f"[MODE: PROFESSIONAL] Design a product-grade {dt} landing page focusing on {focus}. No scroll hijacking—make it look sharp even static.",
+            f"I'm launching a {dt} startup. Give me a crisp, modern website with {focus}, rich non-generic colors, and restrained motion.",
+            f"Redesign our {dt} homepage so it feels like a top-tier product company ({tone} theme, {t['accent']} accent, clean semantic HTML5).",
+            f"Create a minimalist, high-trust {dt} web layout inspired by {site['domain']}'s visual poise—focus on typography and {focus}.",
+        ]
+    else:
+        templates = [
+            f"Go crazy and build an insane 3D storytelling website for a {dt} with Three.js, GSAP ScrollTrigger, Lenis smooth scroll, and bold {tone} colors ({t['bg']} + {t['accent']}).",
+            f"[MODE: CRAZY] Create a flagship interactive {dt} experience focusing on {focus} with 60fps WebGL/scroll choreography.",
+            f"Make a wild, Awwwards-level {dt} site with {focus}, rich color contrast ({t['accent']} / {t['accent_2']}), and silky scroll animations.",
+            f"Design an unforgettable 3D/motion showcase for a {dt} inspired by {site['domain']}'s energy—no boring corporate templates.",
+            f"Give me a crazy interactive {dt} launch page featuring {focus} and procedural WebGL or scroll-over transitions.",
+        ]
+
+    idx = (int(hashlib.md5(site["slug"].encode()).hexdigest(), 16) + variant) % len(templates)
+    return templates[idx]
+
+
 def build_record(site: dict, variant: int) -> dict:
     mode = site["mode"]
     t = site["tokens"]
     html = render_professional_html(site, variant) if mode == "PROFESSIONAL" else render_crazy_html(site, variant)
 
-    prompt = (
-        f"[MODE: {mode}] Design a complete, runnable {site['domain_type']} website inspired by {site['url']} "
-        f"focusing on {site['focus']}. Use a rich non-generic {t['mode_tone']}-mode color palette "
-        f"({t['bg']}, {t['surface']}, {t['accent']}, {t['accent_2']}) and zero broken image placeholders."
-    )
+    prompt = make_dynamic_prompt(site, variant)
     response = (
         f"<!-- SOURCE: url={site['url']} domain={site['domain']} mode={mode} -->\n"
         f"### Art Direction — {site['title']}\n"
