@@ -1,0 +1,57 @@
+[
+  {
+    "ts": "2026-12-24T20:12:19.520730+00:00",
+    "slug": "meridian_robotics_1988",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Meta-training leakage in UI copy (found `extracted tone`)",
+      "Meta-training leakage in UI copy (found `real extracted`)",
+      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)"
+    ],
+    "last_will": "LAST WILL:\n- **Never use `extracted tone` or `real extracted` in UI copy** — be explicit.\n- **Always validate GSAP count**: for PROFESSIONAL, output exactly 2-3 purposeful animations (hero + cards + CTA).\n- **Prove responsiveness**: Use real mobile/tablet breakpoints and hover transforms with tangible elevation."
+  },
+  {
+    "ts": "2026-12-24T20:15:20.945971+00:00",
+    "slug": "vektor_sound_3341",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)",
+      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)",
+      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
+    ],
+    "last_will": "LAST WILL:\n- **Zero Generic Boilerplate:** No `normalize.css` or generic color defaults (#000, #fff). Start clean with real semantic HTML5.\n- **Procedural GSAP Calendar:** Don't reuse the same timeline variable (t1) across multiple sections. Create a new t1 for each scroll trigger.\n- **Tactile Linked Chemistry:** Ensure all interactive elements (buttons, links, cards) have distinct :hover and :active states with smooth transitions."
+  },
+  {
+    "ts": "2026-12-24T20:17:42.239496+00:00",
+    "slug": "zestia_foundry_6008",
+    "mode": "PROFESSIONAL",
+    "score": 80.8,
+    "vetoes": [],
+    "last_will": "LAST WILL:\n\n- **ABSTAIN from generic color tokens** (#fff, #000). Infer real hex values directly from the design.\n- **Never use broken local image paths** (images/hero.jpg). Source images directly from public URLs.\n- **FAIL FAST on 48-hour timeline** by focusing on high-impact technical wins:\n  - Bump score to 95/100 with crisp typography, semantic HTML5, and isolated CSS modules.\n  - Deploy immediately to vercel.com and share live URL for validation."
+  },
+  {
+    "ts": "2026-12-24T20:21:09.951647+00:00",
+    "slug": "meridian_foundry_6833",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Meta-training leakage in UI copy (found `real extracted`)",
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)",
+      "Unexpected closing tag </main>",
+      "Uses ScrollTrigger without `gsap.registerPlugin(ScrollTrigger)`"
+    ],
+    "last_will": "LAST WILL:\n- **Zero meta-copy:** Never use `real extracted` or scroll trigger hacks.\n- **Full scrollable site:** Must include exactly 4 nested `<section>` blocks.\n- **Procedural rhythm:** Alternate light and dark surfaces and smooth transitions.\n\nWinning plan:\n1. **Semantic architecture:** Crisp, high-contrast light vs dark mode with isolated surface color (#f86b50 / #29374a).\n2. **Real motion:** 60fps GSAP entrance and exit animations.\n3. **Infinite scroll:** Smooth 60fps GSAP momentum wheel physics."
+  },
+  {
+    "ts": "2026-12-24T20:23:39.086933+00:00",
+    "slug": "meridian_foundry_6924",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
+    ],
+    "last_will": "LAST WILL:\n- NEVER fail to implement tactile `:hover` transitions for buttons and links.\n- ALWAYS start with a clean canvas, then incrementally add crisp dark theme tokens, surface depth, and subtle animations.\n- Remember, AURA's top-tier benchmark expects 6+ semantic tokens, real hover elevation, and sharp contrast."
+  }
+]

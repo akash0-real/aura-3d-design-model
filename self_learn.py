@@ -185,6 +185,7 @@ def main() -> None:
     parser.add_argument("--max-shots", type=int, default=2)
     parser.add_argument("--start-points", type=int, default=2)
     parser.add_argument("--rounds", type=int, default=6)
+    parser.add_argument("--generations", type=int, default=1, help="Number of evolutionary generations (each spawns with fresh points + prior Last Wills)")
     args = parser.parse_args()
 
     data_dir = Path(__file__).resolve().parent / "data"
@@ -194,99 +195,102 @@ def main() -> None:
     existing_ngrams = load_existing_ngrams(data_dir)
     history = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
 
-    points = args.start_points
     accepted, dpo_logged = 0, 0
-    briefs = generate_dynamic_briefs(data_dir, args.rounds)
-    print(f"[EVOLUTIONARY RSI START] Points={points} | Pass=+2 (>= {args.min_reward:.0f}/100) | Fail=-3 | MaxShots={args.max_shots}")
+    for gen in range(1, args.generations + 1):
+        points = args.start_points
+        briefs = generate_dynamic_briefs(data_dir, args.rounds)
+        print(f"\n================ GENERATION {gen}/{args.generations} ================")
+        print(f"[EVOLUTIONARY RSI] Points={points} | Pass=+2 (>= {args.min_reward:.0f}/100) | Fail=-3 | MaxShots={args.max_shots}")
 
-    for mode, slug, brief in briefs:
-        if points <= 0:
-            print(f"\n[ELIMINATED] Survival points={points} <= 0. Graveyard lessons saved -> data/graveyard_lessons.json.")
-            break
-
-        graveyard_ctx = load_graveyard_lessons(data_dir, limit=4)
-        print(f"\n=== Dynamic Brief: {slug} [{mode}] | Survival Points: {points} ===")
-        messages = [
-            {"role": "system", "content": SYSTEM_PROMPT + graveyard_ctx},
-            {"role": "user", "content": brief},
-        ]
-
-        best_reply, best_rb = None, None
-        worst_reply, worst_rb = None, None
-        passed = False
-
-        for shot in range(1, args.max_shots + 1):
-            try:
-                reply = call_lm_studio(args.endpoint, messages, temperature=0.6 if shot == 1 else 0.4)
-            except Exception as exc:
-                print(f"  [ERROR] Cannot reach LM Studio at {args.endpoint}: {exc}")
-                return
-
-            html = extract_html(reply)
-            rb = score_candidate(html, mode, existing_ngrams, full_reply=reply)
-            print(f"  Shot {shot}/{args.max_shots}: {rb.summary()}")
-
-            if best_rb is None or rb.total > best_rb.total:
-                best_reply, best_rb = reply, rb
-            if worst_rb is None or rb.total < worst_rb.total:
-                worst_reply, worst_rb = reply, rb
-
-            if rb.total >= args.min_reward and not rb.veto_errors:
-                passed = True
+        for mode, slug, brief in briefs:
+            if points <= 0:
+                print(f"\n[GEN {gen} ELIMINATED] Points={points} <= 0. Passing Last Wills to Generation {gen + 1}...")
                 break
 
-            critique = [f"- [VETO] {e}" for e in rb.veto_errors] + [f"- [BOOST] {f}" for f in rb.feedback]
-            messages.append({"role": "assistant", "content": reply})
-            messages.append({
-                "role": "user",
-                "content": (
-                    f"SHOT {shot} FAILED ({rb.summary()} — need >= {args.min_reward:.0f}/100, 0 vetoes). "
-                    "FINAL SHOT before elimination (-3 pts). Fix EVERY item below and output ONLY Art Direction + complete runnable ```html ... ```:\n"
-                    + "\n".join(critique)
-                ),
-            })
+            graveyard_ctx = load_graveyard_lessons(data_dir, limit=4)
+            print(f"\n=== Gen {gen} Brief: {slug} [{mode}] | Survival Points: {points} ===")
+            messages = [
+                {"role": "system", "content": SYSTEM_PROMPT + graveyard_ctx},
+                {"role": "user", "content": brief},
+            ]
 
-        if passed and best_rb and best_reply:
-            points += 2
-            print(f"  [GEM ACCEPTED! +2 pts -> {points} pts] Score: {best_rb.total:.1f}/100")
-            tagged = f"<!-- SOURCE: url=self-learned://{slug} domain=self-learned.{slug} mode={mode} reward={best_rb.total} -->\n{best_reply}"
-            with out_sft.open("a", encoding="utf-8") as f:
-                f.write(json.dumps({
-                    "messages": [
-                        {"role": "system", "content": SYSTEM_PROMPT},
-                        {"role": "user", "content": brief},
-                        {"role": "assistant", "content": tagged},
-                    ]
-                }, ensure_ascii=False) + "\n")
-            existing_ngrams.append(token_ngrams(extract_html(best_reply), n=5))
-            accepted += 1
-            if worst_rb and worst_reply and (best_rb.total - worst_rb.total) >= 15.0:
-                with out_dpo.open("a", encoding="utf-8") as f:
+            best_reply, best_rb = None, None
+            worst_reply, worst_rb = None, None
+            passed = False
+
+            for shot in range(1, args.max_shots + 1):
+                try:
+                    reply = call_lm_studio(args.endpoint, messages, temperature=0.6 if shot == 1 else 0.4)
+                except Exception as exc:
+                    print(f"  [ERROR] Cannot reach LM Studio at {args.endpoint}: {exc}")
+                    hist_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
+                    return
+
+                html = extract_html(reply)
+                rb = score_candidate(html, mode, existing_ngrams, full_reply=reply)
+                print(f"  Shot {shot}/{args.max_shots}: {rb.summary()}")
+
+                if best_rb is None or rb.total > best_rb.total:
+                    best_reply, best_rb = reply, rb
+                if worst_rb is None or rb.total < worst_rb.total:
+                    worst_reply, worst_rb = reply, rb
+
+                if rb.total >= args.min_reward and not rb.veto_errors:
+                    passed = True
+                    break
+
+                critique = [f"- [VETO] {e}" for e in rb.veto_errors] + [f"- [BOOST] {f}" for f in rb.feedback]
+                messages.append({"role": "assistant", "content": reply})
+                messages.append({
+                    "role": "user",
+                    "content": (
+                        f"SHOT {shot} FAILED ({rb.summary()} — need >= {args.min_reward:.0f}/100, 0 vetoes). "
+                        "FINAL SHOT before elimination (-3 pts). Fix EVERY item below and output ONLY Art Direction + complete runnable ```html ... ```:\n"
+                        + "\n".join(critique)
+                    ),
+                })
+
+            if passed and best_rb and best_reply:
+                points += 2
+                print(f"  [GEM ACCEPTED! +2 pts -> {points} pts] Score: {best_rb.total:.1f}/100")
+                tagged = f"<!-- SOURCE: url=self-learned://{slug} domain=self-learned.{slug} mode={mode} reward={best_rb.total} -->\n{best_reply}"
+                with out_sft.open("a", encoding="utf-8") as f:
                     f.write(json.dumps({
-                        "prompt": brief, "chosen": tagged, "rejected": worst_reply,
-                        "chosen_reward": best_rb.total, "rejected_reward": worst_rb.total, "mode": mode,
+                        "messages": [
+                            {"role": "system", "content": SYSTEM_PROMPT},
+                            {"role": "user", "content": brief},
+                            {"role": "assistant", "content": tagged},
+                        ]
                     }, ensure_ascii=False) + "\n")
-                dpo_logged += 1
-        else:
-            points -= 3
-            score_val = best_rb.total if best_rb else 0.0
-            print(f"  [FAILED! -3 pts -> {points} pts] Asking dying agent for Last Will post-mortem...")
-            will = record_last_will(
-                args.endpoint, data_dir, slug, mode, score_val,
-                best_rb.veto_errors if best_rb else ["Empty output"],
-                best_rb.feedback if best_rb else [],
-            )
-            print(f"  [LAST WILL SAVED]: {will[:240]}")
+                existing_ngrams.append(token_ngrams(extract_html(best_reply), n=5))
+                accepted += 1
+                if worst_rb and worst_reply and (best_rb.total - worst_rb.total) >= 15.0:
+                    with out_dpo.open("a", encoding="utf-8") as f:
+                        f.write(json.dumps({
+                            "prompt": brief, "chosen": tagged, "rejected": worst_reply,
+                            "chosen_reward": best_rb.total, "rejected_reward": worst_rb.total, "mode": mode,
+                        }, ensure_ascii=False) + "\n")
+                    dpo_logged += 1
+            else:
+                points -= 3
+                score_val = best_rb.total if best_rb else 0.0
+                print(f"  [FAILED! -3 pts -> {points} pts] Asking dying agent for Last Will post-mortem...")
+                will = record_last_will(
+                    args.endpoint, data_dir, slug, mode, score_val,
+                    best_rb.veto_errors if best_rb else ["Empty output"],
+                    best_rb.feedback if best_rb else [],
+                )
+                print(f"  [LAST WILL SAVED]: {will[:240]}")
 
-        history.append({
-            "ts": datetime.now(timezone.utc).isoformat(),
-            "slug": slug, "mode": mode,
-            "best_reward": best_rb.total if best_rb else 0.0,
-            "passed": passed, "survival_points_after": points,
-        })
+            history.append({
+                "ts": datetime.now(timezone.utc).isoformat(),
+                "gen": gen, "slug": slug, "mode": mode,
+                "best_reward": best_rb.total if best_rb else 0.0,
+                "passed": passed, "survival_points_after": points,
+            })
+            hist_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
 
-    hist_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
-    print(f"\n[EVOLUTIONARY RSI END] Final Points={points} | Gems={accepted} | DPO Pairs={dpo_logged}")
+    print(f"\n[ALL GENERATIONS COMPLETE] Gems={accepted} | DPO Pairs={dpo_logged}")
 
 
 if __name__ == "__main__":

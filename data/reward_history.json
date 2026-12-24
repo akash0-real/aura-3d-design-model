@@ -46,5 +46,58 @@
     "best_reward": 80.0,
     "worst_reward": 72.5,
     "accepted": true
+  },
+  {
+    "ts": "2026-12-24T20:06:36.873886+00:00",
+    "slug": "robotics_ind_230",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:12:19.520867+00:00",
+    "gen": 1,
+    "slug": "meridian_robotics_1988",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:15:20.946128+00:00",
+    "gen": 2,
+    "slug": "vektor_sound_3341",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:17:42.239714+00:00",
+    "gen": 3,
+    "slug": "zestia_foundry_6008",
+    "mode": "PROFESSIONAL",
+    "best_reward": 80.8,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:21:09.951780+00:00",
+    "gen": 4,
+    "slug": "meridian_foundry_6833",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:23:39.087200+00:00",
+    "gen": 5,
+    "slug": "meridian_foundry_6924",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
   }
 ]
