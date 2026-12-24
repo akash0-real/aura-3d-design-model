@@ -1,0 +1,50 @@
+[
+  {
+    "ts": "2026-12-24T14:46:44.619387+00:00",
+    "slug": "fintech_treasury",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "worst_reward": 0.0,
+    "accepted": false
+  },
+  {
+    "ts": "2026-12-24T14:48:24.673991+00:00",
+    "slug": "botanical_soda",
+    "mode": "CRAZY",
+    "best_reward": 74.4,
+    "worst_reward": 0,
+    "accepted": false
+  },
+  {
+    "ts": "2026-12-24T14:51:34.861686+00:00",
+    "slug": "climate_hardware",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "worst_reward": 0.0,
+    "accepted": false
+  },
+  {
+    "ts": "2026-12-24T14:55:02.354520+00:00",
+    "slug": "orbital_cinema",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "worst_reward": 0.0,
+    "accepted": false
+  },
+  {
+    "ts": "2026-12-24T14:58:20.098789+00:00",
+    "slug": "ai_compiler",
+    "mode": "PROFESSIONAL",
+    "best_reward": 89.8,
+    "worst_reward": 0.0,
+    "accepted": true
+  },
+  {
+    "ts": "2026-12-24T15:00:35.317819+00:00",
+    "slug": "sonic_atelier",
+    "mode": "CRAZY",
+    "best_reward": 80.0,
+    "worst_reward": 72.5,
+    "accepted": true
+  }
+]
