@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KUNSTHALLE NORD — Horizontal Editorial Exhibition</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #EFECE4;
+      --surface-alt: #E3DED2;
+      --ink: #141413;
+      --muted: #626058;
+      --accent: #D92B2B;
+      --accent-2: #244775;
+      --border: rgba(20, 20, 19, 0.14);
+      --font-display: 'Bodoni Moda', sans-serif;
+      --font-serif: 'Bodoni Moda', serif;
+      --font-body: 'Space Grotesk', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+    .intro {
+      min-height: 100vh;
+      padding: 3rem clamp(1.5rem, 6vw, 5rem);
+      display: grid;
+      align-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .intro-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .intro h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 9.5vw, 8.6rem);
+      line-height: 0.9;
+      letter-spacing: -0.035em;
+      max-width: 12ch;
+    }
+    .intro h1 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+    .intro-sub {
+      max-width: 48ch;
+      font-size: 1.1rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .horizontal-shell {
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .horizontal-track {
+      display: flex;
+      width: max-content;
+      padding: 4rem clamp(1.5rem, 5vw, 4rem);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+      min-height: 100vh;
+    }
+    .panel {
+      width: min(82vw, 920px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: center;
+      padding: clamp(1.5rem, 3vw, 2.6rem);
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    @media (max-width: 780px) {
+      .panel { grid-template-columns: 1fr; width: 88vw; }
+    }
+    .art-svg { width: 100%; height: auto; display: block; border-radius: 18px; }
+    .panel-idx {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .panel-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      line-height: 1.05;
+      margin-bottom: 1.1rem;
+    }
+    .panel-copy p {
+      color: var(--muted);
+      line-height: 1.72;
+      margin-bottom: 1.8rem;
+    }
+    .panel-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--accent-2);
+    }
+    .outro {
+      min-height: 60vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .outro h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <section class="intro">
+    <div class="intro-top">
+      <span>KUNSTHALLE NORD</span>
+      <span>CURATED EXHIBITION · GSAP PINNED GALLERY</span>
+    </div>
+    <div>
+      <h1>SWISS FORM & <em>Vermilion Ink</em></h1>
+    </div>
+    <p class="intro-sub">Scroll horizontally through four archival plates examining Bauhaus geometry, asymmetric grids, and kinetic sculpture.</p>
+  </section>
+
+  <section class="horizontal-shell">
+    <div class="horizontal-track">
+        <article class="panel">
+          <div class="panel-visual">
+            <svg viewBox="0 0 420 520" class="art-svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="g0" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#D92B2B" stop-opacity="0.92" />
+                  <stop offset="55%" stop-color="#244775" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#EFECE4" stop-opacity="0.1" />
+                </radialGradient>
+              </defs>
+              <rect width="420" height="520" rx="22" fill="#E3DED2" />
+              <circle cx="170" cy="210" r="120" fill="url(#g0)" />
+              <path d="M 30 390 Q 210 160 390 360" stroke="#141413" stroke-width="1.5" fill="none" opacity="0.55" />
+              <circle cx="260" cy="320" r="54" stroke="#D92B2B" stroke-width="1.5" fill="none" />
+              <text x="28" y="486" fill="#626058" font-family="monospace" font-size="11" letter-spacing="3">PLATE 01 // GRID</text>
+            </svg>
+          </div>
+          <div class="panel-copy">
+            <span class="panel-idx">CHAPTER 01</span>
+            <h2>Asymmetric Tension</h2>
+            <p>Swiss typographic grids liberate negative space so every headline lands with architectural clarity.</p>
+            <div class="panel-meta">1958 · ZURICH ARCHIVE</div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-visual">
+            <svg viewBox="0 0 420 520" class="art-svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="g1" cx="50%" cy="42%" r="70%">
+                  <stop offset="0%" stop-color="#D92B2B" stop-opacity="0.92" />
+                  <stop offset="55%" stop-color="#244775" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#EFECE4" stop-opacity="0.1" />
+                </radialGradient>
+              </defs>
+              <rect width="420" height="520" rx="22" fill="#E3DED2" />
+              <circle cx="198" cy="195" r="132" fill="url(#g1)" />
+              <path d="M 30 370 Q 210 195 390 345" stroke="#141413" stroke-width="1.5" fill="none" opacity="0.55" />
+              <circle cx="235" cy="300" r="54" stroke="#D92B2B" stroke-width="1.5" fill="none" />
+              <text x="28" y="486" fill="#626058" font-family="monospace" font-size="11" letter-spacing="3">PLATE 02 // COLOR</text>
+            </svg>
+          </div>
+          <div class="panel-copy">
+            <span class="panel-idx">CHAPTER 02</span>
+            <h2>Vermilion as Signal</h2>
+            <p>One disciplined vermilion accent against warm alabaster carries more visual authority than ten competing hues.</p>
+            <div class="panel-meta">PIGMENT · PR108</div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-visual">
+            <svg viewBox="0 0 420 520" class="art-svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="g2" cx="65%" cy="54%" r="70%">
+                  <stop offset="0%" stop-color="#D92B2B" stop-opacity="0.92" />
+                  <stop offset="55%" stop-color="#244775" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#EFECE4" stop-opacity="0.1" />
+                </radialGradient>
+              </defs>
+              <rect width="420" height="520" rx="22" fill="#E3DED2" />
+              <circle cx="226" cy="180" r="144" fill="url(#g2)" />
+              <path d="M 30 350 Q 210 230 390 330" stroke="#141413" stroke-width="1.5" fill="none" opacity="0.55" />
+              <circle cx="210" cy="280" r="54" stroke="#D92B2B" stroke-width="1.5" fill="none" />
+              <text x="28" y="486" fill="#626058" font-family="monospace" font-size="11" letter-spacing="3">PLATE 03 // MOTION</text>
+            </svg>
+          </div>
+          <div class="panel-copy">
+            <span class="panel-idx">CHAPTER 03</span>
+            <h2>Pinned Horizontal Cadence</h2>
+            <p>Vertical scroll translates seamlessly into gallery movement, mirroring the pace of walking past framed works.</p>
+            <div class="panel-meta">GSAP · CONTAINER ANIMATION</div>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <section class="outro">
+    <div>
+      <h2>Exhibition Open Through October.</h2>
+      <p class="intro-sub">Alabaster paper stock, vermilion ink, and precision GSAP horizontal pinning.</p>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('.intro h1, .intro-sub', {
+      y: 50, opacity: 0, duration: 1.05, stagger: 0.16, ease: 'power4.out'
+    });
+
+    const track = document.querySelector('.horizontal-track');
+    const getScrollAmount = () => -(track.scrollWidth - window.innerWidth + 80);
+
+    const horizontalTween = gsap.to(track, {
+      x: getScrollAmount,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.horizontal-shell',
+        start: 'top top',
+        end: () => `+=${Math.abs(getScrollAmount())}`,
+        pin: true,
+        scrub: 1.1,
+        invalidateOnRefresh: true
+      }
+    });
+
+    document.querySelectorAll('.panel .art-svg').forEach((svg) => {
+      gsap.from(svg, {
+        scale: 0.9, opacity: 0.4, duration: 0.8, ease: 'power2.out',
+        scrollTrigger: {
+          trigger: svg,
+          containerAnimation: horizontalTween,
+          start: 'left 85%',
+          toggleActions: 'play none none reverse'
+        }
+      });
+    });
+  </script>
+</body>
+</html>

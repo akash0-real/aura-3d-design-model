@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.gguf
+*.bin
+*.safetensors
+.DS_Store
+.venv/
+venv/
+aura3d_checkpoints/
+aura3d_gguf*/

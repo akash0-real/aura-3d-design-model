@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOLTAIC GT-01 — Procedural GLSL & GSAP Experience</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0B0D;
+      --surface: #16161A;
+      --ink: #F5F5F0;
+      --muted: #92929C;
+      --accent: #FFB000;
+      --accent-2: #FF4500;
+      --border: rgba(255, 176, 0, 0.2);
+      --font-display: 'Archivo Black', sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-body: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+    .hero-wrap {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 1.5rem clamp(1.5rem, 5vw, 4rem) 2.5rem;
+      overflow: hidden;
+    }
+    #shader-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 25% 55%, color-mix(in srgb, var(--bg) 52%, transparent), color-mix(in srgb, var(--bg) 82%, transparent));
+    }
+    .topbar, .hero-center, .hero-foot { position: relative; z-index: 2; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 65%, transparent);
+      backdrop-filter: blur(10px);
+    }
+    .hero-center {
+      align-self: center;
+      max-width: 960px;
+      padding: 4rem 0;
+    }
+    .reveal-mask { overflow: hidden; display: block; }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+    .hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+    .hero-copy {
+      margin-top: 1.6rem;
+      max-width: 54ch;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .hero-actions {
+      margin-top: 2.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .btn-primary {
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 50%, transparent);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+    .hero-foot {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .bento-section {
+      padding: 6rem clamp(1.5rem, 5vw, 4rem);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.6rem);
+      line-height: 1.04;
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.4rem;
+    }
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+    .card-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+    .bento-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      line-height: 1.15;
+    }
+    .bento-card p {
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .card-tag {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent-2);
+    }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <section class="hero-wrap">
+    <canvas id="shader-canvas"></canvas>
+    <div class="hero-scrim"></div>
+    <header class="topbar">
+      <div class="logo">VOLTAIC GT-01</div>
+      <div class="badge">0–100 KM/H IN 1.9S</div>
+    </header>
+    <div class="hero-center">
+      <h1 class="hero-title">
+        <span class="reveal-mask"><span class="line">FORGED BY</span></span>
+        <span class="reveal-mask"><span class="line"><em>Electric Torque</em></span></span>
+      </h1>
+      <p class="hero-copy">High-voltage volcanic basalt and electric amber aesthetic driven by an animated aerodynamic contour shader and precision GSAP reveals.</p>
+      <div class="hero-actions">
+        <button class="btn-primary magnetic">Configure GT-01</button>
+        <button class="btn-ghost magnetic">Aero Telemetry</button>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <span>GLSL PROCEDURAL CANVAS</span>
+      <span>60 FPS · THREE.JS + GSAP</span>
+    </div>
+  </section>
+
+  <section class="bento-section">
+    <div class="section-head">
+      <h2>Aerodynamic Telemetry</h2>
+      <span class="badge">Volcanic Basalt & Electric Amber</span>
+    </div>
+    <div class="bento-grid">
+        <article class="bento-card">
+          <span class="card-num">01</span>
+          <h3>Active Downforce</h3>
+          <p>1,150 kg of peak aerodynamic load sculpted through real-time airflow visualization.</p>
+          <span class="card-tag">Aero Shader</span>
+        </article>
+        <article class="bento-card">
+          <span class="card-num">02</span>
+          <h3>Tri-Motor Vectoring</h3>
+          <p>Independent rear torque allocation updates at 1,000 Hz for razor-sharp corner exit.</p>
+          <span class="card-tag">1,420 HP</span>
+        </article>
+        <article class="bento-card">
+          <span class="card-num">03</span>
+          <h3>Carbon Monocoque</h3>
+          <p>Exposed matte weave chassis finished with electric amber brake calipers.</p>
+          <span class="card-tag">1,380 KG</span>
+        </article>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const canvas = document.getElementById('shader-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+      uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+      uColA: { value: new THREE.Color('#0B0B0D') },
+      uColB: { value: new THREE.Color('#FF4500') },
+      uColC: { value: new THREE.Color('#FFB000') },
+    };
+
+    const mat = new THREE.ShaderMaterial({
+      uniforms,
+      vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position, 1.0); }`,
+      fragmentShader: `
+      uniform float uTime;
+      uniform vec2 uMouse;
+      uniform vec2 uRes;
+      uniform vec3 uColA;
+      uniform vec3 uColB;
+      uniform vec3 uColC;
+      varying vec2 vUv;
+
+      void main() {
+        vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
+        vec2 m = (uMouse - 0.5) * 0.45;
+        float t = uTime * 0.35;
+        float wave = 0.0;
+        for (float i = 1.0; i <= 5.0; i++) {
+          uv.x += (0.28 / i) * sin(i * 3.1 * uv.y + t + m.x * 2.5);
+          uv.y += (0.28 / i) * cos(i * 2.7 * uv.x - t * 0.8 + m.y * 2.5);
+          wave += sin(uv.x * 3.0 + uv.y * 2.5);
+        }
+        float bands = 0.5 + 0.5 * sin(wave * 1.4 + t);
+        float contour = smoothstep(0.86, 0.98, abs(sin(wave * 4.5)));
+        vec3 col = mix(uColA, uColB, smoothstep(0.15, 0.85, bands));
+        col = mix(col, uColC, contour * 0.75);
+        gl_FragColor = vec4(col, 1.0);
+      }
+`,
+    });
+
+    scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+
+    const targetMouse = new THREE.Vector2(0.5, 0.5);
+    window.addEventListener('pointermove', (e) => {
+      targetMouse.set(e.clientX / window.innerWidth, 1.0 - e.clientY / window.innerHeight);
+    });
+
+    // GSAP kinetic reveal + magnetic buttons + ScrollTrigger stagger
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.hero-title .line', {
+      yPercent: 115, duration: 1.15, stagger: 0.14, ease: 'power4.out'
+    });
+    gsap.from('.hero-copy, .hero-actions', {
+      y: 28, opacity: 0, duration: 0.9, delay: 0.35, stagger: 0.12, ease: 'power3.out'
+    });
+    gsap.from('.bento-card', {
+      y: 50, opacity: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: '.bento-grid', start: 'top 80%' }
+    });
+
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) * 0.24;
+        const dy = (e.clientY - r.top - r.height / 2) * 0.24;
+        gsap.to(btn, { x: dx, y: dy, duration: 0.35, ease: 'power2.out' });
+      });
+      btn.addEventListener('pointerleave', () => {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: 'elastic.out(1, 0.45)' });
+      });
+    });
+
+    const clock = new THREE.Clock();
+    function loop() {
+      requestAnimationFrame(loop);
+      uniforms.uTime.value = clock.getElapsedTime();
+      uniforms.uMouse.value.lerp(targetMouse, 0.06);
+      renderer.render(scene, camera);
+    }
+    loop();
+
+    window.addEventListener('resize', () => {
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      uniforms.uRes.value.set(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

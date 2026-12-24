@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURALIS LAB — Interactive 3D Material Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B090A;
+      --surface: #161214;
+      --ink: #F4EDE4;
+      --muted: #A3958B;
+      --accent: #D96B27;
+      --accent-2: #F2B880;
+      --border: rgba(242, 184, 128, 0.16);
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .studio {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      height: 100vh;
+    }
+    @media (max-width: 860px) {
+      body { overflow: auto; }
+      .studio { grid-template-columns: 1fr; height: auto; }
+      .stage-wrap { height: 60vh; }
+    }
+    .stage-wrap {
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 18%, var(--surface)), var(--bg));
+    }
+    #stage { width: 100%; height: 100%; display: block; }
+    .stage-label {
+      position: absolute;
+      left: 2rem; bottom: 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .controls {
+      padding: clamp(2rem, 4vw, 3.5rem);
+      border-left: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 3.4vw, 3.2rem);
+      line-height: 1.02;
+      margin-bottom: 1rem;
+    }
+    .desc {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.96rem;
+    }
+    .swatch-group {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 55%, transparent);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .swatch.active, .swatch:hover {
+      border-color: var(--accent);
+      transform: translateX(6px);
+    }
+    .dot {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28);
+      flex-shrink: 0;
+    }
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .price {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: var(--accent-2);
+    }
+    .cta {
+      padding: 0.9rem 1.6rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div class="studio">
+    <div class="stage-wrap">
+      <canvas id="stage"></canvas>
+      <div class="stage-label">DRAG OR SELECT FINISH · THREE.JS PBR + GSAP</div>
+    </div>
+    <aside class="controls">
+      <div>
+        <div class="kicker">AURALIS LAB // 3D STUDIO</div>
+        <h1>Monolith Reference I</h1>
+        <p class="desc">Explore machined acoustic shells in real-time WebGL. Click any finish to smoothly interpolate PBR metalness, roughness, and camera framing.</p>
+        <div class="swatch-group">
+        <button class="swatch active" data-idx="0">
+          <span class="dot" style="background:#D96B27"></span>
+          <span>Molten Copper</span>
+        </button>
+        <button class="swatch " data-idx="1">
+          <span class="dot" style="background:#242022"></span>
+          <span>Brushed Obsidian</span>
+        </button>
+        <button class="swatch " data-idx="2">
+          <span class="dot" style="background:#E6C28B"></span>
+          <span>Champagne Brass</span>
+        </button>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <div class="price">$1,850</div>
+        <button class="cta">Configure Edition</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const swatches = [
+      { name: 'Molten Copper', color: '#D96B27', metalness: 0.92, roughness: 0.18, cam: [0.2, 0.4, 5.4] },
+      { name: 'Brushed Obsidian', color: '#242022', metalness: 0.85, roughness: 0.32, cam: [-1.8, 0.9, 4.9] },
+      { name: 'Champagne Brass', color: '#E6C28B', metalness: 0.95, roughness: 0.14, cam: [1.9, -0.4, 5.0] }
+    ];
+
+    const canvas = document.getElementById('stage');
+    const wrap = canvas.parentElement;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+    camera.position.set(...swatches[0].cam);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    const key = new THREE.DirectionalLight(0xf2b880, 3.0);
+    key.position.set(5, 7, 5);
+    const rim = new THREE.PointLight(0xd96b27, 3.4, 20);
+    rim.position.set(-4, -2, 4);
+    scene.add(key, rim);
+
+    const group = new THREE.Group();
+    const primaryMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(swatches[0].color),
+      metalness: swatches[0].metalness,
+      roughness: swatches[0].roughness,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.14
+    });
+    const ringMat = new THREE.MeshStandardMaterial({
+      color: 0xf2b880, metalness: 0.9, roughness: 0.2
+    });
+
+    const bodyMesh = new THREE.Mesh(new THREE.TorusKnotGeometry(1.15, 0.36, 200, 32), primaryMat);
+    const orbitRing = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.035, 20, 120), ringMat);
+    orbitRing.rotation.x = Math.PI * 0.35;
+    group.add(bodyMesh, orbitRing);
+    scene.add(group);
+
+    let dragX = 0, isDown = false, lastX = 0;
+    canvas.addEventListener('pointerdown', (e) => { isDown = true; lastX = e.clientX; });
+    window.addEventListener('pointerup', () => { isDown = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      dragX += (e.clientX - lastX) * 0.008;
+      lastX = e.clientX;
+    });
+
+    document.querySelectorAll('.swatch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.swatch').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const s = swatches[Number(btn.dataset.idx)];
+        const targetColor = new THREE.Color(s.color);
+        gsap.to(primaryMat.color, { r: targetColor.r, g: targetColor.g, b: targetColor.b, duration: 0.8, ease: 'power2.out' });
+        gsap.to(primaryMat, { metalness: s.metalness, roughness: s.roughness, duration: 0.8 });
+        gsap.to(camera.position, { x: s.cam[0], y: s.cam[1], z: s.cam[2], duration: 1.05, ease: 'power3.inOut' });
+        gsap.fromTo(group.scale, { x: 0.94, y: 0.94, z: 0.94 }, { x: 1, y: 1, z: 1, duration: 0.7, ease: 'elastic.out(1, 0.5)' });
+      });
+    });
+
+    gsap.from('.controls > div > *', { y: 26, opacity: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out' });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      const t = clock.getElapsedTime();
+      group.rotation.y = t * 0.25 + dragX;
+      orbitRing.rotation.z = -t * 0.18;
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+    }
+    tick();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = wrap.clientWidth / wrap.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    });
+  </script>
+</body>
+</html>

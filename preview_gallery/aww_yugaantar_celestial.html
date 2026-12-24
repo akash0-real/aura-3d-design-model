@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTRALIS 2026 — Celestial 3D Astrolabe Tech Festival</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07122B;
+      --surface: #0D1E45;
+      --ice: #8BBCE6;
+      --gold: #E6C16C;
+      --ink: #F2F6FC;
+      --muted: #8FA7C9;
+      --border: rgba(139, 188, 230, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; }
+    #astro-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+    main { position: relative; z-index: 10; }
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+      padding: 4rem clamp(1.5rem, 7vw, 6rem); max-width: 900px;
+    }
+    .tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 1.2rem; }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.6rem, 9vw, 8.2rem); line-height: 0.92; margin-bottom: 1.3rem; }
+    h1 em { color: var(--ice); font-style: italic; }
+    .lead { color: var(--muted); max-width: 50ch; font-size: 1.08rem; line-height: 1.7; }
+    .schedule {
+      padding: 5rem clamp(1.5rem, 7vw, 6rem); max-width: 1120px; margin: 0 auto;
+      display: grid; gap: 1rem;
+    }
+    .row {
+      display: grid; grid-template-columns: 120px 1fr auto; gap: 1.5rem; align-items: center;
+      padding: 1.5rem 2rem; border: 1px solid var(--border); border-radius: 16px;
+      background: rgba(13, 30, 69, 0.72); backdrop-filter: blur(14px);
+    }
+    .time { font-family: 'IBM Plex Mono', monospace; color: var(--gold); font-size: 0.85rem; }
+    .row h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; }
+    .pill { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--ice); border: 1px solid var(--border); padding: 0.35rem 0.8rem; border-radius: 999px; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="astro-canvas"></canvas>
+  <main>
+    <section class="hero">
+      <div class="tag">EPOCH 2026 · CELESTIAL TECH & DESIGN FESTIVAL</div>
+      <h1>WHERE EPOCHS<br /><em>CONVERGE.</em></h1>
+      <p class="lead">Deep celestial navy, starlight ice blue, and astrolabe gold frame a 3D orbital flagship for builders, researchers, and creative technologists.</p>
+    </section>
+    <section class="schedule">
+      <div class="row"><span class="time">DAY 01 · 10:00</span><h3>Keynote: Autonomous Intelligence & Craft</h3><span class="pill">MAIN STAGE</span></div>
+      <div class="row"><span class="time">DAY 01 · 15:00</span><h3>3D WebGL & Shader Arena</h3><span class="pill">DESIGN LAB</span></div>
+      <div class="row"><span class="time">DAY 02 · 19:30</span><h3>Celestial Synth & Projection Finale</h3><span class="pill">AMPHITHEATER</span></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const canvas = document.getElementById('astro-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x07122b);
+    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 7.2);
+
+    scene.add(new THREE.AmbientLight(0x8bbce6, 0.6));
+    const goldLight = new THREE.PointLight(0xe6c16c, 5.5, 22);
+    goldLight.position.set(4, 4, 5);
+    scene.add(goldLight);
+
+    const astrolabe = new THREE.Group();
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xe6c16c, metalness: 0.9, roughness: 0.2 });
+    const iceMat = new THREE.MeshStandardMaterial({ color: 0x8bbce6, metalness: 0.7, roughness: 0.25 });
+    const r1 = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.03, 20, 120), goldMat);
+    const r2 = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.025, 20, 100), iceMat);
+    const r3 = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.02, 20, 90), goldMat);
+    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), goldMat);
+    astrolabe.add(r1, r2, r3, star);
+    astrolabe.position.x = 1.8;
+    scene.add(astrolabe);
+
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.hero > *', { y: 40, opacity: 0, stagger: 0.12, duration: 1.0, ease: 'power4.out' });
+    gsap.from('.row', { x: -40, opacity: 0, stagger: 0.14, duration: 0.85, scrollTrigger: { trigger: '.schedule', start: 'top 80%' } });
+    gsap.to(astrolabe.rotation, { y: Math.PI * 2, scrollTrigger: { trigger: 'main', start: 'top top', end: 'bottom bottom', scrub: 1.3 } });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      const t = clock.getElapsedTime();
+      r1.rotation.x = t * 0.22;
+      r2.rotation.y = t * 0.34;
+      r3.rotation.z = -t * 0.28;
+      star.rotation.y = t * 0.6;
+      renderer.render(scene, camera);
+    }
+    tick();
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

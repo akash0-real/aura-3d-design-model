@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIDAL HACK 08 — Coastal Night 3D Wave Hackathon</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090F;
+      --surface: #0F1526;
+      --cobalt: #1A4FF1;
+      --pink: #FD88D2;
+      --ink: #FFFFFF;
+      --muted: #98A6C7;
+      --border: rgba(253, 136, 210, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+    #wave-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+    main { position: relative; z-index: 10; }
+    .hero {
+      min-height: 100vh; display: grid; place-items: center; text-align: center;
+      padding: 4rem 1.5rem;
+    }
+    .kicker {
+      display: inline-block; padding: 0.45rem 1rem; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(26, 79, 241, 0.22);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; letter-spacing: 0.14em; color: var(--pink);
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif; font-size: clamp(3.2rem, 9vw, 8.2rem);
+      line-height: 0.9; letter-spacing: -0.04em; margin-bottom: 1.4rem;
+    }
+    h1 span { color: var(--pink); }
+    .sub { max-width: 52ch; margin: 0 auto 2.2rem; color: var(--muted); font-size: 1.1rem; line-height: 1.65; }
+    .cta {
+      padding: 1rem 2.2rem; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, var(--cobalt), var(--pink));
+      color: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    }
+    .tracks {
+      padding: 5rem clamp(1.5rem, 6vw, 5rem); max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem;
+    }
+    .track-card {
+      padding: 2rem; border-radius: 20px; background: rgba(15, 21, 38, 0.78);
+      border: 1px solid var(--border); backdrop-filter: blur(14px);
+    }
+    .track-card h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; margin-bottom: 0.65rem; color: var(--pink); }
+    .track-card p { color: var(--muted); line-height: 1.65; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="wave-canvas"></canvas>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="kicker">36 HOURS BY THE SHORE · SEASON 08</div>
+        <h1>SHIP BY THE<br /><span>ELECTRIC TIDE.</span></h1>
+        <p class="sub">Coastal midnight cobalt meets neon flamingo surf in a live Three.js ocean-wave mesh hackathon experience.</p>
+        <button class="cta">Apply for Season 08</button>
+      </div>
+    </section>
+    <section class="tracks">
+      <article class="track-card"><h3>01 / Ocean AI</h3><p>Autonomous coastal robotics, marine conservation models, and edge-inference sensors.</p></article>
+      <article class="track-card"><h3>02 / Creative WebGL</h3><p>Interactive 3D storytelling tools, audio-reactive shaders, and real-time collaborative canvases.</p></article>
+      <article class="track-card"><h3>03 / Open Hardware</h3><p>Solar-powered mesh beacons, wearable telemetry, and resilient off-grid maker builds.</p></article>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const canvas = document.getElementById('wave-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x07090f);
+    scene.fog = new THREE.FogExp2(0x07090f, 0.08);
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 3.2, 8.5);
+    camera.lookAt(0, 0, 0);
+
+    const geo = new THREE.PlaneGeometry(24, 24, 90, 90);
+    geo.rotateX(-Math.PI / 2);
+    const mat = new THREE.ShaderMaterial({
+      wireframe: true,
+      uniforms: { uTime: { value: 0 }, uColA: { value: new THREE.Color('#1A4FF1') }, uColB: { value: new THREE.Color('#FD88D2') } },
+      vertexShader: `
+        uniform float uTime; varying float vH;
+        void main() {
+          vec3 p = position;
+          float h = sin(p.x * 0.55 + uTime * 1.1) * 0.55 + cos(p.z * 0.45 + uTime * 0.9) * 0.55;
+          p.y += h; vH = h;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }`,
+      fragmentShader: `
+        uniform vec3 uColA; uniform vec3 uColB; varying float vH;
+        void main() { gl_FragColor = vec4(mix(uColA, uColB, smoothstep(-0.9, 0.9, vH)), 0.72); }`
+    });
+    scene.add(new THREE.Mesh(geo, mat));
+
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.hero > div > *', { y: 40, opacity: 0, stagger: 0.11, duration: 0.95, ease: 'power4.out' });
+    gsap.from('.track-card', { y: 50, opacity: 0, stagger: 0.14, duration: 0.85, scrollTrigger: { trigger: '.tracks', start: 'top 80%' } });
+
+    const clock = new THREE.Clock();
+    function loop() {
+      requestAnimationFrame(loop);
+      mat.uniforms.uTime.value = clock.getElapsedTime();
+      renderer.render(scene, camera);
+    }
+    loop();
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

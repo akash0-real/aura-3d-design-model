@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VENTURE SUMMIT — Founder Amber & 3D Prism Stage</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFAF0;
+      --surface: #FFF1D6;
+      --ink: #171614;
+      --amber: #F6B94E;
+      --sky: #0284C7;
+      --muted: #665E52;
+      --border: rgba(23, 22, 20, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+    .hero {
+      min-height: 92vh; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 2rem;
+      padding: 4rem clamp(1.5rem, 6vw, 5rem); max-width: 1300px; margin: 0 auto;
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .badge {
+      display: inline-block; padding: 0.45rem 1rem; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; letter-spacing: 0.12em; color: var(--sky); margin-bottom: 1.3rem;
+    }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 6.2vw, 5.5rem); line-height: 0.94; letter-spacing: -0.03em; margin-bottom: 1.3rem; }
+    h1 span { background: linear-gradient(120deg, var(--amber), #f59e0b); padding: 0 0.25em; border-radius: 10px; }
+    .lead { color: var(--muted); font-size: 1.08rem; line-height: 1.65; max-width: 48ch; margin-bottom: 2rem; }
+    .stats { display: flex; gap: 2.5rem; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .stats strong { display: block; font-family: 'Syne', sans-serif; font-size: 2.2rem; }
+    .stats span { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+    #prism-canvas { width: 100%; height: 460px; display: block; border-radius: 26px; background: radial-gradient(circle at 50% 45%, var(--surface), var(--bg)); border: 1px solid var(--border); }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <section class="hero">
+    <div>
+      <div class="badge">ENTREPRENEURSHIP CELL · ANNUAL SUMMIT</div>
+      <h1>BUILD WHAT<br /><span>MATTERS</span> NEXT.</h1>
+      <p class="lead">Warm ivory surfaces, founder amber highlights, and an interactive Three.js golden prism stage built for student founders and venture builders.</p>
+      <div class="stats">
+        <div><strong class="counter" data-target="120">0</strong><span>Startups Pitching</span></div>
+        <div><strong class="counter" data-target="45">0</strong><span>VC Mentors</span></div>
+        <div><strong class="counter" data-target="2500">0</strong><span>Builders</span></div>
+      </div>
+    </div>
+    <canvas id="prism-canvas"></canvas>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const canvas = document.getElementById('prism-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+    camera.position.z = 5.4;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+    const key = new THREE.DirectionalLight(0xf6b94e, 2.8);
+    key.position.set(4, 5, 5);
+    const sky = new THREE.PointLight(0x38bdf8, 3.2, 16);
+    sky.position.set(-4, -2, 4);
+    scene.add(key, sky);
+
+    const prism = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.55, 0),
+      new THREE.MeshPhysicalMaterial({ color: 0xf6b94e, metalness: 0.45, roughness: 0.16, clearcoat: 1.0 })
+    );
+    const orbit = new THREE.Mesh(
+      new THREE.TorusGeometry(2.15, 0.03, 18, 96),
+      new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.7, roughness: 0.2 })
+    );
+    orbit.rotation.x = Math.PI * 0.36;
+    scene.add(prism, orbit);
+
+    gsap.from('.hero > div > *', { y: 36, opacity: 0, stagger: 0.1, duration: 0.9, ease: 'power3.out' });
+    document.querySelectorAll('.counter').forEach((el) => {
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: Number(el.dataset.target), duration: 1.6, ease: 'power2.out',
+        onUpdate: () => (el.textContent = Math.round(obj.val).toLocaleString() + '+')
+      });
+    });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      const t = clock.getElapsedTime();
+      prism.rotation.y = t * 0.45;
+      prism.rotation.x = Math.sin(t * 0.6) * 0.25;
+      orbit.rotation.z = -t * 0.35;
+      renderer.render(scene, camera);
+    }
+    tick();
+  </script>
+</body>
+</html>

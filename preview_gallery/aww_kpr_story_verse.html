@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRONOS VERSE — Multi-Act Interactive Cyber Storytelling</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050507;
+      --ink: #FFFFFF;
+      --acid: #C0FB50;
+      --holo: #8CA6FF;
+      --muted: #888B99;
+      --border: rgba(192, 251, 80, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'IBM Plex Mono', monospace; overflow-x: hidden; }
+    #verse-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+    .hud-top {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+      display: flex; justify-content: space-between; padding: 1.25rem 2rem;
+      font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase;
+      border-bottom: 1px solid var(--border); background: rgba(5, 5, 7, 0.7); backdrop-filter: blur(10px);
+    }
+    .status-dot { display: inline-block; width: 8px; height: 8px; background: var(--acid); margin-right: 0.6rem; }
+    main { position: relative; z-index: 10; }
+    .act {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 6rem clamp(1.5rem, 7vw, 6rem);
+    }
+    .act-card {
+      max-width: 580px; padding: 2.4rem;
+      border: 1px solid var(--border);
+      background: rgba(10, 12, 16, 0.78);
+      backdrop-filter: blur(16px);
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+    }
+    .act-code { color: var(--acid); font-size: 0.76rem; letter-spacing: 0.18em; margin-bottom: 1rem; display: block; }
+    .act h1, .act h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 5.8vw, 4.8rem);
+      line-height: 0.94; letter-spacing: -0.03em; margin-bottom: 1.2rem;
+    }
+    .act h1 span, .act h2 span { color: var(--holo); }
+    .act p { color: var(--muted); line-height: 1.75; font-size: 0.92rem; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="verse-canvas"></canvas>
+  <div class="hud-top">
+    <span><i class="status-dot"></i>ARCHIVE // KRONOS VERSE</span>
+    <span id="act-hud">ACT 01 / ORIGIN</span>
+  </div>
+  <main>
+    <section class="act" data-act="ACT 01 / ORIGIN">
+      <div class="act-card">
+        <span class="act-code">[TRANSMISSION 001 // SIGNAL LOCKED]</span>
+        <h1>THE WORLD<br /><span>REWRITTEN.</span></h1>
+        <p>A multi-act interactive story universe fusing chamfered cyber-editorial frames, real-time Three.js wireframe relics, and scrubbed GSAP chapter transitions.</p>
+      </div>
+    </section>
+    <section class="act" data-act="ACT 02 / KEEPERS">
+      <div class="act-card">
+        <span class="act-code">[TRANSMISSION 002 // CITIZEN REGISTRY]</span>
+        <h2>BUILT FOR<br /><span>STORYTELLERS.</span></h2>
+        <p>Scroll drives the orbital relic from deep void into holographic focus as live HUD coordinates track narrative depth across every act.</p>
+      </div>
+    </section>
+    <section class="act" data-act="ACT 03 / AWAKENING">
+      <div class="act-card">
+        <span class="act-code">[TRANSMISSION 003 // PROTOCOL OPEN]</span>
+        <h2>ENTER THE<br /><span>NEW CITADEL.</span></h2>
+        <p>Zero static templates. Every transition uses razor-sharp geometric clip paths and synchronized WebGL lighting shifts.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const lenis = new Lenis({ duration: 1.2 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    const canvas = document.getElementById('verse-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x050507);
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 6.8);
+
+    const rig = new THREE.Group();
+    const core = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.5, 1),
+      new THREE.MeshBasicMaterial({ color: 0xc0fb50, wireframe: true })
+    );
+    const inner = new THREE.Mesh(
+      new THREE.DodecahedronGeometry(0.95, 0),
+      new THREE.MeshStandardMaterial({ color: 0x8ca6ff, metalness: 0.8, roughness: 0.2 })
+    );
+    const light = new THREE.PointLight(0xc0fb50, 5, 18);
+    light.position.set(3, 3, 4);
+    const light2 = new THREE.PointLight(0x8ca6ff, 5, 18);
+    light2.position.set(-4, -2, 3);
+    scene.add(light, light2);
+    rig.add(core, inner);
+    rig.position.x = 1.6;
+    scene.add(rig);
+
+    gsap.registerPlugin(ScrollTrigger);
+    const hud = document.getElementById('act-hud');
+    document.querySelectorAll('.act').forEach((sec) => {
+      const card = sec.querySelector('.act-card');
+      gsap.from(card, {
+        y: 55, opacity: 0, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sec, start: 'top 70%',
+          onEnter: () => (hud.textContent = sec.dataset.act),
+          onEnterBack: () => (hud.textContent = sec.dataset.act),
+        }
+      });
+    });
+
+    gsap.timeline({ scrollTrigger: { trigger: 'main', start: 'top top', end: 'bottom bottom', scrub: 1.2 } })
+      .to(rig.position, { x: -1.4, y: 0.4, z: 1.4, duration: 1 })
+      .to(rig.rotation, { y: Math.PI * 2.5, x: 0.6, duration: 2 }, 0)
+      .to(rig.position, { x: 1.2, y: -0.3, z: 0.4, duration: 1 });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      const t = clock.getElapsedTime();
+      core.rotation.y = t * 0.25;
+      inner.rotation.x = -t * 0.35;
+      renderer.render(scene, camera);
+    }
+    tick();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

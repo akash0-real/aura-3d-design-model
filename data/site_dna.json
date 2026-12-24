@@ -1,0 +1,353 @@
+[
+  {
+    "slug": "beachhack",
+    "url": "https://www.beachhack.in/",
+    "user_note": "cool theme & design",
+    "status": "ok",
+    "title": "BeachHack Season 8 · India&#x27;s longest-running beachside hackathon",
+    "description": "A free 36-hour hackathon on the beach in Chavakkad, Kerala, 5–7 Feb 2027. India&#x27;s longest-running beachside hackathon, hosted by Christ College of Engineering.",
+    "theme_color": "#1a4ff1",
+    "top_hex_colors": [
+      "#ffffff",
+      "#1a4ff1",
+      "#0a0a0a",
+      "#1541d8",
+      "#fd88d2",
+      "#fb87d0",
+      "#f3f3f1",
+      "#ff5a1f",
+      "#c8f03c",
+      "#7b4dff",
+      "#0b7a52",
+      "#f4f4f2"
+    ],
+    "css_vars_sample": {},
+    "google_fonts": [],
+    "libraries": [
+      "lenis",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "vivmgmt",
+    "url": "https://vivmgmt.com/",
+    "user_note": "cool transitions",
+    "status": "ok",
+    "title": "Photographer Agency & Commercial Photo Production — ViV MGMT",
+    "description": "",
+    "theme_color": "",
+    "top_hex_colors": [
+      "#000",
+      "#cf936b",
+      "#444444",
+      "#7e7e7e",
+      "#a8c5d2",
+      "#b67859",
+      "#bfbdc5",
+      "#a86e53",
+      "#664c26",
+      "#eab590",
+      "#4b342c",
+      "#d0833b"
+    ],
+    "css_vars_sample": {},
+    "google_fonts": [],
+    "libraries": []
+  },
+  {
+    "slug": "neutomni",
+    "url": "https://neutomni.com/",
+    "user_note": "cool scrolling animations",
+    "status": "ok",
+    "title": "Digital Design &amp; Webflow Studio - Neutomni",
+    "description": "",
+    "theme_color": "",
+    "top_hex_colors": [
+      "#cf1830",
+      "#f6f6f6",
+      "#d31531",
+      "#f2f2f2",
+      "#141414",
+      "#f0f0f0",
+      "#000",
+      "#0056b3",
+      "#f0ede6",
+      "#fefefe",
+      "#545454"
+    ],
+    "css_vars_sample": {},
+    "google_fonts": [],
+    "libraries": [
+      "gsap",
+      "lenis",
+      "lottie",
+      "webflow"
+    ]
+  },
+  {
+    "slug": "nabilissa",
+    "url": "https://nabilissa.com/",
+    "user_note": "cool cinematography & storytelling",
+    "status": "ok",
+    "title": "Nabil Issa",
+    "description": "Nabil Issa is a globally recognized multidisciplinary creative whose work spans architecture, interior design, With over 25 years of experience across continents, he brings a rare synthesis of clarity, culture, and craft",
+    "theme_color": "#0e0e0e",
+    "top_hex_colors": [
+      "#f1f1f1",
+      "#000",
+      "#0b0b0b",
+      "#fff",
+      "#e10000",
+      "#2e9a00",
+      "#007aff",
+      "#946854",
+      "#eec0ad",
+      "#010101",
+      "#0e0e0e"
+    ],
+    "css_vars_sample": {
+      "--font-helvetica-light": "\"HelveticaNeueLight\"",
+      "--font-helvetica-bold": "\"HelveticaNeueBold\"",
+      "--font-helvetica-thin": "\"HelveticaNeueThin\"",
+      "--font-gotham-book": "\"GothamBook\"",
+      "--font-gotham-light": "\"GothamLight\"",
+      "--font-gotham-medium": "\"GothamMedium\"",
+      "--font-gotham-thin": "\"GothamThin\"",
+      "--font-gotham-con-thin": "\"GothamConThin\""
+    },
+    "google_fonts": [],
+    "libraries": [
+      "lenis"
+    ]
+  },
+  {
+    "slug": "charlesleclerc",
+    "url": "https://charlesleclerc.com/en/",
+    "user_note": "really good layout & visual style",
+    "status": "ok",
+    "title": "Ferrari F1 Driver Charles Leclerc | Official Website",
+    "description": "From karting to Formula 1, with the dream of becoming a Ferrari driver. Talent, but also dedication and sacrifices, are key to facing each race at peak level.",
+    "theme_color": "#ffffff",
+    "top_hex_colors": [
+      "#9797a5",
+      "#000016",
+      "#ffffff",
+      "#f1f1f1",
+      "#fff",
+      "#32373c",
+      "#038",
+      "#000000",
+      "#abb8c3",
+      "#f78da7",
+      "#cf2e2e",
+      "#ff6900"
+    ],
+    "css_vars_sample": {
+      "--wp--preset--color--black": "#000000",
+      "--wp--preset--color--cyan-bluish-gray": "#abb8c3",
+      "--wp--preset--color--white": "#ffffff",
+      "--wp--preset--color--pale-pink": "#f78da7",
+      "--wp--preset--color--vivid-red": "#cf2e2e",
+      "--wp--preset--color--luminous-vivid-orange": "#ff6900",
+      "--wp--preset--color--luminous-vivid-amber": "#fcb900",
+      "--wp--preset--color--light-green-cyan": "#7bdcb5",
+      "--wp--preset--color--vivid-green-cyan": "#00d084",
+      "--wp--preset--color--pale-cyan-blue": "#8ed1fc",
+      "--wp--preset--color--vivid-cyan-blue": "#0693e3",
+      "--wp--preset--color--vivid-purple": "#9b51e0",
+      "--wp--preset--font-size--small": "13px",
+      "--wp--preset--font-size--medium": "20px",
+      "--wp--preset--font-size--large": "36px",
+      "--wp--preset--font-size--x-large": "42px"
+    },
+    "google_fonts": [],
+    "libraries": [
+      "lenis",
+      "lottie"
+    ]
+  },
+  {
+    "slug": "landonorris",
+    "url": "https://landonorris.com/",
+    "user_note": "crazy 3D hero & animations",
+    "status": "ok",
+    "title": "McLaren Formula 1 Driver — Lando Norris",
+    "description": "",
+    "theme_color": "",
+    "top_hex_colors": [
+      "#d2ff00",
+      "#101400",
+      "#000"
+    ],
+    "css_vars_sample": {
+      "--text-offset": "var(--text--btn-nav)"
+    },
+    "google_fonts": [],
+    "libraries": [
+      "gsap",
+      "lenis",
+      "webflow"
+    ]
+  },
+  {
+    "slug": "yugaantar",
+    "url": "https://yugaantar.org/",
+    "user_note": "nice theme & atmosphere",
+    "status": "ok",
+    "title": "Yugaantar 2026, Scaler School of Technology",
+    "description": "Yugaantar 2026 was the inter-college tech and cultural fest of Scaler School of Technology, Bengaluru, held from 27 to 29 November 2026. See the events, their results and the schedule.",
+    "theme_color": "#0b1f4b",
+    "top_hex_colors": [
+      "#6f9fc8",
+      "#0b1f4b"
+    ],
+    "css_vars_sample": {},
+    "google_fonts": [],
+    "libraries": [
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "loopsii",
+    "url": "https://loopsii.com/",
+    "user_note": "modern layouts",
+    "status": "ok",
+    "title": "Loopsii: the all-in-one app for freelancers",
+    "description": "Loopsii is the all-in-one app for freelancers: CRM, project management, time tracking, AI notes from client calls and dictation. 14-day free trial, no card needed.",
+    "theme_color": "#f0f0f0",
+    "top_hex_colors": [
+      "#1c1c1a",
+      "#9e9e96",
+      "#73736e",
+      "#d9d9d9",
+      "#e2f298",
+      "#000",
+      "#e8e8e3",
+      "#6b6b66",
+      "#f6d0c7",
+      "#c4f041",
+      "#e2e2e2",
+      "#999991"
+    ],
+    "css_vars_sample": {
+      "--font-body": "var(--font-title)",
+      "--color-ease": ".4s ease-out",
+      "--color-grey": "#f0f0f0",
+      "--color-dark-grey": "#c5c5c5",
+      "--color-black": "#000",
+      "--color-white": "#fff",
+      "--color-main": "#c4f041",
+      "--color-lime-light": "#e0f661",
+      "--color-coral": "#fa8e66",
+      "--color-apricot": "#f3bd77",
+      "--color-sky": "#bce6fa",
+      "--color-steel": "#9ec3d5",
+      "--tp-base-background-color": "#121214eb",
+      "--tp-base-shadow-color": "#0006",
+      "--tp-container-background-color": "#ffffff0a",
+      "--tp-container-background-color-active": "#ffffff24"
+    },
+    "google_fonts": [],
+    "libraries": [
+      "lenis"
+    ]
+  },
+  {
+    "slug": "igloo",
+    "url": "https://www.igloo.inc/",
+    "user_note": "3D WebGL interactions",
+    "status": "ok",
+    "title": "Igloo Inc.",
+    "description": "Our mission is to create the largest onchain community, driving the consumer crypto revolution.",
+    "theme_color": "",
+    "top_hex_colors": [],
+    "css_vars_sample": {},
+    "google_fonts": [],
+    "libraries": []
+  },
+  {
+    "slug": "kprverse",
+    "url": "https://kprverse.com/",
+    "user_note": "crazy story animations",
+    "status": "ok",
+    "title": "KPR | Story",
+    "description": "",
+    "theme_color": "",
+    "top_hex_colors": [
+      "#000",
+      "#fff",
+      "#8ca6ff",
+      "#c0fb50",
+      "#333",
+      "#e1e1e1",
+      "#4f4f4f"
+    ],
+    "css_vars_sample": {
+      "--color": "#000",
+      "--colorLines": "var(--line-light)",
+      "--colorOpposite": "#fff",
+      "--bg": "#000",
+      "--popup-bg": "#000"
+    },
+    "google_fonts": [],
+    "libraries": [
+      "gsap",
+      "threejs"
+    ]
+  },
+  {
+    "slug": "manayerbamate",
+    "url": "https://en.manayerbamate.com/",
+    "user_note": "crazy color palette & animations",
+    "status": "ok",
+    "title": "MANA yerba mate | Energizing infusion | Made in Quebec - MANA yerba mate",
+    "description": "Our company",
+    "theme_color": "",
+    "top_hex_colors": [
+      "#0e0e0e",
+      "#fef7e6",
+      "#2b3d73",
+      "#ffffff",
+      "#ff0000",
+      "#ffd372"
+    ],
+    "css_vars_sample": {},
+    "google_fonts": [],
+    "libraries": [
+      "threejs",
+      "lottie"
+    ]
+  },
+  {
+    "slug": "ecell_rvu",
+    "url": "https://ecell-rvu.vercel.app/",
+    "user_note": "summit/platform theme & layout",
+    "status": "ok",
+    "title": "ECell RV University | Entrepreneurship Cell &amp; Startup Community",
+    "description": "ECell RV University is the official entrepreneurship cell at RV University, Bengaluru. We build a thriving campus community for founders, innovators, and future entrepreneurs through events, mentorship, and startup resou",
+    "theme_color": "#000000",
+    "top_hex_colors": [
+      "#ffffff",
+      "#fff1d6",
+      "#fffaf0",
+      "#38bdf8",
+      "#f6b94e",
+      "#f59e0b",
+      "#ffd700",
+      "#fff7dc",
+      "#ffd27d",
+      "#93c5fd",
+      "#f4f4f2",
+      "#7dd3fc"
+    ],
+    "css_vars_sample": {
+      "--card-bg": "#252525",
+      "--card-text": "#ffffff",
+      "--card-icon-bg": "#ffffff"
+    },
+    "google_fonts": [],
+    "libraries": [
+      "nextjs"
+    ]
+  }
+]

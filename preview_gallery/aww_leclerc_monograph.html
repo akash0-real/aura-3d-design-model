@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONACO 16 — Asymmetric Editorial Monograph</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000016;
+      --surface: #0A0A26;
+      --ink: #F1F1F1;
+      --steel: #9797A5;
+      --scarlet: #D91E2A;
+      --border: rgba(151, 151, 165, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+    .mono-grid {
+      display: grid; grid-template-columns: 280px 1fr; min-height: 100vh;
+    }
+    @media (max-width: 860px) { .mono-grid { grid-template-columns: 1fr; } .rail { position: static !important; height: auto !important; } }
+    .rail {
+      position: sticky; top: 0; height: 100vh; padding: 2.5rem 2rem;
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .rail-num { font-family: 'Bodoni Moda', serif; font-size: 5rem; line-height: 0.85; color: var(--scarlet); }
+    .rail-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--steel); letter-spacing: 0.14em; line-height: 1.9; text-transform: uppercase; }
+    .content { padding: clamp(2rem, 6vw, 5.5rem); display: grid; gap: 5rem; }
+    .spread { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem; align-items: end; padding-bottom: 4rem; border-bottom: 1px solid var(--border); }
+    @media (max-width: 780px) { .spread { grid-template-columns: 1fr; } }
+    .spread h1, .spread h2 { font-family: 'Bodoni Moda', serif; font-size: clamp(2.8rem, 6vw, 5.4rem); line-height: 0.94; font-weight: 600; }
+    .spread h1 em { color: var(--scarlet); font-style: italic; font-weight: 400; }
+    .spread p { color: var(--steel); line-height: 1.75; }
+    .editorial-plate {
+      aspect-ratio: 4 / 5; border-radius: 14px; border: 1px solid var(--border);
+      background: linear-gradient(155deg, #0d0d2e, #000016 65%, rgba(217, 30, 42, 0.35));
+      display: flex; align-items: flex-end; padding: 1.5rem;
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--steel); letter-spacing: 0.14em;
+    }
+  </style>
+</head>
+<body>
+  <div class="mono-grid">
+    <aside class="rail">
+      <div><div class="rail-num">16</div><div class="rail-meta">MONACO · MARANELLO</div></div>
+      <div class="rail-meta">MIDNIGHT NAVY #000016<br />STEEL #9797A5<br />SCARLET #D91E2A</div>
+    </aside>
+    <main class="content">
+      <section class="spread">
+        <div>
+          <h1>Precision &<br /><em>Grace</em> at 320 km/h.</h1>
+          <p style="margin-top:1.5rem">An asymmetric luxury monograph pairing a pinned telemetry sidebar with wide Bodoni Moda editorial spreads and restrained scarlet highlights.</p>
+        </div>
+        <div class="editorial-plate">ARCHIVE 01 // QUALIFYING LAP</div>
+      </section>
+      <section class="spread">
+        <div class="editorial-plate" style="aspect-ratio:16/10">ARCHIVE 02 // HELMET MONOGRAPH</div>
+        <div>
+          <h2>Built Like a<br />Print Issue.</h2>
+          <p style="margin-top:1rem">Generous negative space, hairline steel borders, and Lenis + GSAP clip-path plate reveals create unmistakable magazine poise.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script>
+    const lenis = new Lenis({ duration: 1.2 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('.editorial-plate').forEach((plate) => {
+      gsap.from(plate, {
+        clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'power4.out',
+        scrollTrigger: { trigger: plate, start: 'top 85%' }
+      });
+    });
+  </script>
+</body>
+</html>

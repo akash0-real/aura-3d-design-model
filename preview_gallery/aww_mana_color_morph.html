@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLA BOTANICA — Scroll-Morphing Color & 3D Beverage Storytelling</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FEF7E6;
+      --ink: #0E0E0E;
+      --accent: #2B3D73;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: color 0.4s ease;
+    }
+    #can-stage { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
+    main { position: relative; z-index: 10; }
+    .flavor {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 5rem clamp(1.5rem, 6vw, 5.5rem);
+    }
+    .flavor-box { max-width: 520px; }
+    .flavor:nth-child(even) .flavor-box { margin-left: auto; }
+    .pill {
+      display: inline-block;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 2px solid currentColor;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .flavor h1, .flavor h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3rem, 7.5vw, 6.4rem);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+    }
+    .flavor p { font-size: 1.12rem; line-height: 1.6; max-width: 42ch; opacity: 0.85; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="can-stage"></canvas>
+  <main>
+    <section class="flavor" data-bg="#FEF7E6" data-ink="#0E0E0E" data-can="#2B3D73">
+      <div class="flavor-box">
+        <span class="pill">01 · WILD YERBA MATE</span>
+        <h1>Botanical<br />Energy.</h1>
+        <p>Scroll down to watch the entire color universe and 3D brushed-aluminum vessel morph seamlessly across four vibrant botanical infusions.</p>
+      </div>
+    </section>
+    <section class="flavor" data-bg="#D8F36A" data-ink="#11220B" data-can="#1A6B3C">
+      <div class="flavor-box">
+        <span class="pill">02 · YUZU & LIME LEAF</span>
+        <h2>Electric<br />Citrus Pop.</h2>
+        <p>Cold-steeped organic mate meets bright Japanese yuzu zest—paired with bouncy GSAP back-out choreography and crisp lime energy.</p>
+      </div>
+    </section>
+    <section class="flavor" data-bg="#FF5938" data-ink="#FFF6EC" data-can="#FFD166">
+      <div class="flavor-box">
+        <span class="pill">03 · BLOOD ORANGE HIBISCUS</span>
+        <h2>Solar<br />Infusion.</h2>
+        <p>Sun-ripened blood orange and ruby hibiscus petals deliver zero-crash focus in an unapologetically vibrant crimson-coral world.</p>
+      </div>
+    </section>
+    <section class="flavor" data-bg="#2B3D73" data-ink="#FEF7E6" data-can="#FF5938">
+      <div class="flavor-box">
+        <span class="pill">04 · BLUEBERRY CARDAMOM</span>
+        <h2>Midnight<br />Botanical.</h2>
+        <p>Wild boreal blueberry and crushed green cardamom finish with velvety spice against deep Quebec twilight cobalt.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const lenis = new Lenis({ duration: 1.15 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    const canvas = document.getElementById('can-stage');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 6.5);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+    const key = new THREE.DirectionalLight(0xffffff, 2.4);
+    key.position.set(4, 6, 5);
+    const fill = new THREE.PointLight(0xffd166, 2.8, 18);
+    fill.position.set(-4, -2, 4);
+    scene.add(key, fill);
+
+    const vessel = new THREE.Group();
+    const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0x2b3d73, metalness: 0.45, roughness: 0.22, clearcoat: 0.8 });
+    const lidMat = new THREE.MeshStandardMaterial({ color: 0xe6e8ec, metalness: 0.92, roughness: 0.18 });
+    const canBody = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 2.85, 48), bodyMat);
+    const canTop = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.95, 0.25, 48), lidMat);
+    canTop.position.y = 1.55;
+    const canBot = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.82, 0.2, 48), lidMat);
+    canBot.position.y = -1.52;
+    vessel.add(canBody, canTop, canBot);
+    vessel.rotation.z = -0.22;
+    scene.add(vessel);
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Continuous 3D vessel choreography across scroll
+    gsap.to(vessel.rotation, {
+      y: Math.PI * 5, z: 0.22, ease: 'none',
+      scrollTrigger: { trigger: 'main', start: 'top top', end: 'bottom bottom', scrub: 1 }
+    });
+
+    // Dynamic full-page color-theme + 3D can color morph per flavor chapter
+    document.querySelectorAll('.flavor').forEach((sec) => {
+      const box = sec.querySelector('.flavor-box');
+      gsap.from(box, {
+        y: 60, opacity: 0, duration: 0.85, ease: 'back.out(1.6)',
+        scrollTrigger: { trigger: sec, start: 'top 72%', toggleActions: 'play none none reverse' }
+      });
+      ScrollTrigger.create({
+        trigger: sec,
+        start: 'top 55%',
+        end: 'bottom 55%',
+        onEnter: () => morphTheme(sec),
+        onEnterBack: () => morphTheme(sec),
+      });
+    });
+
+    function morphTheme(sec) {
+      gsap.to(document.body, { backgroundColor: sec.dataset.bg, color: sec.dataset.ink, duration: 0.75, ease: 'power2.out' });
+      const col = new THREE.Color(sec.dataset.can);
+      gsap.to(bodyMat.color, { r: col.r, g: col.g, b: col.b, duration: 0.75, ease: 'power2.out' });
+      gsap.fromTo(vessel.scale, { x: 0.9, y: 0.9, z: 0.9 }, { x: 1, y: 1, z: 1, duration: 0.65, ease: 'elastic.out(1, 0.45)' });
+    }
+
+    const clock = new THREE.Clock();
+    function loop() {
+      requestAnimationFrame(loop);
+      vessel.position.y = Math.sin(clock.getElapsedTime() * 1.8) * 0.16;
+      renderer.render(scene, camera);
+    }
+    loop();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
