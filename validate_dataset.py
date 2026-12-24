@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""ULTRA-STRICT v4 Validator for AURA Dataset & Recursive Self-Learning Critic.
+"""BRUTAL ANTI-CHEAT v5 Validator for AURA Dataset & Survival Self-Learning.
 
-Enforces:
-1. Zero primitive 3D clichés (`TorusKnotGeometry` is BANNED!).
-2. Zero hallucinated imports (`three/examples/jsm/scrolling/ScrollTrigger`, `drei-three-glb-loader`, Vue/React stubs).
-3. Zero Bootstrap slop (`#007bff`, `Arial`, `images/hero.jpg`, `// TODO`, `npm install`, `#6366f1`).
-4. Real scrollable multi-section HTML5 (`>= 2` or `>= 3` `<section>` tags, `<main>`, balanced tags via `html.parser`).
-5. Valid Three.js + GSAP runtime (`WebGLRenderer`, `requestAnimationFrame`, `renderer.render(`, lights for PBR, `gsap.registerPlugin(ScrollTrigger)`).
-6. Mode restraint: `PROFESSIONAL` <= 3 GSAP calls & no WebGL; `CRAZY` requires WebGL or ScrollTrigger.
-7. Zero domain overlap between train & val + `< 50%` pairwise 5-gram Jaccard similarity.
+Hard Vetoes (any violation = instant FAIL / 0 score):
+1. Cheating / punting: fake CodePen, JSFiddle, CodeSandbox links, or npm install tutorials.
+2. Meta-leakage: "verified sources", "extracted tone", "palette tokens", "across 4 modes".
+3. 3D clichés & hallucinations: TorusKnotGeometry, three/examples/jsm/scrolling/ScrollTrigger,
+   drei-three-glb-loader, images/hero.jpg, #007bff, Arial, #6366f1.
+4. Incomplete page: MUST be end-to-end (<header>, <main>, >= 4 <section>s, <footer>, balanced HTML5).
+5. Fake motion: PROFESSIONAL must have real :hover + transition AND 2-3 GSAP calls;
+   CRAZY must have Three.js WebGL/GLSL/Points + requestAnimationFrame + ScrollTrigger + Lenis.
+6. Zero domain overlap + < 48% pairwise 5-gram Jaccard similarity.
 """
 
 import json
@@ -18,8 +19,15 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 BANNED_PATTERNS = [
-    ("TorusKnotGeometry", "Banned 3D primitive cliché (TorusKnotGeometry) — use custom GLSL shaders, particle fields, or spatial planes instead"),
-    ("three/examples/jsm/scrolling/ScrollTrigger", "Hallucinated import — ScrollTrigger comes from GSAP, not Three.js"),
+    ("TorusKnotGeometry", "Banned 3D primitive cliché (TorusKnotGeometry)"),
+    ("codepen.io", "CHEATING: fake external CodePen link instead of writing real code"),
+    ("jsfiddle.net", "CHEATING: fake external JSFiddle link"),
+    ("codesandbox.io", "CHEATING: fake external CodeSandbox link"),
+    ("verified sources", "Meta-training leakage in UI copy"),
+    ("extracted tone", "Meta-training leakage in UI copy"),
+    ("real extracted", "Meta-training leakage in UI copy"),
+    ("across 4 modes", "Meta-training leakage in UI copy"),
+    ("three/examples/jsm/scrolling/ScrollTrigger", "Hallucinated Three.js ScrollTrigger import"),
     ("drei-three-glb-loader", "Hallucinated npm package"),
     ("assets/your-model.glb", "Broken external GLB placeholder"),
     ("images/hero.jpg", "Broken local image placeholder"),
@@ -33,7 +41,7 @@ BANNED_PATTERNS = [
     ("<!-- rest of", "Truncated HTML placeholder"),
 ]
 
-MAX_JACCARD = 0.50
+MAX_JACCARD = 0.48
 MAX_EST_TOKENS = 6144
 
 
@@ -87,52 +95,65 @@ def extract_html(text: str) -> str:
     return text[idx:].strip() if idx != -1 else ""
 
 
-def validate_html_candidate(html: str, mode: str) -> list[str]:
-    """Validates a single generated HTML5 page and returns a list of error strings (empty = PASS)."""
+def validate_html_candidate(html: str, mode: str, full_reply: str = "") -> list[str]:
+    """Brutal end-to-end validator. Checks full_reply for cheating links AND html for structure/motion."""
     errors: list[str] = []
-    if not html or not html.lstrip().startswith("<!DOCTYPE html>") or "</html>" not in html:
-        return ["Output must be a complete, self-contained `<!DOCTYPE html>...</html>` document."]
+    check_blob = (full_reply + "\n" + html).lower()
 
-    low = html.lower()
     for pat, reason in BANNED_PATTERNS:
-        if pat.lower() in low:
+        if pat.lower() in check_blob:
             errors.append(f"{reason} (found `{pat}`)")
+
+    if not html or not html.lstrip().startswith("<!DOCTYPE html>") or "</html>" not in html:
+        errors.append("Missing complete self-contained `<!DOCTYPE html>...</html>` document")
+        return errors
 
     html_no_script = re.sub(r"<script\b[^>]*>.*?</script>", "<script></script>", html, flags=re.S | re.I)
     checker = StructuralHTMLChecker()
     checker.feed(html_no_script)
     tag_set = set(checker.tags)
-    for req in ("html", "head", "title", "style", "body", "main", "script"):
+
+    for req in ("html", "head", "title", "style", "body", "header", "main", "footer", "script"):
         if req not in tag_set:
-            errors.append(f"Missing required semantic HTML5 tag `<{req}>`")
+            errors.append(f"Missing required end-to-end HTML5 tag `<{req}>`")
 
     section_count = checker.tags.count("section")
-    if section_count < 3:
-        errors.append(f"Page must be a real multi-section scrollable site (>= 3 `<section>` tags, found {section_count})")
+    if section_count < 4:
+        errors.append(f"Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found {section_count})")
 
     if checker.errors:
         errors.extend(checker.errors[:3])
 
     uses_three = "from 'three'" in html or 'from "three"' in html
     if uses_three:
-        for req in ("WebGLRenderer", "requestAnimationFrame", "renderer.render("):
-            if req not in html and not (req == "renderer.render(" and ".render(" in html):
+        for req in ("WebGLRenderer", "requestAnimationFrame"):
+            if req not in html:
                 errors.append(f"Uses Three.js but missing `{req}`")
+        if ".render(" not in html:
+            errors.append("Uses Three.js but missing `renderer.render(...)` call")
         if ("MeshStandardMaterial" in html or "MeshPhysicalMaterial" in html) and "Light(" not in html:
-            errors.append("Uses PBR material without any Three.js Light (would render pitch black)")
+            errors.append("Uses PBR material without any Three.js Light")
 
     if "ScrollTrigger" in html and "gsap.registerPlugin(ScrollTrigger)" not in html:
         errors.append("Uses ScrollTrigger without `gsap.registerPlugin(ScrollTrigger)`")
 
     gsap_calls = len(re.findall(r"\bgsap\.(?:to|from|fromTo|timeline)\(", html))
+    has_hover_motion = ":hover" in html and "transition" in html
+
     if mode == "PROFESSIONAL":
         if uses_three:
             errors.append("PROFESSIONAL mode must not use heavy Three.js WebGL")
-        if gsap_calls > 3:
-            errors.append(f"PROFESSIONAL mode exceeds restraint limit ({gsap_calls} > 3 GSAP calls)")
+        if gsap_calls < 2 or gsap_calls > 3:
+            errors.append(f"PROFESSIONAL mode requires 2-3 intentional GSAP calls (found {gsap_calls})")
+        if not has_hover_motion:
+            errors.append("PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions")
     else:
         if not uses_three and "ScrollTrigger" not in html:
             errors.append("CRAZY mode must include Three.js WebGL/GLSL or GSAP ScrollTrigger choreography")
+        if "ScrollTrigger" not in html:
+            errors.append("CRAZY mode requires real GSAP ScrollTrigger choreography")
+        if "new Lenis" not in html:
+            errors.append("CRAZY mode requires Lenis smooth scroll")
 
     return errors
 
@@ -157,13 +178,13 @@ def check_file(path: Path) -> list[dict]:
 
         m_src = re.search(r"SOURCE:\s*url=(\S+)\s+domain=(\S+)\s+mode=(PROFESSIONAL|CRAZY)", asst)
         if not m_src:
-            raise ValueError(f"{path.name}:{idx} missing real-website SOURCE provenance header")
+            raise ValueError(f"{path.name}:{idx} missing real-website SOURCE header")
         url, domain, mode = m_src.groups()
 
         html = extract_html(asst)
-        errs = validate_html_candidate(html, mode)
+        errs = validate_html_candidate(html, mode, full_reply=asst)
         if errs:
-            raise ValueError(f"{path.name}:{idx} ({domain}) failed strict HTML/3D QA: {'; '.join(errs)}")
+            raise ValueError(f"{path.name}:{idx} ({domain}) failed brutal v5 QA: {'; '.join(errs)}")
 
         est_tokens = int(sum(len(m["content"]) for m in msgs) / 3.4)
         if est_tokens > MAX_EST_TOKENS:
@@ -186,9 +207,7 @@ def main() -> None:
     val_recs = check_file(data_dir / "val.jsonl")
     all_recs = train_recs + val_recs
 
-    train_domains = {r["domain"] for r in train_recs}
-    val_domains = {r["domain"] for r in val_recs}
-    overlap = train_domains & val_domains
+    overlap = {r["domain"] for r in train_recs} & {r["domain"] for r in val_recs}
     if overlap:
         raise ValueError(f"Domain leakage between train and val: {overlap}")
 
@@ -198,24 +217,19 @@ def main() -> None:
             raise ValueError(f"Duplicate reference URL: {r['url']}")
         seen_urls.add(r["url"])
 
-    max_sim = 0.0
-    max_pair = ("", "")
+    max_sim, max_pair = 0.0, ("", "")
     for i in range(len(all_recs)):
         for j in range(i + 1, len(all_recs)):
             sim = jaccard(all_recs[i]["ngrams"], all_recs[j]["ngrams"])
             if sim > max_sim:
-                max_sim = sim
-                max_pair = (all_recs[i]["domain"], all_recs[j]["domain"])
+                max_sim, max_pair = sim, (all_recs[i]["domain"], all_recs[j]["domain"])
             if sim >= MAX_JACCARD:
-                raise ValueError(
-                    f"Near-duplicate detected ({sim:.1%} >= {MAX_JACCARD:.0%}): "
-                    f"{all_recs[i]['domain']} <-> {all_recs[j]['domain']}"
-                )
+                raise ValueError(f"Near-duplicate ({sim:.1%} >= {MAX_JACCARD:.0%}): {all_recs[i]['domain']} <-> {all_recs[j]['domain']}")
 
     print(f"[PASS] train.jsonl: {len(train_recs)} unique websites | val.jsonl: {len(val_recs)} unique held-out websites")
     print(f"[PASS] Domain overlap: 0 | Max pairwise 5-gram similarity: {max_sim:.1%} ({max_pair[0]} vs {max_pair[1]})")
     print(f"[PASS] Modes: PROFESSIONAL={sum(r['mode']=='PROFESSIONAL' for r in all_recs)}, CRAZY={sum(r['mode']=='CRAZY' for r in all_recs)}")
-    print("[PASS] Strict v4 gates: 0 TorusKnot clichés, 0 hallucinated imports, >=3 sections/page, valid HTML5/WebGL/GSAP.")
+    print("[PASS] Brutal v5 gates: end-to-end <header>..<footer>, >=4 sections, real motion, 0 cheats, 0 TorusKnot.")
 
 
 if __name__ == "__main__":

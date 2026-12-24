@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
-"""AURA Reward-Guided Recursive Self-Learning Loop (STaR + DPO Pair Harvester).
+"""AURA Survival-Points Recursive Self-Learning (STaR + DPO + Brutal +2/-3 Elimination).
 
-How it works:
-1. Prompts your local AURA model via LM Studio (`http://localhost:1234/v1/chat/completions`).
-2. Grades every candidate with `reward_model.score_candidate()` (0-100 multi-axis reward).
-3. If reward < `--min-reward` (default 80/100) or any hard QA veto fires, feeds the exact
-   numeric breakdown + critique back to AURA for up to `--max-repairs` self-improvement rounds.
-4. Accepts ONLY high-reward (>= 80/100) unique candidates into `data/self_learned.jsonl`.
-5. Whenever AURA improves from a rejected attempt to a passing high-reward attempt, ALSO logs
-   a `{prompt, chosen, rejected, chosen_reward, rejected_reward}` pair into `data/dpo_pairs.jsonl`
-   for future DPO/ORPO preference training, and tracks progress in `data/reward_history.json`!
+Survival Mechanics:
+- Starts with `points = 2` (2 shots before going out!).
+- Each brief gets at most `2` shots (`--max-shots 2`).
+- PASS (`reward >= 90.0/100` AND 0 anti-cheat vetoes): `+2` survival points -> saved as a GEM!
+- FAIL (`reward < 90.0/100` OR any veto/cheat): `-3` survival points + logged as rejected DPO sample.
+- If `points <= 0`: ELIMINATED — loop halts immediately so weak checkpoints can't pollute the dataset!
 """
 
 import argparse
@@ -23,16 +20,16 @@ from reward_model import score_candidate
 from validate_dataset import extract_html, token_ngrams
 
 SELF_LEARN_BRIEFS = [
-    ("PROFESSIONAL", "fintech_treasury", "Build a complete scrollable 4-section company website for a modern treasury & cashflow platform called Meridian. Deep obsidian-navy and warm amber accents, max 2 subtle animations, single HTML5 file."),
-    ("CRAZY", "botanical_soda", "Go crazy and build a complete 4-section single-file HTML5 storytelling website for a sparkling yuzu & hibiscus botanical drink called Zestia. Use a custom Three.js GLSL liquid shader or 3D particle wave field (NO TorusKnotGeometry!), Lenis smooth scroll, GSAP ScrollTrigger, and vibrant non-generic colors."),
-    ("PROFESSIONAL", "climate_hardware", "Create a crisp light-mode product website for a Nordic grid-scale battery company called NordCell. Warm alabaster, slate navy, signal orange accents, 4 semantic sections, max 2 subtle animations, single HTML5 file."),
-    ("CRAZY", "orbital_cinema", "Build an insane 4-section interactive film studio showcase called Solis Pictures with sticky scroll-over curtain chapters, mix-blend-mode navigation, Lenis + GSAP ScrollTrigger depth scaling, and cinema noir + vermilion colors in a single HTML5 file."),
-    ("PROFESSIONAL", "ai_compiler", "Design a clean developer infrastructure website for a Rust-based edge compiler called ForgeRT. Charcoal ink, emerald highlights, 4 clear sections (hero, metrics, bento architecture, CTA), max 2 subtle animations, single HTML5 file."),
-    ("CRAZY", "sonic_atelier", "Create a wild Awwwards-level interactive spatial audio showcase called Kinetix Sound using a custom Three.js WebGL GLSL wave shader + GSAP pinned horizontal exhibition gallery (NO TorusKnotGeometry!), single HTML5 file."),
+    ("PROFESSIONAL", "coastal_realty", "Build a complete end-to-end single-file HTML5 website (header, nav, hero, featured properties, agency stats, client inquiry CTA, footer) for a luxury coastal real estate agency called Solis Estates. Use a warm sandstone/terracotta Figma editorial palette, 2-3 subtle GSAP entrances, and crisp hover transitions. Output ONLY Art Direction + ```html ... ```."),
+    ("CRAZY", "botanical_elixir", "Go crazy and build a complete end-to-end 4-section + footer single-file HTML5 storytelling website for a sparkling yuzu & hibiscus drink called Zestia. Use a custom Three.js GLSL liquid shader or GPU THREE.Points wave field (NO TorusKnotGeometry!), Lenis smooth scroll, scrubbed GSAP ScrollTrigger, and vibrant Figma citrus/tropicana colors."),
+    ("PROFESSIONAL", "treasury_os", "Create a crisp end-to-end product website (header, nav, 4 sections, footer) for a fintech treasury platform called Meridian. Deep forest canopy + warm brass accents, 2-3 subtle GSAP reveals, tactile hover elevation, single HTML5 file."),
+    ("CRAZY", "cinema_house", "Build an insane end-to-end 4-section + footer interactive film studio showcase called Solis Pictures with sticky scroll-over curtain chapters, mix-blend-mode nav, Lenis + scrubbed GSAP ScrollTrigger, and sunset-flare cinema colors in a single HTML5 file."),
+    ("PROFESSIONAL", "edge_compiler", "Design a clean developer platform website (header, nav, 4 sections, footer) for a Rust edge compiler called ForgeRT. Obsidian charcoal, vibrant studio coral & emerald accents, 2-3 subtle GSAP animations + hover states, single HTML5 file."),
+    ("CRAZY", "spatial_audio", "Create an Awwwards-level end-to-end 4-section + footer interactive spatial audio showcase called Kinetix Sound using a custom Three.js WebGL GLSL shader + scrubbed GSAP ScrollTrigger + Lenis (NO TorusKnotGeometry!), single HTML5 file."),
 ]
 
 
-def call_lm_studio(endpoint: str, messages: list[dict], temperature: float = 0.6) -> str:
+def call_lm_studio(endpoint: str, messages: list[dict], temperature: float = 0.55) -> str:
     payload = json.dumps({
         "messages": messages,
         "temperature": temperature,
@@ -60,10 +57,11 @@ def load_existing_ngrams(data_dir: Path) -> list[set]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="AURA Reward-Guided Recursive Self-Learning")
+    parser = argparse.ArgumentParser(description="AURA Brutal +2/-3 Survival Self-Learning")
     parser.add_argument("--endpoint", default="http://localhost:1234/v1/chat/completions")
-    parser.add_argument("--min-reward", type=float, default=80.0, help="Minimum 0-100 reward to accept into training set")
-    parser.add_argument("--max-repairs", type=int, default=3)
+    parser.add_argument("--min-reward", type=float, default=90.0, help="Gem-only pass bar (default 90/100)")
+    parser.add_argument("--max-shots", type=int, default=2, help="Max 2 shots per brief before elimination")
+    parser.add_argument("--start-points", type=int, default=2, help="Starting survival points (pass +2, fail -3)")
     parser.add_argument("--rounds", type=int, default=len(SELF_LEARN_BRIEFS))
     args = parser.parse_args()
 
@@ -72,12 +70,18 @@ def main() -> None:
     out_dpo = data_dir / "dpo_pairs.jsonl"
     hist_path = data_dir / "reward_history.json"
     existing_ngrams = load_existing_ngrams(data_dir)
-
     history = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
+
+    points = args.start_points
     accepted, dpo_logged = 0, 0
+    print(f"[SURVIVAL START] Points={points} | Pass=+2 (>= {args.min_reward:.0f}/100) | Fail=-3 | MaxShots={args.max_shots}")
 
     for mode, slug, brief in SELF_LEARN_BRIEFS[: args.rounds]:
-        print(f"\n=== Reward Self-Learning: {slug} [{mode}] (target >= {args.min_reward:.0f}/100) ===")
+        if points <= 0:
+            print(f"\n[ELIMINATED] Survival points dropped to {points} <= 0. Halting run—retrain model before next attempt!")
+            break
+
+        print(f"\n=== Brief: {slug} [{mode}] | Survival Points: {points} ===")
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": brief},
@@ -85,18 +89,18 @@ def main() -> None:
 
         best_reply, best_rb = None, None
         worst_reply, worst_rb = None, None
+        passed = False
 
-        for attempt in range(1, args.max_repairs + 1):
+        for shot in range(1, args.max_shots + 1):
             try:
-                reply = call_lm_studio(args.endpoint, messages, temperature=0.65 if attempt == 1 else 0.45)
+                reply = call_lm_studio(args.endpoint, messages, temperature=0.6 if shot == 1 else 0.4)
             except Exception as exc:
                 print(f"  [ERROR] Cannot reach LM Studio at {args.endpoint}: {exc}")
-                print("  Start LM Studio -> Developer -> Start Server (port 1234) and re-run.")
                 return
 
             html = extract_html(reply)
-            rb = score_candidate(html, mode, existing_ngrams)
-            print(f"  Attempt {attempt}: {rb.summary()}")
+            rb = score_candidate(html, mode, existing_ngrams, full_reply=reply)
+            print(f"  Shot {shot}/{args.max_shots}: {rb.summary()}")
 
             if best_rb is None or rb.total > best_rb.total:
                 best_reply, best_rb = reply, rb
@@ -104,61 +108,54 @@ def main() -> None:
                 worst_reply, worst_rb = reply, rb
 
             if rb.total >= args.min_reward and not rb.veto_errors:
-                print(f"  [ACCEPTED] Passed threshold ({rb.total:.1f} >= {args.min_reward:.0f})!")
+                passed = True
                 break
 
-            critique_lines = [f"- [VETO] {e}" for e in rb.veto_errors] + [f"- [BOOST] {f}" for f in rb.feedback]
+            critique = [f"- [VETO] {e}" for e in rb.veto_errors] + [f"- [BOOST] {f}" for f in rb.feedback]
             messages.append({"role": "assistant", "content": reply})
             messages.append({
                 "role": "user",
                 "content": (
-                    f"Reward Score: {rb.summary()} (target >= {args.min_reward:.0f}/100).\n"
-                    "Fix every VETO and apply the BOOST improvements below, then return ONLY the upgraded Art Direction + complete runnable ```html ... ``` file:\n"
-                    + "\n".join(critique_lines)
+                    f"SHOT {shot} FAILED ({rb.summary()} — need >= {args.min_reward:.0f}/100, 0 vetoes). "
+                    "This is your FINAL shot before elimination (-3 points). Fix EVERY item below and return ONLY Art Direction + complete runnable ```html ... ```:\n"
+                    + "\n".join(critique)
                 ),
             })
 
-        history.append({
-            "ts": datetime.now(timezone.utc).isoformat(),
-            "slug": slug,
-            "mode": mode,
-            "best_reward": best_rb.total if best_rb else 0.0,
-            "worst_reward": worst_rb.total if worst_rb else 0.0,
-            "accepted": bool(best_rb and best_rb.total >= args.min_reward and not best_rb.veto_errors),
-        })
-
-        if best_rb and best_rb.total >= args.min_reward and not best_rb.veto_errors and best_reply:
-            tagged_best = f"<!-- SOURCE: url=self-learned://{slug} domain=self-learned.{slug} mode={mode} reward={best_rb.total} -->\n{best_reply}"
-            rec = {
-                "messages": [
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": brief},
-                    {"role": "assistant", "content": tagged_best},
-                ]
-            }
+        if passed and best_rb and best_reply:
+            points += 2
+            print(f"  [GEM ACCEPTED! +2 pts -> {points} pts] Score: {best_rb.total:.1f}/100")
+            tagged = f"<!-- SOURCE: url=self-learned://{slug} domain=self-learned.{slug} mode={mode} reward={best_rb.total} -->\n{best_reply}"
             with out_sft.open("a", encoding="utf-8") as f:
-                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                f.write(json.dumps({
+                    "messages": [
+                        {"role": "system", "content": SYSTEM_PROMPT},
+                        {"role": "user", "content": brief},
+                        {"role": "assistant", "content": tagged},
+                    ]
+                }, ensure_ascii=False) + "\n")
             existing_ngrams.append(token_ngrams(extract_html(best_reply), n=5))
             accepted += 1
-
-            # Log DPO preference pair whenever self-repair meaningfully improved the reward
             if worst_rb and worst_reply and (best_rb.total - worst_rb.total) >= 15.0:
-                dpo_rec = {
-                    "prompt": brief,
-                    "chosen": tagged_best,
-                    "rejected": worst_reply,
-                    "chosen_reward": best_rb.total,
-                    "rejected_reward": worst_rb.total,
-                    "mode": mode,
-                }
                 with out_dpo.open("a", encoding="utf-8") as f:
-                    f.write(json.dumps(dpo_rec, ensure_ascii=False) + "\n")
+                    f.write(json.dumps({
+                        "prompt": brief, "chosen": tagged, "rejected": worst_reply,
+                        "chosen_reward": best_rb.total, "rejected_reward": worst_rb.total, "mode": mode,
+                    }, ensure_ascii=False) + "\n")
                 dpo_logged += 1
         else:
-            print(f"  [REJECTED] Best reward {best_rb.total if best_rb else 0:.1f}/100 < {args.min_reward:.0f}.")
+            points -= 3
+            print(f"  [FAILED! -3 pts -> {points} pts] Best was {best_rb.total if best_rb else 0:.1f}/100")
+
+        history.append({
+            "ts": datetime.now(timezone.utc).isoformat(),
+            "slug": slug, "mode": mode,
+            "best_reward": best_rb.total if best_rb else 0.0,
+            "passed": passed, "survival_points_after": points,
+        })
 
     hist_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
-    print(f"\n[DONE] Accepted SFT: {accepted} -> {out_sft} | DPO preference pairs: {dpo_logged} -> {out_dpo}")
+    print(f"\n[SURVIVAL END] Final Points={points} | Gems Accepted={accepted} | DPO Pairs={dpo_logged}")
 
 
 if __name__ == "__main__":
