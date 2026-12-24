@@ -1,74 +1,48 @@
 [
-  {
-    "slug": "beachhack",
-    "url": "https://www.beachhack.in/",
-    "mode": "CRAZY",
-    "focus": "coastal hackathon theme, vibrant colors, and energetic visual design"
-  },
-  {
-    "slug": "vivmgmt",
-    "url": "https://vivmgmt.com/",
-    "mode": "PROFESSIONAL",
-    "focus": "editorial photography agency transitions and refined restrained motion"
-  },
-  {
-    "slug": "neutomni",
-    "url": "https://neutomni.com/",
-    "mode": "CRAZY",
-    "focus": "scrolling animations, studio layout pacing, and crisp contrast"
-  },
-  {
-    "slug": "nabilissa",
-    "url": "https://nabilissa.com/",
-    "mode": "CRAZY",
-    "focus": "cinematography, filmic pacing, and visual storytelling"
-  },
-  {
-    "slug": "charlesleclerc",
-    "url": "https://charlesleclerc.com/en/",
-    "mode": "PROFESSIONAL",
-    "focus": "editorial layout hierarchy, monochrome contrast, and visual poise"
-  },
-  {
-    "slug": "landonorris",
-    "url": "https://landonorris.com/",
-    "mode": "CRAZY",
-    "focus": "3D hero presence, high-energy volt color palette, and kinetic animations"
-  },
-  {
-    "slug": "yugaantar",
-    "url": "https://yugaantar.org/",
-    "mode": "CRAZY",
-    "focus": "atmospheric festival theme, deep palette, and event storytelling"
-  },
-  {
-    "slug": "loopsii",
-    "url": "https://loopsii.com/",
-    "mode": "PROFESSIONAL",
-    "focus": "clean product-company layouts, tactile surfaces, and restrained micro-motion"
-  },
-  {
-    "slug": "igloo",
-    "url": "https://www.igloo.inc/",
-    "mode": "CRAZY",
-    "focus": "interactive 3D WebGL spatial world and tactile interactions"
-  },
-  {
-    "slug": "kprverse",
-    "url": "https://kprverse.com/",
-    "mode": "CRAZY",
-    "focus": "multi-act interactive story animations and bold cyber-editorial design"
-  },
-  {
-    "slug": "manayerbamate",
-    "url": "https://en.manayerbamate.com/",
-    "mode": "CRAZY",
-    "focus": "vibrant multi-color palette and playful scroll-triggered animations"
-  },
-  {
-    "slug": "ecell_rvu",
-    "url": "https://ecell-rvu.vercel.app/",
-    "mode": "PROFESSIONAL",
-    "focus": "clean startup platform layout, warm palette, and structured hierarchy"
-  }
+  {"slug": "beachhack", "url": "https://www.beachhack.in/", "mode": "CRAZY", "domain_type": "coastal hackathon", "focus": "coastal night cobalt and flamingo pink energy"},
+  {"slug": "vivmgmt", "url": "https://vivmgmt.com/", "mode": "PROFESSIONAL", "domain_type": "photography agency", "focus": "editorial roster transitions and warm sand/noir restraint"},
+  {"slug": "neutomni", "url": "https://neutomni.com/", "mode": "CRAZY", "domain_type": "digital design studio", "focus": "scroll-scrubbed stacking cards and crimson contrast"},
+  {"slug": "nabilissa", "url": "https://nabilissa.com/", "mode": "CRAZY", "domain_type": "film director portfolio", "focus": "2.39:1 widescreen cinematography and filmic pacing"},
+  {"slug": "charlesleclerc", "url": "https://charlesleclerc.com/en/", "mode": "PROFESSIONAL", "domain_type": "luxury athlete monograph", "focus": "asymmetric editorial magazine spreads and midnight navy"},
+  {"slug": "landonorris", "url": "https://landonorris.com/", "mode": "CRAZY", "domain_type": "motorsport flagship", "focus": "3D visor hero, volt lime accent, and kinetic speed"},
+  {"slug": "yugaantar", "url": "https://yugaantar.org/", "mode": "CRAZY", "domain_type": "tech & culture festival", "focus": "celestial deep indigo theme and orbital 3D stage"},
+  {"slug": "loopsii", "url": "https://loopsii.com/", "mode": "PROFESSIONAL", "domain_type": "freelancer SaaS platform", "focus": "modular bento grid, warm neutrals, and pistachio lime"},
+  {"slug": "igloo", "url": "https://www.igloo.inc/", "mode": "CRAZY", "domain_type": "3D spatial WebGL studio", "focus": "crystalline 3D monolith, drag-to-orbit, and frosted HUD"},
+  {"slug": "kprverse", "url": "https://kprverse.com/", "mode": "CRAZY", "domain_type": "interactive story universe", "focus": "multi-act cyber storytelling and chamfered coordinate HUD"},
+  {"slug": "manayerbamate", "url": "https://en.manayerbamate.com/", "mode": "CRAZY", "domain_type": "botanical beverage brand", "focus": "vibrant scroll-triggered full-page color morphing and 3D vessel"},
+  {"slug": "ecell_rvu", "url": "https://ecell-rvu.vercel.app/", "mode": "PROFESSIONAL", "domain_type": "startup summit platform", "focus": "warm ivory and founder amber structured hierarchy"},
+
+  {"slug": "linear", "url": "https://linear.app/", "mode": "PROFESSIONAL", "domain_type": "developer issue tracker", "focus": "precision dark-mode glass hairline borders and restrained micro-motion"},
+  {"slug": "raycast", "url": "https://www.raycast.com/", "mode": "PROFESSIONAL", "domain_type": "macOS productivity launcher", "focus": "rich crimson-dark obsidian surfaces and crisp command-palette UI"},
+  {"slug": "resend", "url": "https://resend.com/", "mode": "PROFESSIONAL", "domain_type": "developer email API", "focus": "monochrome precision, clean code cards, and subtle specular light"},
+  {"slug": "vercel", "url": "https://vercel.com/", "mode": "PROFESSIONAL", "domain_type": "cloud deployment platform", "focus": "architectural grid lines, ultra-high contrast monochrome, and crisp hierarchy"},
+  {"slug": "stripe", "url": "https://stripe.com/", "mode": "PROFESSIONAL", "domain_type": "financial infrastructure", "focus": "luminous mesh gradients, crisp light surfaces, and data clarity"},
+  {"slug": "framer", "url": "https://www.framer.com/", "mode": "PROFESSIONAL", "domain_type": "interactive web builder", "focus": "bold dark canvas, tactile component showcases, and sharp typography"},
+  {"slug": "teenage_engineering", "url": "https://teenage.engineering/", "mode": "PROFESSIONAL", "domain_type": "industrial audio hardware", "focus": "Dieter Rams Swiss grid, signal orange hardware accents, and raw clarity"},
+  {"slug": "nothing_tech", "url": "https://nothing.tech/", "mode": "PROFESSIONAL", "domain_type": "consumer hardware brand", "focus": "dot-matrix technical typography, monochrome minimalism, and red signal dot"},
+  {"slug": "supabase", "url": "https://supabase.com/", "mode": "PROFESSIONAL", "domain_type": "Postgres developer platform", "focus": "emerald-on-charcoal dark engineering aesthetic and modular feature grid"},
+  {"slug": "railway", "url": "https://railway.com/", "mode": "PROFESSIONAL", "domain_type": "cloud infrastructure", "focus": "deep space charcoal, warm magenta/amber status badges, and clean cards"},
+  {"slug": "loom", "url": "https://www.loom.com/", "mode": "PROFESSIONAL", "domain_type": "async video workspace", "focus": "approachable warm light surfaces, crisp rounded cards, and clear hierarchy"},
+  {"slug": "cal_com", "url": "https://cal.com/", "mode": "PROFESSIONAL", "domain_type": "open-source scheduling SaaS", "focus": "clean editorial monochrome light mode with crisp hairline borders"},
+  {"slug": "clerk", "url": "https://clerk.com/", "mode": "PROFESSIONAL", "domain_type": "authentication platform", "focus": "tactile UI component previews, subtle surface depth, and crisp typography"},
+  {"slug": "polestar", "url": "https://www.polestar.com/us/", "mode": "PROFESSIONAL", "domain_type": "Scandinavian electric vehicle", "focus": "Nordic alabaster minimalism, warm gold accents, and automotive poise"},
+  {"slug": "rivian", "url": "https://rivian.com/", "mode": "PROFESSIONAL", "domain_type": "adventure electric vehicles", "focus": "earthy forest/sand/amber palette and editorial photography grid"},
+  {"slug": "aesop", "url": "https://www.aesop.com/", "mode": "PROFESSIONAL", "domain_type": "botanical skincare house", "focus": "warm parchment cream (#FFFEF2), charcoal ink, and apothecary serif poise"},
+  {"slug": "bang_olufsen", "url": "https://www.bang-olufsen.com/", "mode": "PROFESSIONAL", "domain_type": "luxury Danish acoustics", "focus": "brushed aluminum warmth, champagne gold, and spacious editorial pacing"},
+
+  {"slug": "lusion", "url": "https://lusion.co/", "mode": "CRAZY", "domain_type": "creative WebGL studio", "focus": "real-time 3D fluid/cloth WebGL hero, bold cobalt/cream contrast, and kinetic scroll"},
+  {"slug": "locomotive", "url": "https://locomotive.ca/en", "mode": "CRAZY", "domain_type": "digital design agency", "focus": "signature smooth scroll parallax, oversized editorial type, and rhythmic reveals"},
+  {"slug": "basement", "url": "https://basement.studio/", "mode": "CRAZY", "domain_type": "avant-garde creative studio", "focus": "brutalist pitch-black, signal orange (#FF4D00), and interactive 3D chrome"},
+  {"slug": "obys", "url": "https://obys.agency/", "mode": "CRAZY", "domain_type": "design & motion agency", "focus": "kinetic serif/sans collision, custom cursor, and WebGL image distortion"},
+  {"slug": "cuberto", "url": "https://cuberto.com/", "mode": "CRAZY", "domain_type": "digital product studio", "focus": "liquid magnetic interactions, playful kinetic typography, and crisp monochrome"},
+  {"slug": "zajno", "url": "https://zajno.com/", "mode": "CRAZY", "domain_type": "creative digital agency", "focus": "bold acid/tangerine editorial palette, kinetic grids, and WebGL motion"},
+  {"slug": "exoape", "url": "https://www.exoape.com/", "mode": "CRAZY", "domain_type": "digital experience studio", "focus": "cinematic scroll storytelling, warm charcoal/ivory, and silky Lenis transitions"},
+  {"slug": "immersive_garden", "url": "https://immersive-g.com/", "mode": "CRAZY", "domain_type": "experiential WebGL studio", "focus": "3D atmospheric storytelling, poetic serif headers, and WebGL lighting"},
+  {"slug": "unseen_studio", "url": "https://unseen.co/", "mode": "CRAZY", "domain_type": "brand & digital studio", "focus": "dreamlike 3D particle/shader worlds and expressive editorial layouts"},
+  {"slug": "bruno_simon", "url": "https://bruno-simon.com/", "mode": "CRAZY", "domain_type": "interactive 3D portfolio", "focus": "playful terracotta/warm-sunlight 3D interactive WebGL playground"},
+  {"slug": "active_theory", "url": "https://activetheory.net/", "mode": "CRAZY", "domain_type": "creative technology studio", "focus": "dark futuristic WebGL shaders, chromatic glow, and spatial HUD navigation"},
+  {"slug": "studio_freight", "url": "https://studiofreight.com/", "mode": "CRAZY", "domain_type": "creative engineering studio", "focus": "Lenis creators—brutalist neon/black typography, marquee motion, and scroll physics"},
+  {"slug": "toyfight", "url": "https://toyfight.co/", "mode": "CRAZY", "domain_type": "brand & digital agency", "focus": "high-energy cobalt/coral/yellow color blocks and playful 3D character energy"},
+  {"slug": "monolith_nyc", "url": "https://www.monolith.nyc/", "mode": "CRAZY", "domain_type": "architectural creative studio", "focus": "sculptural dark stone brutalism and precision scroll transitions"},
+  {"slug": "aristide_benoist", "url": "https://www.aristidebenoist.com/", "mode": "CRAZY", "domain_type": "independent creative developer", "focus": "ultra-clean WebGL horizontal gallery, kinetic inertia, and warm paper minimalism"}
 ]

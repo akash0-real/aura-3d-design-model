@@ -4,9 +4,10 @@
     "url": "https://www.beachhack.in/",
     "domain": "www.beachhack.in",
     "mode": "CRAZY",
-    "focus": "coastal hackathon theme, vibrant colors, and energetic visual design",
+    "domain_type": "coastal hackathon",
+    "focus": "coastal night cobalt and flamingo pink energy",
     "title": "BeachHack Season 8 · India&#x27;s longest-running beachside hackathon",
-    "colors": [
+    "raw_colors": [
       "#ffffff",
       "#0a0a0a",
       "#1a4ff1",
@@ -14,71 +15,42 @@
       "#fd88d2",
       "#fb87d0",
       "#f3f3f1",
-      "#000",
       "#f5f6fa",
       "#fafafc",
       "#fafaf8",
       "#c8f03c",
       "#f4f4f2",
-      "#fff"
+      "#c2308f",
+      "#f7f7f5"
     ],
-    "css_vars": {
-      "--tw-font-weight": "initial",
-      "--tw-shadow-color": "initial",
-      "--tw-inset-shadow-color": "initial",
-      "--tw-ring-color": "initial",
-      "--tw-inset-ring-color": "initial",
-      "--tw-ring-offset-color": "#fff",
-      "--tw-drop-shadow-color": "initial",
-      "--tw-duration": "initial",
-      "--tw-ease": "initial",
-      "--font-sans": "var(--font-general-sans), system-ui, -apple-system, sans-serif",
-      "--font-mono": "ui-monospace, SFMono-Regular, Menlo, monospace",
-      "--color-pink-50": "#fdedf8",
-      "--color-black": "#0a0a0a",
-      "--color-white": "#fff",
-      "--text-xs": ".75rem",
-      "--text-xs--line-height": "calc(1 / .75)",
-      "--text-sm": ".875rem",
-      "--text-sm--line-height": "calc(1.25 / .875)",
-      "--text-base": "1rem",
-      "--text-base--line-height": "calc(1.5 / 1)",
-      "--text-lg": "1.125rem",
-      "--text-lg--line-height": "calc(1.75 / 1.125)",
-      "--text-xl": "1.25rem",
-      "--text-xl--line-height": "calc(1.75 / 1.25)"
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#0a0a0a",
+      "muted": "#5c5c5c",
+      "accent": "#1541d8",
+      "accent_2": "#1a4ff1",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x1541d8",
+      "three_fill": "0x1a4ff1"
     },
-    "fonts": [
-      "clashGrotesk",
-      "clashGrotesk Fallback",
-      "clashDisplay",
-      "clashDisplay Fallback",
-      "greatVibes",
-      "greatVibes Fallback",
-      "generalSans",
-      "generalSans Fallback"
-    ],
     "libraries": [
       "lenis",
       "nextjs"
-    ],
-    "keyframes": [
-      "@keyframes bh-draw{0%{stroke-dashoffset:1.02;opacity:0}.1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}",
-      "@keyframes bh-show{from{opacity:0}to{opacity:1}}",
-      "@keyframes bh-hide{from{opacity:1}to{opacity:0}}",
-      "@keyframes cz-drift{to{transform:translate(-50%)}}"
-    ],
-    "dom_excerpt": "<!DOCTYPE html><html lang=\"en-IN\" class=\"clashgrotesk_a5b488c7-module__lVxqFa__variable clashdisplay_b13f3fcc-module__iKhgKa__variable greatvibes_7ded794a-module__bUH-5W__variable generalsans_d8b86e2b-module__AghZjG__variable\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" href=\"/_next/static/immutable/media/GeistPixel_Square.p.3i-voztpvqxl2.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/immutable/media/GeneralSans_400-s.p.2bw9n2r1d6id1.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/immutable/media/GeneralSans_500-s.p.0k_79f4guym1z.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/immutable/media/GeneralSans_600-s.p.43ayu7ok-ea8v.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/immutable/media/GeneralSans_700-s.p.2e10_-xm6yxi6.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/immutable/media/caa3a2e1cccd8315-s.p.0zr6hhvz-h9nw.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" as=\"image\" href=\"/brand/octopus-white.svg\"/><link rel=\"preload\" as=\"image\" href=\"https://logged-assets.s3.amazonaws.com/trust-badge/2027/mlh-trust-badge-2027-white.svg\"/><link rel=\"preload\" as=\"image\" href=\"/v2/tide/cloud-1.webp\"/><link rel=\"preload\" href=\"/v2/tide/cloud-5.webp\" as=\"image\"/><link rel=\"preload\" href=\"/v2/tide/cloud-2.webp\" as=\"image\"/><link rel=\"preload\" as=\"image\" href=\"/v2/tide/cloud-4.webp\"/><link rel=\"preload\" as=\"image\" href=\"/v2/tide/cloud-3.webp\"/><link rel=\"preload\" as=\"image\" href=\"/v2/tide/cloud-7.webp\"/><link rel=\"preload\" as=\"image\" href=\"/v2/tide/cloud-8.webp\"/><link rel=\"preload\" as=\"image\" href=\"/v2/tide/sea-clear.webp\" fetchPriority=\"high\"/><link rel=\"stylesheet\" href=\"/_next/static/immutable/chunks/1-vtj_1ogwm6f.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/immutable/chunks/1r5_67_z2b7hp.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/immutable/chunks/1hl3wh51thc5p.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/immutable/chunks/30r4zz6qr9y2v.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/immutable/chunks/0-mihpyex42wx.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/immutable/chunks/36s0t0o8ux5as.js\"/><link rel=\"preload\" href=\"/v2/tide/bottle.webp\" as=\"image\"/><link rel=\"preload\" as=\"image\" href=\"/v2/tide/sea-foam.webp\"/><link rel=\"preload\" as=\"image\" href=\"/v2/tide/sea-front.webp\" fetchPriority=\"auto\"/><link rel=\"preload\" as=\"image\" href=\"/v2/tide/boat-reflect.webp\"/><link rel=\"preload\" as=\"image\" href=\"/v2/tide/boat.webp\"/><link rel=\"preload\" as=\"image\" href=\"/brand/bh8-lockup-on-dark.svg\"/><meta name=\"theme-color\" content=\"#1a4ff1\"/><title>BeachHack Season 8 · India&#x27;s longest-running beac"
+    ]
   },
   {
     "slug": "vivmgmt",
     "url": "https://vivmgmt.com/",
     "domain": "vivmgmt.com",
     "mode": "PROFESSIONAL",
-    "focus": "editorial photography agency transitions and refined restrained motion",
+    "domain_type": "photography agency",
+    "focus": "editorial roster transitions and warm sand/noir restraint",
     "title": "Photographer Agency & Commercial Photo Production — ViV MGMT",
-    "colors": [
-      "#000",
+    "raw_colors": [
+      "#000000",
       "#cf936b",
       "#444444",
       "#7e7e7e",
@@ -93,89 +65,78 @@
       "#9f6b5c",
       "#893d25"
     ],
-    "css_vars": {},
-    "fonts": [],
-    "libraries": [],
-    "keyframes": [],
-    "dom_excerpt": "<a href=#main-content>Skip to content</a><nav class=c-navbar id=js-navbar><div class=c-navbar__logo-container><a href=/ class=c-navbar__logo><svg><!-- vector --></svg> <span class=u-visually-hide>ViV Management</span></a></div><div class=c-navbar__menu-container><button aria-controls=js-navbar-links class=c-navbar__menu id=js-navbar-menu-toggle>Menu</button></div><div class=c-navbar__links id=js-navbar-links><div class=container-fluid><div class=row><div class=c-navbar__links-group><ul class=c-navbar__links-list><li class=c-navbar__links-item><a href=/artists class=c-navbar__links-link id=js-navbar-artist-toggle><svg><!-- vector --></svg><span>Artists</span></a></li></ul></div><div class=c-navbar__links-group><button aria-controls=js-mobile-menu class=c-navbar__burger id=js-burger aria-expanded=false aria-label=\"Toggle menu\"><svg><!-- vector --></svg></button><ul class=c-navbar__links-list><li class=c-navbar__links-item><a href=/news class=c-navbar__links-link><span>News</span></a></li><li class=c-navbar__links-item><a href=/about class=c-navbar__links-link><span>About</span></a></li><li class=c-navbar__links-item><a href=/all class=c-navbar__links-link><span>All</span></a></li></ul></div><div class=c-navbar__links-group><ul class=c-navbar__links-list><li class=c-navbar__links-item><a href=/production class=c-navbar__links-link><span>Production</span><svg><!-- vector --></svg></a></li></ul></div></div></div></div></nav><div class=c-navbar__mobile-menu id=js-mobile-menu aria-hidden=true><ul><li><a href=/ >Home</a></li><li><a href=/news>News</a></li><li><a href=/about>About</a></li><li><a href=mailto:katie@vivmgmt.com>Contact</a></li></ul></div><main id=main-content><div class=\"main transition-fade\" style=opacity:0><div class=c-home g-component=Home><h1 class=u-visually-hide>ViV — artist management + production</h1><div class=c-home__logo-row><svg><!-- vector --></svg><p class=c-home__tagline>Artist management + production.</p></div><div class=c-home__parallax><div class=c-home__parallax-inner><section class=c-home__gallery></section></div></div><div class=container-fluid><div class=\"row c-home__strapline-row\"><div class=c-home__strapline><span class=u-visually-hide>ViV is an artist management and production company.</span><span class=c-home__strapline-text aria-hidden=true>ViV is an artist management and production company.</span></div></div><div class=row><div class=c-home__news><h2 class=c-home__news-title>News</h2><div class=c-home__news-grid><div class=c-home__news-item><a href=/news/arturo-torres-x-marine-layer class=c-home__news-item-link><div class=c-home__news-item-media-wrap style=background-color:#a8c5d2;aspect-ratio:1500/2048><img alt=\"\" class=c-home__news-item-media height=2048 loading=lazy src=\"https://www.datocms-assets.com/196616/1779142866-arturo-torres-advertising-photographer-lifestyle-fashion-sports88.jpg?auto=format&#38;q=90&#38;w=750\" width=1500></div><h3 class=c-home__news-item-title>ARTURO TORRES x MARINE LAYER</h3></a></div"
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#0e0e0e",
+      "ink": "#f4f3ef",
+      "muted": "#959490",
+      "accent": "#893d25",
+      "accent_2": "#d0833b",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0x893d25",
+      "three_fill": "0xd0833b"
+    },
+    "libraries": []
   },
   {
     "slug": "neutomni",
     "url": "https://neutomni.com/",
     "domain": "neutomni.com",
     "mode": "CRAZY",
-    "focus": "scrolling animations, studio layout pacing, and crisp contrast",
+    "domain_type": "digital design studio",
+    "focus": "scroll-scrubbed stacking cards and crimson contrast",
     "title": "Digital Design &amp; Webflow Studio - Neutomni",
-    "colors": [
-      "#fff",
+    "raw_colors": [
+      "#ffffff",
       "#f6f6f6",
       "#cf1830",
       "#d31531",
-      "#ddd",
-      "#222",
+      "#dddddd",
+      "#222222",
       "#3898ec",
-      "#ccc",
+      "#cccccc",
       "#f2f2f2",
       "#141414",
       "#f0f0f0",
-      "#333",
-      "#000",
+      "#333333",
+      "#000000",
       "#fafafa"
     ],
-    "css_vars": {
-      "--_typography---font-secondary": "\"Vazirmatn Local\",sans-serif",
-      "--_colors---text-colors--main-text-color": "var(--_colors---base-colors--red)",
-      "--_typography---text-size--main-text": "15px",
-      "---text-size--line-height-main": "120%",
-      "--_colors---base-colors--red": "#cf1830",
-      "--_colors---base-colors--white": "white",
-      "--_typography---font-tertiary": "\"Firacode Local\",Arial,sans-serif",
-      "--_typography---text-size--jumbo-text": "32px",
-      "--_colors---bg-colors--bg-primary": "var(--_colors---base-colors--white)",
-      "--_colors---base-colors--blue": "#6db1f0",
-      "--_colors---text-colors--headings-color": "var(--_colors---base-colors--red)",
-      "--_typography---font-primary": "\"Editorial new Local\",sans-serif",
-      "--_typography---text-size--small-text": "13px",
-      "--_colors---bg-colors--bg-tertiary": "var(--_colors---base-colors--red)",
-      "--_colors---bg-colors--accent-color": "var(--_colors---base-colors--blue)",
-      "--_colors---text-colors--title-color": "var(--_colors---base-colors--red)",
-      "--_colors---base-colors--grey": "#f8f4f4"
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#222222",
+      "muted": "#747474",
+      "accent": "#d31531",
+      "accent_2": "#cf1830",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xd31531",
+      "three_fill": "0xcf1830"
     },
-    "fonts": [
-      "inherit !important",
-      "monospace",
-      "webflow-icons",
-      "Arial,sans-serif",
-      "unset",
-      "serif",
-      "Helvetica Neue,Helvetica,Ubuntu,Segoe UI,Verdana,sans-serif",
-      "Italic Local"
-    ],
     "libraries": [
       "gsap",
       "lenis",
       "lottie",
       "webflow"
-    ],
-    "keyframes": [
-      "@keyframes pulse-animation-white { 0% { transform: rotate(45deg) scale(1.1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); } 50% { transform: rotate(90deg) scale(1.2); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0); } 100% { transform: rotate(135deg) scale(1.1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }",
-      "@keyframes pulse-animation { 0% { transform: rotate(45deg) scale(1.1); box-shadow: 0 0 0 0 rgba(207, 24, 48, 0.55); } 50% { transform: rotate(90deg) scale(1.2); box-shadow: 0 0 0 4px rgba(0, 0, 0, 0); } 100% { transform: rotate(135deg) scale(1.1); box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); } }",
-      "@keyframes spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}"
-    ],
-    "dom_excerpt": "<div flowappz-cookie-consent-container=\"true\" class=\"flowappz-cookie-consent-hide-popup\"><div class=\"flowappz-cookie-consent-code w-embed\"></div><div flowappz-cookie-popup=\"true\" class=\"cookie-popup\"><div class=\"flowappz-consent-popup-content-20\"><h2 class=\"h2 cookie\">Who would’ve thought? <br/>‍<span class=\"italic-text\">We use cookies.</span></h2><div class=\"flowappz-cookie-popup-content-paragraph-30\"><p class=\"paragraph cookie\">Our use is limited to help personalize content, tailor and measure ads, and provide a better experience, as outlined in our <a href=\"https://cdn.prod.website-files.com/696f937263525fd559c6ea5f/6aa7bac827f3ee081d508f13_PrivacyPolicy.pdf\" target=\"_blank\" class=\"pp-link light\">Privacy Policy</a></p></div><div class=\"flowappz-cookie-popup-btn-wrapper-9\"><a flowappz-cookie-command=\"accept-all\" href=\"#\" class=\"allow-btn w-button\">Allow All</a><a flowappz-cookie-command=\"reject-all\" href=\"#\" class=\"reject-btn w-button\">Reject</a><a flowappz-cookie-command=\"manage-settings\" href=\"#\" class=\"customize-btn w-button\">Customize</a></div><div class=\"flowappz-cookie-consent-code w-embed\"></div></div></div><div flowappz-cookie-settings-wrapper=\"true\" class=\"flowappz-cookie-consent-preference-manager-wrapper-10\"><div custom-scrollbar=\"true\" class=\"flowappz-preference-container-17\"><div class=\"flowappz-settings-content-wrapper-3\"><div flowappz-cookie-command=\"close-settings\" class=\"flowappz-cookie-settings-close-btn-16\"><img src=\"https://cdn.prod.website-files.com/696f937263525fd559c6ea5f/6aa2a1018163696ce7df2d16_Frame.png\" loading=\"lazy\" alt=\"\" class=\"close-icon\"/></div><div class=\"flowappz-cookie-title-wrapper\"><h2 class=\"h2 cookie-settings\">How would you <br/>like <span class=\"italic\">your cookies?</span></h2><p class=\"paragraph\">We use cookies and similar technologies to help personalise content, tailor and measure ads, and provide a better experience, as outlined in our <a href=\"https://cdn.prod.website-files.com/696f937263525fd559c6ea5f/6aa7bac827f3ee081d508f13_PrivacyPolicy.pdf\" target=\"_blank\" class=\"pp-link\">Privacy Policy</a></p></div><div class=\"flowappz-cookie-settings-wrapper-5\"><div class=\"form-block w-form\"><form id=\"email-form\" name=\"email-form\" data-name=\"Email Form\" method=\"get\" class=\"cookie-setting-block\" data-wf-page-id=\"696f937363525fd559c6eb04\" data-wf-element-id=\"36037a29-96ef-e717-b7d1-c2d2c82d3bda\" data-turnstile-sitekey=\"0x4AAAAAAAQTptj2So4dx43e\"><div class=\"flowappz-cookie-setting-content-wrapper-16\"><label class=\"w-checkbox coockie-setting-grid\"><div class=\"w-checkbox-input w-checkbox-input--inputType-custom flowappz-cookie-setting-input-9 w--redirected-checked\"></div><input type=\"checkbox\" name=\"checkbox\" id=\"checkbox\" data-name=\"Checkbox\" flowappz-cookie-choice=\"necessary\" style=\"opacity:0;position:absolute;z-index:-1\" checked=\"\"/><span class=\"cookie-setthing-title w-form-label\" for=\"checkbox\">Necessary </span><p class=\"cookie-setting-paragraph\">These items required to enable basic website functionality</p><"
+    ]
   },
   {
     "slug": "nabilissa",
     "url": "https://nabilissa.com/",
     "domain": "nabilissa.com",
     "mode": "CRAZY",
-    "focus": "cinematography, filmic pacing, and visual storytelling",
+    "domain_type": "film director portfolio",
+    "focus": "2.39:1 widescreen cinematography and filmic pacing",
     "title": "Nabil Issa",
-    "colors": [
-      "#000",
+    "raw_colors": [
+      "#000000",
       "#f1f1f1",
       "#0b0b0b",
-      "#fff",
+      "#ffffff",
       "#e10000",
       "#2e9a00",
       "#007aff",
@@ -184,112 +145,79 @@
       "#010101",
       "#0e0e0e"
     ],
-    "css_vars": {
-      "--font-helvetica-light": "\"HelveticaNeueLight\"",
-      "--font-helvetica-bold": "\"HelveticaNeueBold\"",
-      "--font-helvetica-thin": "\"HelveticaNeueThin\"",
-      "--font-gotham-book": "\"GothamBook\"",
-      "--font-gotham-light": "\"GothamLight\"",
-      "--font-gotham-medium": "\"GothamMedium\"",
-      "--font-gotham-thin": "\"GothamThin\"",
-      "--font-gotham-con-thin": "\"GothamConThin\"",
-      "--default-ease": "cubic-bezier(.83,0,.17,1)",
-      "--duration": ".8s"
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#0b0b0b",
+      "ink": "#f1f1f1",
+      "muted": "#929292",
+      "accent": "#e10000",
+      "accent_2": "#2e9a00",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0xe10000",
+      "three_fill": "0x2e9a00"
     },
-    "fonts": [
-      "HelveticaNeueThin",
-      "HelveticaNeueLight",
-      "HelveticaNeueBold",
-      "GothamLight",
-      "GothamMedium",
-      "GothamBook",
-      "GothamThin",
-      "GothamConThin"
-    ],
     "libraries": [
       "lenis"
-    ],
-    "keyframes": [
-      "@keyframes ticker{0%{transform:translate(0)}to{transform:translate(-100%)}}",
-      "@keyframes shine{to{background-position:130% 0}}",
-      "@keyframes swiper-preloader-spin{0%{transform:rotate(0)}to{transform:rotate(1turn)}}"
-    ],
-    "dom_excerpt": "<div id=\"__nuxt\"><div><span></span><main class=\"page\" data-v-0441ea5a><header class=\"header\" data-v-0441ea5a data-v-3406ae5c><div class=\"logo\" data-v-3406ae5c data-v-0261d1e5><img class=\"logo-white\" src=\"/white.svg\" alt=\"\" data-v-0261d1e5><img class=\"logo-black\" src=\"/black.svg\" alt=\"\" data-v-0261d1e5></div><div class=\"header-btn\" data-v-3406ae5c data-v-f763b775><div class=\"animation-container\" data-v-f763b775 data-v-9ff88b5c><div class=\"btn l1-bold\" data-v-9ff88b5c><div class=\"btn-decor\" data-v-9ff88b5c><svg><!-- vector --></svg></div><div class=\"btn-wrap\" data-v-9ff88b5c><div class=\"btn-text\" data-v-9ff88b5c>Get in Touch</div><div class=\"btn-text\" data-v-9ff88b5c>Get in Touch</div></div></div></div></div><div class=\"burger-wrap\" data-v-3406ae5c data-v-66c93a80><button class=\"burger\" data-v-66c93a80><span data-v-66c93a80></span><span data-v-66c93a80></span></button></div></header><div class=\"menu-wrap\" data-v-0441ea5a data-v-2093fdf1><div class=\"blur\" data-v-2093fdf1></div><menu class=\"menu\" data-lenis-prevent data-v-2093fdf1><nav class=\"nav\" data-v-2093fdf1 data-v-590d5973><button href=\"stChapterOne\" class=\"item nav-item\" data-v-590d5973><span class=\"item-chapter l1-bold\" data-v-590d5973>chapter I</span><div class=\"animation-container item-name h2-thin\" data-v-590d5973 data-v-22443bec><div class=\"link\" data-v-22443bec><div class=\"link-text\" data-v-22443bec>About</div><div class=\"link-text\" data-v-22443bec>About</div></div></div><span class=\"item-line\" data-v-590d5973><span class=\"item-line-hover\" data-v-590d5973></span></span></button><div class=\"item-wrap nav-item\" data-v-590d5973><div class=\"item\" data-v-590d5973><span class=\"item-chapter l1-bold\" data-v-590d5973><span class=\"item-chapter-text\" data-v-590d5973>chapter II-IV</span></span><div class=\"animation-container item-name h2-thin\" data-v-590d5973 data-v-22443bec><div class=\"link\" data-v-22443bec><div class=\"link-text\" data-v-22443bec>works</div><div class=\"link-text\" data-v-22443bec>works</div></div></div><svg><!-- vector --></svg></div><div class=\"submenu\" data-v-590d5973><button class=\"submenu-item\" href=\"stChapterTwo\" data-v-590d5973><span class=\"item-chapter l1-bold\" data-v-590d5973><span class=\"item-chapter-text\" data-v-590d5973>chapter II</span></span><div class=\"animation-container item-name h2-thin\" data-v-590d5973 data-v-22443bec><div class=\"link\" data-v-22443bec><div class=\"link-text\" data-v-22443bec>interior</div><div class=\"link-text\" data-v-22443bec>interior</div></div></div></button><button class=\"submenu-item\" href=\"stChapterThree\" data-v-590d5973><span class=\"item-chapter l1-bold\" data-v-590d5973><span class=\"item-chapter-text\" data-v-590d5973>chapter III</span></span><div class=\"animation-container item-name h2-thin\" data-v-590d5973 data-v-22443bec><div class=\"link\" data-v-22443bec><div class=\"link-text\" data-v-22443bec>object</div><div class=\"link-text\" data-v-22443bec>object</div></div></div></button><button class=\"submenu-item\" href=\"stChapterFour\" data-v-590d5973><s"
+    ]
   },
   {
     "slug": "charlesleclerc",
     "url": "https://charlesleclerc.com/en/",
     "domain": "charlesleclerc.com",
     "mode": "PROFESSIONAL",
-    "focus": "editorial layout hierarchy, monochrome contrast, and visual poise",
+    "domain_type": "luxury athlete monograph",
+    "focus": "asymmetric editorial magazine spreads and midnight navy",
     "title": "Ferrari F1 Driver Charles Leclerc | Official Website",
-    "colors": [
+    "raw_colors": [
+      "#ffffff",
       "#9797a5",
       "#000016",
-      "#ffffff",
-      "#fff",
       "#f1f1f1",
+      "#000000",
       "#ccccd7",
       "#32373c",
       "#e4032e",
       "#95c4eb",
-      "#000",
-      "#000000",
       "#abb8c3",
       "#f78da7",
-      "#cf2e2e"
+      "#cf2e2e",
+      "#ff6900",
+      "#fcb900"
     ],
-    "css_vars": {
-      "--wp--preset--color--black": "#000000",
-      "--wp--preset--color--cyan-bluish-gray": "#abb8c3",
-      "--wp--preset--color--white": "#ffffff",
-      "--wp--preset--color--pale-pink": "#f78da7",
-      "--wp--preset--color--vivid-red": "#cf2e2e",
-      "--wp--preset--color--luminous-vivid-orange": "#ff6900",
-      "--wp--preset--color--luminous-vivid-amber": "#fcb900",
-      "--wp--preset--color--light-green-cyan": "#7bdcb5",
-      "--wp--preset--color--vivid-green-cyan": "#00d084",
-      "--wp--preset--color--pale-cyan-blue": "#8ed1fc",
-      "--wp--preset--color--vivid-cyan-blue": "#0693e3",
-      "--wp--preset--color--vivid-purple": "#9b51e0",
-      "--wp--preset--font-size--small": "13px",
-      "--wp--preset--font-size--medium": "20px",
-      "--wp--preset--font-size--large": "36px",
-      "--wp--preset--font-size--x-large": "42px",
-      "--tw-ring-offset-color": "#fff",
-      "--tw-ring-color": "rgba(59,130,246,.5)",
-      "--tw-shadow-colored": "0 0 #0000",
-      "--tw-bg-opacity": "1"
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000016",
+      "muted": "#525268",
+      "accent": "#ff6900",
+      "accent_2": "#fcb900",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xff6900",
+      "three_fill": "0xfcb900"
     },
-    "fonts": [
-      "coign-87-bold",
-      "LeclercSans-Regular",
-      "Manrope",
-      "inherit"
-    ],
     "libraries": [
       "lenis",
       "lottie"
-    ],
-    "keyframes": [
-      "@keyframes rotate{to{transform:rotate(1turn)}}",
-      "@keyframes spin{to{transform:rotate(1turn)}0%{stroke-dasharray:1,200;stroke-dashoffset:0}50%{stroke-dasharray:89,200;stroke-dashoffset:-35}to{stroke-dasharray:89,200;stroke-dashoffset:-124}}"
-    ],
-    "dom_excerpt": "<div id=\"mask2\" class=\"mask-container rectangle-bg--black\"> <div class=\"rectangles\"> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> </div> <div class=\"rectangles\"> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> </div> <div class=\"rectangles\"> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> </div> <div class=\"rectangles\"> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> </div> <div class=\"rectangles\"> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> </div> <div class=\"rectangles\"> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> </div> <div class=\"rectangles\"> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> </div> <div class=\"rectangles\"> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> </div> <div class=\"rectangles\"> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> <div class=\"rectangle--skew\"></div> </div> <div class=\"rectangles\"> <div class=\"rectangle--skew\"></div>"
+    ]
   },
   {
     "slug": "landonorris",
     "url": "https://landonorris.com/",
     "domain": "landonorris.com",
     "mode": "CRAZY",
-    "focus": "3D hero presence, high-energy volt color palette, and kinetic animations",
+    "domain_type": "motorsport flagship",
+    "focus": "3D visor hero, volt lime accent, and kinetic speed",
     "title": "McLaren Formula 1 Driver — Lando Norris",
-    "colors": [
-      "#fff",
+    "raw_colors": [
+      "#ffffff",
       "#ebeee0",
       "#d2ff00",
-      "#ddd",
-      "#222",
+      "#dddddd",
+      "#222222",
       "#282c20",
       "#f4f4ed",
       "#111112",
@@ -300,67 +228,37 @@
       "#b9bbad",
       "#3b3c38"
     ],
-    "css_vars": {
-      "--duration-default": "0.75s",
-      "--text-offset": "var(--text--btn-nav)",
-      "--color--dark-green": "#282c20",
-      "--color--white": "#f4f4ed",
-      "--color--black": "#111112",
-      "--text--h1": "4rem",
-      "--color--lime-off": "#b2c73a",
-      "--color--lime": "#d2ff00",
-      "--color--green-off-white-1": "#dde1d2",
-      "--color--lime-zero": "#d2ff0000",
-      "--text--btn-primary": "1rem",
-      "--text--btn-nav": "1.25rem",
-      "--text--btn-footer": "1.875rem",
-      "--color--green-off-white-2": "#b4b8a5",
-      "--color--dark-green-tint-2": "#535450",
-      "--color--grey-on-track": "#b9bbad",
-      "--text--impact": "7.9375rem",
-      "--color--dark-green-tint-1": "#3b3c38",
-      "--color--grey-1": "#ebeee0",
-      "--color--green-light": "#ebeee0",
-      "--text--h2": "4.5rem",
-      "--text--h3": "2rem",
-      "--text--h4": "1.5rem",
-      "--text--h5": "1.2rem"
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#222222",
+      "muted": "#747474",
+      "accent": "#b2c73a",
+      "accent_2": "#8fa417",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xb2c73a",
+      "three_fill": "0x8fa417"
     },
-    "fonts": [
-      "Brier",
-      "sans-serif",
-      "monospace",
-      "webflow-icons",
-      "webflow-icons !important",
-      "Arial, sans-serif",
-      "unset",
-      "serif"
-    ],
     "libraries": [
       "gsap",
       "lenis",
       "webflow"
-    ],
-    "keyframes": [
-      "@keyframes translateXLeft { to { transform: translateX(-100%); } }",
-      "@keyframes translateXRight { to { transform: translateX(100%); } }",
-      "@keyframes spin { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }",
-      "@keyframes spin { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }"
-    ],
-    "dom_excerpt": "<div class=\"css-main\"><div class=\"css-root w-embed\"></div><div class=\"css-utils w-embed\"></div><div class=\"css-split-type w-embed\"></div><div class=\"css-lenis w-embed\"></div><div class=\"css-nav w-embed\"></div><div class=\"css-buttons w-embed\"></div><div class=\"css-home w-embed\"></div><div class=\"css-on-track w-embed\"></div><div class=\"css-off-track w-embed\"></div><div class=\"css-partnerships w-embed\"></div><div class=\"css-breakpoints w-embed\"></div><div class=\"css-editmode w-embed\"></div><div class=\"css-safari w-embed\"></div></div><div data-nav-wrap=\"\" data-nav-theme=\"light\" class=\"nav\"><div class=\"nav-inner\"><a title=\"Lando Home\" data-nav-group=\"brand\" href=\"/\" aria-current=\"page\" class=\"nav-brand-link w-inline-block w--current\"><div class=\"nav-brand w-embed\"><svg><!-- vector --></svg></div></a><div data-nav-group=\"btns\" class=\"btn-layout is-nav\"><a data-theme=\"lime\" data-anim=\"text-hover\" href=\"https://store.landonorris.com/\" target=\"_blank\" class=\"btn-w is-nav w-inline-block\"><div class=\"btn-inner\"><div class=\"btn-icon-w\"><div class=\"btn-icon-svg is-large w-embed\"><svg><!-- vector --></svg></div></div><div class=\"btn-inner-text-w is-nav\"><div split-text=\"chars\" class=\"btn-text is-nav is-sm\">Store</div></div></div></a><button data-nav-ham=\"\" tabindex=\"0\" title=\"Open / Close Menu\" class=\"nav-ham\"><div class=\"nav-rive-w w-embed\"><canvas data-rive-nav-hamburger data-rive-artboard=\"hamburger\" data-rive-state-machine=\"hamburger\" data-rive-fit=\"contain\" > </canvas></div></button></div><div class=\"page-ln4-pos\"><a Title=\"Go to home\" href=\"/\" aria-current=\"page\" class=\"nav-middle w-inline-block w--current\"><div class=\"page-ln4-svg w-embed\"><canvas data-rive-ln4></canvas></div><div screen-reader=\"\">Go to home</div></a></div></div><div data-nav-m=\"\" class=\"nav-menu-w\"><div class=\"nav-menu-inner c\"><div class=\"nav-menu-grid\"><div class=\"nav-menu-images-w\"><div class=\"nav-menu-images-track\"><div class=\"nav-menu-images-col\"><div data-nav-img=\"1\" class=\"nav-menu-img-w\"><img src=\"https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67dae5835c0649927438ae19_ln4-menu-img-1.webp\" loading=\"lazy\" alt=\"\" sizes=\"100vw\" srcset=\"https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67dae5835c0649927438ae19_ln4-menu-img-1-p-500.webp 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67dae5835c0649927438ae19_ln4-menu-img-1.webp 736w\" class=\"menu-img-top\"/><div class=\"menu-img-blends-w\"><div class=\"menu-img-blend-1\"></div><div class=\"menu-img-blend-2\"></div><div class=\"menu-img-blend-3\"></div><img src=\"https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67dae5835c0649927438ae19_ln4-menu-img-1.webp\" loading=\"lazy\" alt=\"\" sizes=\"100vw\" srcset=\"https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67dae5835c0649927438ae19_ln4-menu-img-1-p-500.webp 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67dae5835c0649927438ae19_ln4-menu-img-1.webp 736w\" class=\"menu-img-no-blend\"/></div></div><div data-nav-img=\"3\" class=\"nav-"
+    ]
   },
   {
     "slug": "yugaantar",
     "url": "https://yugaantar.org/",
     "domain": "yugaantar.org",
     "mode": "CRAZY",
-    "focus": "atmospheric festival theme, deep palette, and event storytelling",
+    "domain_type": "tech & culture festival",
+    "focus": "celestial deep indigo theme and orbital 3D stage",
     "title": "Yugaantar 2026, Scaler School of Technology",
-    "colors": [
+    "raw_colors": [
       "#0b1f4b",
-      "#000",
       "#6f9fc8",
-      "#fff",
+      "#ffffff",
       "#c2453f",
       "#1c61a1",
       "#061431",
@@ -368,152 +266,84 @@
       "#e40014",
       "#953d00",
       "#016630",
+      "#000000",
       "#b84e45",
       "#a8e27c",
       "#e3eda6"
     ],
-    "css_vars": {
-      "--tw-font-weight": "initial",
-      "--tw-shadow-color": "initial",
-      "--tw-inset-shadow-color": "initial",
-      "--tw-ring-color": "initial",
-      "--tw-inset-ring-color": "initial",
-      "--tw-ring-offset-color": "#fff",
-      "--tw-drop-shadow-color": "initial",
-      "--tw-duration": "initial",
-      "--tw-ease": "initial",
-      "--tw-animation-duration": "initial",
-      "--color-red-600": "#e40014",
-      "--color-amber-800": "#953d00",
-      "--color-green-800": "#016630",
-      "--color-black": "#000",
-      "--color-white": "#fff",
-      "--text-xs": ".75rem",
-      "--text-xs--line-height": "calc(1 / .75)",
-      "--text-sm": ".875rem",
-      "--text-sm--line-height": "calc(1.25 / .875)",
-      "--text-base": "1rem",
-      "--text-base--line-height": "calc(1.5 / 1)",
-      "--text-lg": "1.125rem",
-      "--text-lg--line-height": "calc(1.75 / 1.125)",
-      "--text-xl": "1.25rem"
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#0b1f4b",
+      "surface": "#061431",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#e40014",
+      "accent_2": "#953d00",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x0b1f4b",
+      "three_key": "0xe40014",
+      "three_fill": "0x953d00"
     },
-    "fonts": [
-      "Jersey 10",
-      "Jersey 10 Fallback",
-      "Jersey 10\",\"Jersey 10 Fallback",
-      "Jaini Purva",
-      "Jaini Purva Fallback",
-      "Jaini Purva,Jaini Purva Fallback",
-      "amarna",
-      "digits"
-    ],
     "libraries": [
       "nextjs"
-    ],
-    "keyframes": [
-      "@keyframes enter{0%{opacity:var(--tw-enter-opacity,1);transform:translate3d(var(--tw-enter-translate-x,0),var(--tw-enter-translate-y,0),0)scale3d(var(--tw-enter-scale,1),var(--tw-enter-scale,1),var(--tw-enter-scale,1))rotate(var(--tw-enter-rotate,0));filter:blur(var(--tw-enter-blur,0))}}",
-      "@keyframes exit{to{opacity:var(--tw-exit-opacity,1);transform:translate3d(var(--tw-exit-translate-x,0),var(--tw-exit-translate-y,0),0)scale3d(var(--tw-exit-scale,1),var(--tw-exit-scale,1),var(--tw-exit-scale,1))rotate(var(--tw-exit-rotate,0));filter:blur(var(--tw-exit-blur,0))}}",
-      "@keyframes hero-sway{0%{translate:-18%}to{translate:18%}}",
-      "@keyframes hero-twinkle{0%,to{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}"
-    ],
-    "dom_excerpt": "<div hidden=\"\"></div><div class=\"relative flex min-h-dvh flex-1 flex-col overflow-x-clip\"><header class=\"nav-bar fixed inset-x-0 top-0 z-100 border-b-2 border-(--line) bg-(--bg-deep) [--drawer-x:--spacing(4)] sm:[--drawer-x:--spacing(6)] nav-clear\"><a href=\"#main\" class=\"font-hud sr-only z-10 bg-primary px-4 py-3 text-[12px] text-primary-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:px-4 focus:py-3\">Skip to content</a><nav aria-label=\"Main\" class=\"font-gate mx-auto flex h-14 max-w-350 items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:h-16 lg:px-8\"><a class=\"flex min-h-12 shrink-0 items-center\" href=\"/\"><picture class=\"contents [&amp;&gt;source]:hidden\"><source type=\"image/avif\" srcSet=\"/art/logo-240.avif 240w, /art/logo-480.avif 480w\" sizes=\"120px\"/><img alt=\"Yugaantar\" src=\"/art/logo-240.webp\" srcSet=\"/art/logo-240.webp 240w, /art/logo-480.webp 480w\" sizes=\"120px\" width=\"1975\" height=\"554\" class=\"h-5 w-auto min-[340px]:h-6 min-[380px]:h-7 lg:h-8\"/></picture></a><ul class=\"hidden items-center gap-1 xl:flex invisible\"><li><a class=\"font-hud group inline-flex min-h-12 items-center px-3 text-[13px] whitespace-nowrap transition-colors hover:text-(--text) pointer-coarse:min-w-11 pointer-coarse:justify-center text-muted-foreground gap-1.5\" href=\"/events\"><span class=\"underline-draw py-2\">Events</span></a></li><li><a class=\"font-hud group inline-flex min-h-12 items-center px-3 text-[13px] whitespace-nowrap transition-colors hover:text-(--text) pointer-coarse:min-w-11 pointer-coarse:justify-center text-muted-foreground gap-1.5\" href=\"/schedule\"><span class=\"underline-draw py-2\">Schedule</span></a></li><li><a class=\"font-hud group inline-flex min-h-12 items-center px-3 text-[13px] whitespace-nowrap transition-colors hover:text-(--text) pointer-coarse:min-w-11 pointer-coarse:justify-center text-muted-foreground gap-1.5\" href=\"/pass\"><span class=\"underline-draw py-2\">Fest Pass</span></a></li><li><a class=\"font-hud group inline-flex min-h-12 items-center px-3 text-[13px] whitespace-nowrap transition-colors hover:text-(--text) pointer-coarse:min-w-11 pointer-coarse:justify-center text-muted-foreground gap-1.5\" href=\"/merch\"><span class=\"underline-draw py-2\">Merch</span></a></li><li><template id=\"B:0\"></template><span class=\"font-hud group inline-flex min-h-12 items-center px-3 text-[13px] whitespace-nowrap transition-colors hover:text-(--text) pointer-coarse:min-w-11 pointer-coarse:justify-center text-muted-foreground gap-1.5\"><span class=\"underline-draw py-2\">More</span><svg><!-- vector --></svg></span></li></ul><div class=\"flex items-center gap-1.5 min-[340px]:gap-2 sm:gap-3\"><span class=\"hidden min-[480px]:contents\"><a class=\"group/button font-hud relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap transition-[background-color,border-color,color,transform,box-shadow] duration-150 outline-none select-none active:not-aria-[haspopup]:translate-px! disabled:pointer-events-none disabl"
+    ]
   },
   {
     "slug": "loopsii",
     "url": "https://loopsii.com/",
     "domain": "loopsii.com",
     "mode": "PROFESSIONAL",
-    "focus": "clean product-company layouts, tactile surfaces, and restrained micro-motion",
+    "domain_type": "freelancer SaaS platform",
+    "focus": "modular bento grid, warm neutrals, and pistachio lime",
     "title": "Loopsii: the all-in-one app for freelancers",
-    "colors": [
+    "raw_colors": [
       "#1c1c1a",
       "#9e9e96",
       "#73736e",
       "#e8e8e3",
       "#d9d9d9",
       "#e2f298",
-      "#000",
+      "#000000",
       "#6b6b66",
-      "#c4f041",
       "#ff6e6e",
       "#e2e2e2",
       "#f0f0f0",
       "#d2d2d2",
-      "#f6d0c7"
+      "#f6d0c7",
+      "#ffffff"
     ],
-    "css_vars": {
-      "--font-body": "var(--font-title)",
-      "--ease": ".8s cubic-bezier(.84, 0, .16, 1)",
-      "--fast-ease": ".6s cubic-bezier(.84, 0, .16, 1)",
-      "--color-ease": ".4s ease-out",
-      "--color-grey": "#f0f0f0",
-      "--color-dark-grey": "#c5c5c5",
-      "--color-black": "#000",
-      "--color-white": "#fff",
-      "--color-main": "#c4f041",
-      "--color-lime-light": "#e0f661",
-      "--color-coral": "#fa8e66",
-      "--color-apricot": "#f3bd77",
-      "--color-sky": "#bce6fa",
-      "--color-steel": "#9ec3d5",
-      "--tp-base-background-color": "#121214eb",
-      "--tp-base-shadow-color": "#0006",
-      "--tp-container-background-color": "#ffffff0a",
-      "--tp-container-background-color-active": "#ffffff24",
-      "--tp-container-background-color-focus": "#ffffff1a",
-      "--tp-container-background-color-hover": "#ffffff14",
-      "--tp-container-foreground-color": "#e8e8e8",
-      "--tp-button-background-color": "#ffffff14",
-      "--tp-button-background-color-active": "#ffffff38",
-      "--tp-button-background-color-focus": "#ffffff29"
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#1c1c1a",
+      "surface": "#000000",
+      "ink": "#e8e8e3",
+      "muted": "#898984",
+      "accent": "#ff6e6e",
+      "accent_2": "#7cc4fa",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x1c1c1a",
+      "three_key": "0xff6e6e",
+      "three_fill": "0x7cc4fa"
     },
-    "fonts": [
-      "Saans VF-1156b2189454d62c",
-      "Saans VF-1156b2189454d62c fallback: Arial",
-      "Caveat VF-0210161fb4759c28",
-      "Caveat VF-0210161fb4759c28 fallback: Arial",
-      "Geist Mono-c001706f58ecc7d6",
-      "Geist Mono-c001706f58ecc7d6 fallback: Courier New",
-      "var(--font-hand)",
-      "var(--font-mono)"
-    ],
     "libraries": [
       "lenis"
-    ],
-    "keyframes": [
-      "@keyframes dash-cta-pulse{0%{border-radius:calc(20 * var(--spacing));opacity:1;inset:0}90%{inset:calc(-24 * var(--spacing));border-radius:calc(44 * var(--spacing));opacity:0}to{border-radius:calc(20 * var(--spacing));opacity:0;inset:0}}"
-    ],
-    "dom_excerpt": "<div class=\"loader fixed inset-0 z-5\" data-loader aria-hidden=\"true\"><div class=\"loader_sheet absolute inset-0 bg-main\"></div><div class=\"loader_box absolute\"><div class=\"loader_line loader_line-x absolute -left-[100vw] -right-[100vw] -top-px h-px\"></div><div class=\"loader_line loader_line-x absolute -left-[100vw] -right-[100vw] -bottom-px h-px\"></div><div class=\"loader_line loader_line-y absolute -top-[100vh] -bottom-[100vh] -left-px w-px\"></div><div class=\"loader_line loader_line-y absolute -top-[100vh] -bottom-[100vh] -right-px w-px\"></div><div class=\"loader_frame absolute -inset-px border border-black\"></div><div class=\"loader_dot absolute -left-[0.5px] -top-[0.5px] size-8 bg-black s:size-6\"></div><div class=\"loader_dot absolute -right-[0.5px] -top-[0.5px] size-8 bg-black s:size-6\"></div><div class=\"loader_dot absolute -right-[0.5px] -bottom-[0.5px] size-8 bg-black s:size-6\"></div><div class=\"loader_dot absolute -left-[0.5px] -bottom-[0.5px] size-8 bg-black s:size-6\"></div></div><div class=\"loader_counter absolute bottom-40 text-note font-hand\" translate=\"no\"><span class=\"loader_counter-value\">000</span> %</div></div><div class=\"loader_right pointer-events-none fixed z-20\" aria-hidden=\"true\"></div><div class=\"loader_logo pointer-events-none fixed z-20\" aria-hidden=\"true\"><div class=\"loader_left absolute inset-0\"></div></div><div class=\"nav fixed left-42 right-42 top-20 z-10 flex justify-center pointer-events-none l:left-40 l:right-40 s:left-20 s:right-20\"><div class=\"nav_slide flex w-full justify-center\"><div class=\"nav_body pointer-events-auto\" data-module=\"NavMorph\"><div class=\"nav_bar w-full shrink-0 overflow-hidden\"><div class=\"flex items-center justify-between py-13 pr-13 pl-25 l:py-5 l:pr-5 s:py-4 s:pr-4 s:pl-20\"><a href=\"/\" data-track=\"nav-logo\" class=\"nav_logo w-113 relative z-2 shrink-0 s:w-[calc(var(--spacing)*83.33)]\" aria-label=\"Loopsii\"><svg><!-- vector --></svg></a><nav class=\"nav_links absolute top-1/2 left-1/2 z-2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-60 l:hidden\" aria-label=\"Sections\"><a class=\"nav_link\" data-module=\"WeightHover\" href=\"/#why-loopsii\" data-nav-link=\"why-loopsii\" data-track=\"nav-why-loopsii\">Why Loopsii</a><a class=\"nav_link\" data-module=\"WeightHover\" href=\"/#features\" data-nav-link=\"features\" data-track=\"nav-features\">Features</a><a class=\"nav_link\" data-module=\"WeightHover\" href=\"/#pricing\" data-nav-link=\"pricing\" data-track=\"nav-pricing\">Pricing</a></nav><div class=\"relative z-2\"><a data-module=\"Button\" data-track=\"nav-signup\" href=\"https://app.loopsii.com/sign-up\" class=\"btn flex flex-row\"><div class=\"btn_arrow-parent flex justify-center items-center text-white relative\"><div class=\"btn_arrow-icon aspect-square relative z-2 w-12\"><svg><!-- vector --></svg><svg><!-- vector --></svg></div><div class=\"btn_arrow-bg absolute inset-0 z-0\"><div class=\"btn_bg-solid absolute inset-0 bg-black\"></div><div class=\"btn_bg-item absolute inset-0 bg-sage\"></div><div class=\"btn_bg-item absolute inset-0 bg-s"
-  },
-  {
-    "slug": "igloo",
-    "url": "https://www.igloo.inc/",
-    "domain": "www.igloo.inc",
-    "mode": "CRAZY",
-    "focus": "interactive 3D WebGL spatial world and tactile interactions",
-    "title": "Igloo Inc.",
-    "colors": [],
-    "css_vars": {},
-    "fonts": [],
-    "libraries": [],
-    "keyframes": [],
-    "dom_excerpt": ""
+    ]
   },
   {
     "slug": "kprverse",
     "url": "https://kprverse.com/",
     "domain": "kprverse.com",
     "mode": "CRAZY",
-    "focus": "multi-act interactive story animations and bold cyber-editorial design",
+    "domain_type": "interactive story universe",
+    "focus": "multi-act cyber storytelling and chamfered coordinate HUD",
     "title": "KPR | Story",
-    "colors": [
-      "#000",
-      "#fff",
+    "raw_colors": [
+      "#000000",
+      "#ffffff",
       "#0e4347",
       "#8ca6ff",
       "#c0fb50",
-      "#333",
+      "#333333",
       "#e1e1e1",
       "#4f4f4f",
       "#9ca3af",
@@ -523,64 +353,35 @@
       "#7eb53a",
       "#377243"
     ],
-    "css_vars": {
-      "--color": "#000",
-      "--colorLines": "var(--line-light)",
-      "--colorOpposite": "#fff",
-      "--bg": "#000",
-      "--popup-bg": "#000",
-      "--radius": ".5rem",
-      "--menu-radius": "0rem",
-      "--ease-in-quad": "cubic-bezier(.55, .085, .68, .53)",
-      "--ease-out-quad": "cubic-bezier(.25, .46, .45, .94)",
-      "--ease-in-cubic": "cubic-bezier(.55, .055, .675, .19)",
-      "--ease-out-cubic": "cubic-bezier(.215, .61, .355, 1)",
-      "--ease-in-quart": "cubic-bezier(.895, .03, .685, .22)",
-      "--ease-out-quart": "cubic-bezier(.165, .84, .44, 1)",
-      "--ease-in-quint": "cubic-bezier(.755, .05, .855, .06)",
-      "--ease-out-quint": "cubic-bezier(.23, 1, .32, 1)",
-      "--ease-in-back": "cubic-bezier(.6, -.28, .735, .045)",
-      "--ease-out-back": "cubic-bezier(.175, .885, .32, 1.275)",
-      "--ease-in-expo": "cubic-bezier(.95, .05, .795, .035)",
-      "--ease-out-expo": "cubic-bezier(.19, 1, .22, 1)",
-      "--cl-navBg": "var(--cl-offwhite-400)",
-      "--cl-text": "var(--cl-red-800)",
-      "--cl-btnBg": "var(--cl-red-800)",
-      "--cl-bgShape": "#ef948e",
-      "--un-ring-offset-color": "#fff"
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#0e4347",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#0e4347",
+      "accent_2": "#b83e35",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0x0e4347",
+      "three_fill": "0xb83e35"
     },
-    "fonts": [
-      "IBMPlexMono",
-      "ABCWhytePlus",
-      "Noto Sans SC,sans-serif",
-      "inherit",
-      "ABCWhyteInktrap",
-      "ABCWhyte",
-      "Hexaframe",
-      "Fraktion"
-    ],
     "libraries": [
       "gsap",
       "threejs"
-    ],
-    "keyframes": [
-      "@keyframes cursor-blink-a56081c9{0%{visibility:hidden}}",
-      "@keyframes spin-clockwise{to{transform:rotate(1turn)}}",
-      "@keyframes spin-counterclockwise{to{transform:rotate(-1turn)}}",
-      "@keyframes dashoffset{to{stroke-dashoffset:0}}"
-    ],
-    "dom_excerpt": "<!DOCTYPE html> <html > <head><meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0\"> <title>KPR | Story</title> <meta name=\"description\" content> <meta name=\"twitter:card\" content=\"summary_large_image\"> <meta name=\"twitter:site\" content=\"@title\"> <meta name=\"twitter:url\" content=\"https://kprverse.com\"> <meta name=\"twitter:title\" content=\"KPR | Story\"> <meta name=\"twitter:description\" content> <meta name=\"twitter:image\" content=\"https://kprverse.com/og.jpg\"> <meta property=\"og:site_name\" content=\"KPR | Story\"> <meta property=\"og:type\" content=\"website\"> <meta property=\"og:url\" content=\"https://kprverse.com\"> <meta property=\"og:title\" content=\"KPR | Story\"> <meta property=\"og:description\" content> <meta property=\"og:image\" content=\"https://kprverse.com/og.jpg\"> <meta property=\"og:image:secure_url\" content=\"https://kprverse.com/og.jpg\"> <link rel=\"icon\" type=\"image/x-icon\" href=\"/favicon.svg\"> <link rel=\"apple-touch-icon\" href=\"/favicon.svg\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/entry.9cfb39b7.js\"><link rel=\"preload\" as=\"style\" href=\"/_nuxt/entry.6ad9710f.css\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/default.45cbc3e1.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/the-frame-simple.e372cb51.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/the-frame-layer.7c1528dd.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/btn-burger.a7755097.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/the-frame-progress.acfcaeae.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/useRaf.7f5a4d1b.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/the-frame-submenu.555ed9f1.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/dot-caption.2ca01509.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/dot.a825b67b.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/hacky-text.e29ccd00.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/useScrollTrigger.668dacf1.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/link-hover.660ebbcb.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/nuxt-link.df8d2c3a.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/wallet-info.d15fd5c0.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/client-only.0bc4eda3.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/disconnect.e4fbea1d.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/detail-corner.7b4e24fe.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/wallet.07efbb33.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/chevron.8c0adbe5.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/wallet-store.6109ae03.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin href=\"/_nuxt/index"
+    ]
   },
   {
     "slug": "manayerbamate",
     "url": "https://en.manayerbamate.com/",
     "domain": "en.manayerbamate.com",
     "mode": "CRAZY",
-    "focus": "vibrant multi-color palette and playful scroll-triggered animations",
+    "domain_type": "botanical beverage brand",
+    "focus": "vibrant scroll-triggered full-page color morphing and 3D vessel",
     "title": "MANA yerba mate | Energizing infusion | Made in Quebec - MANA yerba mate",
-    "colors": [
+    "raw_colors": [
       "#0e0e0e",
-      "#fff",
+      "#ffffff",
       "#fef7e6",
       "#ffd372",
       "#2b3d73",
@@ -594,92 +395,1222 @@
       "#dedede",
       "#f1f1f1"
     ],
-    "css_vars": {},
-    "fonts": [
-      "Neue Montreal 2020",
-      "inherit"
-    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#0e0e0e",
+      "surface": "#1f1f1f",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#e72f63",
+      "accent_2": "#f15b40",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x0e0e0e",
+      "three_key": "0xe72f63",
+      "three_fill": "0xf15b40"
+    },
     "libraries": [
       "threejs",
       "lottie"
-    ],
-    "keyframes": [
-      "@keyframes shopify-rotator{0%{transform:rotate(0)}to{transform:rotate(270deg)}}",
-      "@keyframes shopify-dash{0%{stroke-dashoffset:280px}50%{stroke-dashoffset:75px;transform:rotate(135deg)}to{stroke-dashoffset:280px;transform:rotate(450deg)}}",
-      "@keyframes acceleratedCheckoutLoadingSkeleton{50%{opacity:var(--shopify-accelerated-checkout-skeleton-animation-opacity-start,1)}75%{opacity:var(--shopify-accelerated-checkout-skeleton-animation-opacity-end,.5)}to{opacity:var(--shopify-accelerated-checkout-skeleton-animation-opacity-start,1)}}",
-      "@keyframes bounceSpe{0%,to{transform:translateZ(0) scale(1)}40%{transform:translateZ(0) scale(1.05)}80%{transform:translateZ(0) scale(.96)}}"
-    ],
-    "dom_excerpt": "<noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-T53PHSF\" height=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe></noscript> <div id=\"transition\" class=\"f\"> <div id=\"firstCercle\"></div> </div> <section id=\"intro\" class=\"h100 f flex flexCe\"> <div class=\"innerTitre innerEtoiles etoilesDebut r wrap\"> <p class=\"titre rainbow rainbowDebut\"> <span class=\"mot\"><span class=\"c-beige lettre li\">I</span><span class=\"c-beige lettre ln\">n</span><span class=\"c-beige lettre lf\">f</span><span class=\"c-beige lettre lu\">u</span><span class=\"c-beige lettre ls\">s</span><span class=\"c-beige lettre lé\">e</span><span class=\"c-beige lettre le\">d</span></span><br><span class=\"mot\"><span class=\"c-beige lettre lb\">o</span><span class=\"c-beige lettre li\">f</span></span> <span class=\"mot\" data-wg-splitted><span class=\"c-beige lettre lb\" data-wg-splitted>B</span><span class=\"c-beige lettre li\" data-wg-splitted>i</span><span class=\"c-beige lettre lo\">o</span></span><br><span class=\"mot\"><span class=\"c-beige lettre lé\">e</span><span class=\"c-beige lettre ln\">n</span><span class=\"c-beige lettre le\">e</span><span class=\"c-beige lettre lr\">r</span><span class=\"c-beige lettre lg\">g</span><span class=\"c-beige lettre li\">y</span></span> </p> <div class=\"a flex flexSb sousTitre yerbaMate\"> <span>Yerba</span> <span>Mate</span> </div> <img class=\"etoile a\" src=\"//manayerbamate.com/cdn/shop/t/18/assets/etoile.svg?v=158195823969694826041671187959\"> <img class=\"etoile a\" src=\"//manayerbamate.com/cdn/shop/t/18/assets/etoile.svg?v=158195823969694826041671187959\"> <img class=\"etoile a\" src=\"//manayerbamate.com/cdn/shop/t/18/assets/etoile.svg?v=158195823969694826041671187959\"> <img class=\"etoile a\" src=\"//manayerbamate.com/cdn/shop/t/18/assets/etoile.svg?v=158195823969694826041671187959\"> <img class=\"etoile a\" src=\"//manayerbamate.com/cdn/shop/t/18/assets/etoile.svg?v=158195823969694826041671187959\"> <img class=\"etoile a\" src=\"//manayerbamate.com/cdn/shop/t/18/assets/etoile.svg?v=158195823969694826041671187959\"> <img class=\"etoile a\" src=\"//manayerbamate.com/cdn/shop/t/18/assets/etoile.svg?v=158195823969694826041671187959\"> <img class=\"etoile a\" src=\"//manayerbamate.com/cdn/shop/t/18/assets/etoile.svg?v=158195823969694826041671187959\"> <img class=\"etoile a\" src=\"//manayerbamate.com/cdn/shop/t/18/assets/etoile.svg?v=158195823969694826041671187959\"> </div> </section> <div class=\"innerHeader f\"> <div id=\"shopify-section-announcement\" class=\"shopify-section\"> <div class=\"bandeau off r\" style=\"background:#2b3d73; color:#ffffff\"> Free shipping on all purchases of $35 or more Quebec and Ontario <a href=\"/collections/all\"></a> <svg><!-- vector --></svg> </div> </div> <header id=\"shopify-section-header\" class=\"shopify-section c-Header\"><div class=\"overlay f\"></div> <div class=\"header flex flexSb flexCe\"> <a href=\"/\" class=\"gauche flex\"> <svg><!-- vector --></svg> </a> <div class=\"droite flex\"> <div class=\"hoverSousmenu flex\"> <a href=\"/collections/all\" class=\"toVolet"
+    ]
   },
   {
     "slug": "ecell_rvu",
     "url": "https://ecell-rvu.vercel.app/",
     "domain": "ecell-rvu.vercel.app",
     "mode": "PROFESSIONAL",
-    "focus": "clean startup platform layout, warm palette, and structured hierarchy",
+    "domain_type": "startup summit platform",
+    "focus": "warm ivory and founder amber structured hierarchy",
     "title": "ECell RV University | Entrepreneurship Cell &amp; Startup Community",
-    "colors": [
+    "raw_colors": [
       "#ffffff",
       "#fff1d6",
-      "#fff",
       "#fffaf0",
       "#38bdf8",
       "#f6b94e",
-      "#f59e0b",
       "#ffd700",
       "#fff7dc",
       "#ffd27d",
+      "#f59e0b",
       "#93c5fd",
       "#f4f4f2",
       "#7dd3fc",
-      "#000000"
+      "#1a1a1a",
+      "#a5b4fc"
     ],
-    "css_vars": {
-      "--tw-font-weight": "var(--font-weight-medium)",
-      "--tw-shadow-color": "initial",
-      "--tw-inset-shadow-color": "initial",
-      "--tw-ring-color": "initial",
-      "--tw-inset-ring-color": "initial",
-      "--tw-ring-offset-color": "#fff",
-      "--tw-drop-shadow-color": "initial",
-      "--tw-duration": ".3s",
-      "--tw-ease": "var(--ease-out)",
-      "--color-white": "#fff",
-      "--text-xs": ".75rem",
-      "--text-xs--line-height": "calc(1 / .75)",
-      "--text-base": "1rem",
-      "--text-base--line-height": "calc(1.5 / 1)",
-      "--font-weight-medium": "500",
-      "--font-weight-bold": "700",
-      "--radius-3xl": "1.5rem",
-      "--ease-in": "cubic-bezier(.4, 0, 1, 1)",
-      "--ease-out": "cubic-bezier(0, 0, .2, 1)",
-      "--ease-in-out": "cubic-bezier(.4, 0, .2, 1)",
-      "--default-transition-duration": ".15s",
-      "--default-font-family": "var(--font-sans)",
-      "--bg": "#1a1a1a",
-      "--bg-2": "#111"
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#1a1a1a",
+      "muted": "#6c6c6c",
+      "accent": "#ffd700",
+      "accent_2": "#f59e0b",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xffd700",
+      "three_fill": "0xf59e0b"
     },
-    "fonts": [
-      "Archivo",
-      "Archivo Fallback",
-      "Archivo,Archivo Fallback",
-      "Anton",
-      "Anton Fallback",
-      "Anton,Anton Fallback",
-      "Bebas Neue",
-      "Bebas Neue Fallback"
-    ],
     "libraries": [
       "lenis",
       "nextjs"
+    ]
+  },
+  {
+    "slug": "linear",
+    "url": "https://linear.app/",
+    "domain": "linear.app",
+    "mode": "PROFESSIONAL",
+    "domain_type": "developer issue tracker",
+    "focus": "precision dark-mode glass hairline borders and restrained micro-motion",
+    "title": "Linear – Plan, build, and review software",
+    "raw_colors": [
+      "#08090a",
+      "#ffffff",
+      "#9c9da1",
+      "#000000",
+      "#0052ff",
+      "#e4f222",
+      "#f7f8f8",
+      "#1c85e8"
     ],
-    "keyframes": [
-      "@keyframes logoModalFadeIn{0%{opacity:0;-webkit-backdrop-filter:blur()}to{opacity:1;-webkit-backdrop-filter:blur(28px)saturate(180%)}}",
-      "@keyframes logoModalFadeOut{0%{opacity:1;-webkit-backdrop-filter:blur(28px)saturate(180%)}to{opacity:0;-webkit-backdrop-filter:blur()}}",
-      "@keyframes logoHeaderSlideDown{0%{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%)}}",
-      "@keyframes logoCenterScale{0%{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}"
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#08090a",
+      "surface": "#000000",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#0052ff",
+      "accent_2": "#1c85e8",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x08090a",
+      "three_key": "0x0052ff",
+      "three_fill": "0x1c85e8"
+    },
+    "libraries": [
+      "gsap",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "raycast",
+    "url": "https://www.raycast.com/",
+    "domain": "www.raycast.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "macOS productivity launcher",
+    "focus": "rich crimson-dark obsidian surfaces and crisp command-palette UI",
+    "title": "Raycast - Your shortcut to everything",
+    "raw_colors": [
+      "#ffffff",
+      "#000000",
+      "#d8d8d8",
+      "#ff6363",
+      "#56c2ff",
+      "#59d499",
+      "#070d4f",
+      "#ff3333",
+      "#0d0d0d",
+      "#550062",
+      "#523091",
+      "#1a0b33",
+      "#330381",
+      "#043f96"
     ],
-    "dom_excerpt": "<div hidden=\"\"></div><main><div class=\"loader-wrap\"><svg><!-- vector --></svg></div><nav class=\"site-nav\"><div class=\"nav__logo-group\"><button class=\"logo nav__logo-container nav__logo-button is-inactive\" type=\"button\" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"View our logo symbolism\"><div class=\"nav__logo-icon-target\"></div></button><button type=\"button\" class=\"nav__logo-hint \" tabindex=\"-1\" aria-hidden=\"true\" aria-label=\"Click to explore our logo story\"><svg><!-- vector --></svg><span class=\"nav__logo-hint-text\">Click to explore</span></button></div><div class=\"nav-right\"><a class=\"nav-events-link nav-collapsible \" href=\"/events\">Events</a><a class=\"nav-events-link nav-collapsible \" href=\"/opportunities\">Opportunities</a><button class=\"chapters-toggle\" aria-expanded=\"false\" aria-controls=\"chapters-menu\" type=\"button\">Chapters<svg><!-- vector --></svg></button><button class=\"menu-icon\" aria-label=\"Open chapters menu\" aria-expanded=\"false\" aria-controls=\"chapters-menu\" type=\"button\"><span></span><span></span></button></div></nav><div id=\"chapters-menu\" class=\"chapters-dropdown \" aria-hidden=\"true\"><a class=\"dropdown-page-link\" href=\"/events\">EVENTS PAGE</a><a class=\"dropdown-page-link\" href=\"/opportunities\">OPPORTUNITIES</a><a class=\"dropdown-about-link\" href=\"/#aboutSection\"><span class=\"chapter-label\">ABOUT ECELL</span><span class=\"chapter-sector\" aria-hidden=\"true\">SEC-02</span></a><a class=\"dropdown-events-link\" href=\"/#eventsSection\"><span class=\"chapter-label\">EVENTS</span><span class=\"chapter-sector\" aria-hidden=\"true\">SEC-03</span></a><a class=\"dropdown-speakers-link\" href=\"/#speakers\"><span class=\"chapter-label\">PREVIOUS SPEAKERS</span><span class=\"chapter-sector\" aria-hidden=\"true\">SEC-04</span></a><a class=\"dropdown-sponsors-link\" href=\"/#sponsors\"><span class=\"chapter-label\">PARTNERS &amp; SPONSORS</span><span class=\"chapter-sector\" aria-hidden=\"true\">SEC-05</span></a><a class=\"dropdown-team-link\" href=\"/#why-join\"><span class=\"chapter-label\">WHY JOIN ECELL</span><span class=\"chapter-sector\" aria-hidden=\"true\">SEC-06</span></a><a class=\"dropdown-team-link\" href=\"/#teamSection\"><span class=\"chapter-label\">THE TEAM</span><span class=\"chapter-sector\" aria-hidden=\"true\">SEC-08</span></a><a class=\"dropdown-footer-link\" href=\"/#community\"><span class=\"chapter-label\">WHATSAPP COMMUNITY</span><span class=\"chapter-sector\" aria-hidden=\"true\">SEC-09</span></a><a class=\"dropdown-footer-link\" href=\"/#footer\"><span class=\"chapter-label\">FOOTER</span><span class=\"chapter-sector\" aria-hidden=\"true\">SYSTEM</span></a></div><svg><!-- vector --></svg><aside class=\"game-launcher \"><button class=\"game-launcher__button\" type=\"button\" aria-expanded=\"false\" aria-controls=\"game-window-title\" aria-label=\"Open arcade\"><span class=\"game-launcher__icon\"><svg><!-- vector --></svg></span></button></aside><section class=\"hero\"><div class=\"hero__sticky\"><div class=\"cosmic-star-field\" data-section-id=\"hero\"><div class=\"cosmic-star-stratum cosmic-star-stratum--far\" a"
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#043f96",
+      "accent_2": "#ff3333",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x043f96",
+      "three_fill": "0xff3333"
+    },
+    "libraries": [
+      "framer",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "resend",
+    "url": "https://resend.com/",
+    "domain": "resend.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "developer email API",
+    "focus": "monochrome precision, clean code cards, and subtle specular light",
+    "title": "Resend · Email for developers",
+    "raw_colors": [
+      "#ffffff",
+      "#a0a0a0",
+      "#404040",
+      "#ebeced",
+      "#ababab",
+      "#6c6c6c",
+      "#000000",
+      "#111111",
+      "#62ffb3",
+      "#70757e",
+      "#1b1b1b",
+      "#030303",
+      "#d6d6d6",
+      "#2a2a2a"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#62ffb3",
+      "accent_2": "#3fdc90",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x62ffb3",
+      "three_fill": "0x3fdc90"
+    },
+    "libraries": [
+      "threejs",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "vercel",
+    "url": "https://vercel.com/",
+    "domain": "vercel.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "cloud deployment platform",
+    "focus": "architectural grid lines, ultra-high contrast monochrome, and crisp hierarchy",
+    "title": "Agentic Infrastructure - Vercel",
+    "raw_colors": [
+      "#ffffff",
+      "#000000",
+      "#eaeaea",
+      "#de2670",
+      "#fafafa",
+      "#95bf47",
+      "#1f1f1f",
+      "#252525",
+      "#ef4444",
+      "#4b4c57",
+      "#00ff00",
+      "#00d2be",
+      "#5dc753",
+      "#007a5a"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#00ff00",
+      "accent_2": "#00d2be",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x00ff00",
+      "three_fill": "0x00d2be"
+    },
+    "libraries": [
+      "threejs",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "stripe",
+    "url": "https://stripe.com/",
+    "domain": "stripe.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "financial infrastructure",
+    "focus": "luminous mesh gradients, crisp light surfaces, and data clarity",
+    "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+    "raw_colors": [
+      "#000000",
+      "#ffffff",
+      "#181818",
+      "#1f1f1f",
+      "#ffd601",
+      "#ee30fb",
+      "#635bff",
+      "#010202",
+      "#d563fb",
+      "#533afd",
+      "#002253",
+      "#ff9940",
+      "#ff6201",
+      "#4285f4"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#181818",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#ffd601",
+      "accent_2": "#ff6201",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0xffd601",
+      "three_fill": "0xff6201"
+    },
+    "libraries": [
+      "threejs",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "framer",
+    "url": "https://www.framer.com/",
+    "domain": "www.framer.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "interactive web builder",
+    "focus": "bold dark canvas, tactile component showcases, and sharp typography",
+    "title": "Framer: Free website builder and AI design agent",
+    "raw_colors": [
+      "#000000",
+      "#999999",
+      "#242424",
+      "#ffffff",
+      "#1f1f1f",
+      "#f3f3f3",
+      "#303030",
+      "#212121",
+      "#0099ff",
+      "#222222",
+      "#eeeeee",
+      "#666666",
+      "#2b2b2b",
+      "#888888"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#242424",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#0099ff",
+      "accent_2": "#7cc4fa",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0x0099ff",
+      "three_fill": "0x7cc4fa"
+    },
+    "libraries": [
+      "framer"
+    ]
+  },
+  {
+    "slug": "teenage_engineering",
+    "url": "https://teenage.engineering/",
+    "domain": "teenage.engineering",
+    "mode": "PROFESSIONAL",
+    "domain_type": "industrial audio hardware",
+    "focus": "Dieter Rams Swiss grid, signal orange hardware accents, and raw clarity",
+    "title": "teenage engineering",
+    "raw_colors": [
+      "#ffffff",
+      "#e5e5e5",
+      "#000000",
+      "#f1f2f2",
+      "#272727",
+      "#d7d8db",
+      "#121114",
+      "#231f20",
+      "#ed2024",
+      "#c5c6cd",
+      "#f5f5f5",
+      "#0f0e12",
+      "#cccccc",
+      "#b2b2b2"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#ed2024",
+      "accent_2": "#ca0001",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xed2024",
+      "three_fill": "0xca0001"
+    },
+    "libraries": [
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "nothing_tech",
+    "url": "https://nothing.tech/",
+    "domain": "nothing.tech",
+    "mode": "PROFESSIONAL",
+    "domain_type": "consumer hardware brand",
+    "focus": "dot-matrix technical typography, monochrome minimalism, and red signal dot",
+    "title": "Nothing | UK",
+    "raw_colors": [
+      "#000000",
+      "#ffffff",
+      "#b1b3b3",
+      "#9ca3af",
+      "#f4f4f4",
+      "#051c2c",
+      "#fbfbfb",
+      "#3b6b98",
+      "#2f3234",
+      "#e8ced6",
+      "#f5f7f4",
+      "#c7c9c7",
+      "#242935",
+      "#d8c8d1"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#051c2c",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#3b6b98",
+      "accent_2": "#7cc4fa",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0x3b6b98",
+      "three_fill": "0x7cc4fa"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "supabase",
+    "url": "https://supabase.com/",
+    "domain": "supabase.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "Postgres developer platform",
+    "focus": "emerald-on-charcoal dark engineering aesthetic and modular feature grid",
+    "title": "Supabase | The Postgres Development Platform",
+    "raw_colors": [
+      "#ffffff",
+      "#a0a0a0",
+      "#3ecf8e",
+      "#525252",
+      "#15593b",
+      "#bda4ff",
+      "#6b35dc",
+      "#0070f3",
+      "#ffcda1",
+      "#1c1c1c",
+      "#030a0c",
+      "#020405",
+      "#060809",
+      "#b45309"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#1c1c1c",
+      "muted": "#6e6e6e",
+      "accent": "#0070f3",
+      "accent_2": "#b45309",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x0070f3",
+      "three_fill": "0xb45309"
+    },
+    "libraries": [
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "railway",
+    "url": "https://railway.com/",
+    "domain": "railway.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "cloud infrastructure",
+    "focus": "deep space charcoal, warm magenta/amber status badges, and clean cards",
+    "title": "Railway | The all-in-one intelligent cloud provider",
+    "raw_colors": [
+      "#a78bfe",
+      "#75aeb1",
+      "#8da2cf",
+      "#c890a3",
+      "#d09540",
+      "#4c3486",
+      "#6b42c2",
+      "#f7f7f8",
+      "#312d28",
+      "#090705",
+      "#faf9f7",
+      "#e6e3e0",
+      "#1b1814",
+      "#33323e"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#f7f7f8",
+      "surface": "#ebebec",
+      "ink": "#312d28",
+      "muted": "#837f7a",
+      "accent": "#d09540",
+      "accent_2": "#6b42c2",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xf7f7f8",
+      "three_key": "0xd09540",
+      "three_fill": "0x6b42c2"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "loom",
+    "url": "https://www.loom.com/",
+    "domain": "www.loom.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "async video workspace",
+    "focus": "approachable warm light surfaces, crisp rounded cards, and clear hierarchy",
+    "title": "Free screen recorder for Mac and PC | Loom",
+    "raw_colors": [
+      "#101214",
+      "#ffffff",
+      "#1868db",
+      "#3b394e",
+      "#eff0ff",
+      "#bf63f3",
+      "#ffa900",
+      "#94c748",
+      "#dc684d",
+      "#625df5",
+      "#000000",
+      "#9ca3af",
+      "#eeeeee",
+      "#f8f8f8"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#101214",
+      "surface": "#000000",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#ffa900",
+      "accent_2": "#1868db",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x101214",
+      "three_key": "0xffa900",
+      "three_fill": "0x1868db"
+    },
+    "libraries": [
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "cal_com",
+    "url": "https://cal.com/",
+    "domain": "cal.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "open-source scheduling SaaS",
+    "focus": "clean editorial monochrome light mode with crisp hairline borders",
+    "title": "Cal.com | Scheduling Software for Online Bookings",
+    "raw_colors": [
+      "#ffffff",
+      "#22c55e",
+      "#000000",
+      "#242424",
+      "#0b6bdb",
+      "#0f0f0f",
+      "#111111",
+      "#292929",
+      "#e5e7eb",
+      "#2a2a2a",
+      "#ffffe1",
+      "#3a3a3a",
+      "#fafafa",
+      "#f5f5f5"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#0b6bdb",
+      "accent_2": "#22c55e",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x0b6bdb",
+      "three_fill": "0x22c55e"
+    },
+    "libraries": [
+      "framer",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "clerk",
+    "url": "https://clerk.com/",
+    "domain": "clerk.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "authentication platform",
+    "focus": "tactile UI component previews, subtle surface depth, and crisp typography",
+    "title": "Clerk | Auth and User Management for Humans and Agents",
+    "raw_colors": [
+      "#f7f7f8",
+      "#d9d9de",
+      "#000000",
+      "#ffffff",
+      "#262626",
+      "#131316",
+      "#6c47ff",
+      "#ececee",
+      "#1b1b1f",
+      "#007232",
+      "#d97757",
+      "#ededed",
+      "#fef2f2",
+      "#fff6ed"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#f7f7f8",
+      "surface": "#ebebec",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#007232",
+      "accent_2": "#6c47ff",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xf7f7f8",
+      "three_key": "0x007232",
+      "three_fill": "0x6c47ff"
+    },
+    "libraries": [
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "polestar",
+    "url": "https://www.polestar.com/us/",
+    "domain": "www.polestar.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "Scandinavian electric vehicle",
+    "focus": "Nordic alabaster minimalism, warm gold accents, and automotive poise",
+    "title": "Polestar – Electric cars | Polestar US",
+    "raw_colors": [
+      "#d9d9d6",
+      "#343b41",
+      "#e03c31",
+      "#00e676"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#d9d9d6",
+      "surface": "#cdcdca",
+      "ink": "#121212",
+      "muted": "#646464",
+      "accent": "#00e676",
+      "accent_2": "#e03c31",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xd9d9d6",
+      "three_key": "0x00e676",
+      "three_fill": "0xe03c31"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "rivian",
+    "url": "https://rivian.com/",
+    "domain": "rivian.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "adventure electric vehicles",
+    "focus": "earthy forest/sand/amber palette and editorial photography grid",
+    "title": "Rivian: Electric Vehicles Designed For Adventure",
+    "raw_colors": [
+      "#ffffff",
+      "#000000",
+      "#02171c",
+      "#e7e7e7",
+      "#2f3b3f",
+      "#ebebeb",
+      "#7a8579",
+      "#52424a",
+      "#252826",
+      "#364858",
+      "#a8935e",
+      "#e84826",
+      "#e5e5e5",
+      "#2f4b5f"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#e84826",
+      "accent_2": "#2f4b5f",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xe84826",
+      "three_fill": "0x2f4b5f"
+    },
+    "libraries": [
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "bang_olufsen",
+    "url": "https://www.bang-olufsen.com/",
+    "domain": "www.bang-olufsen.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "luxury Danish acoustics",
+    "focus": "brushed aluminum warmth, champagne gold, and spacious editorial pacing",
+    "title": "Bang &amp; Olufsen - High-end Headphones, Speakers, and Televisions",
+    "raw_colors": [
+      "#191817",
+      "#ffffff",
+      "#555555",
+      "#fafafa",
+      "#e5e5e5",
+      "#fcfaee",
+      "#bf2839",
+      "#aca69f",
+      "#3082fd",
+      "#bfdefb",
+      "#f6f7f8",
+      "#f4f1e7",
+      "#060daa",
+      "#2299dd"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#191817",
+      "surface": "#060daa",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#2299dd",
+      "accent_2": "#3082fd",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x191817",
+      "three_key": "0x2299dd",
+      "three_fill": "0x3082fd"
+    },
+    "libraries": [
+      "threejs",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "lusion",
+    "url": "https://lusion.co/",
+    "domain": "lusion.co",
+    "mode": "CRAZY",
+    "domain_type": "creative WebGL studio",
+    "focus": "real-time 3D fluid/cloth WebGL hero, bold cobalt/cream contrast, and kinetic scroll",
+    "title": "Lusion - Award Winning 3D and Interactive Web Studio",
+    "raw_colors": [
+      "#000000",
+      "#ffffff",
+      "#00ffff",
+      "#2b2e3a",
+      "#0016ec",
+      "#1a1411",
+      "#ffedd7",
+      "#181818",
+      "#fffde0",
+      "#121414",
+      "#111a13",
+      "#d9f3de",
+      "#e3e3f8",
+      "#efd5d3"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#2b2e3a",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#00ffff",
+      "accent_2": "#7cc4fa",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0x00ffff",
+      "three_fill": "0x7cc4fa"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "basement",
+    "url": "https://basement.studio/",
+    "domain": "basement.studio",
+    "mode": "CRAZY",
+    "domain_type": "avant-garde creative studio",
+    "focus": "brutalist pitch-black, signal orange (#FF4D00), and interactive 3D chrome",
+    "title": "basement.studio | We make cool shit that performs.",
+    "raw_colors": [
+      "#ff4d00",
+      "#ffffff",
+      "#000000",
+      "#757575",
+      "#e6e6e6",
+      "#e6e4e1",
+      "#292928",
+      "#212121",
+      "#1a1a1a",
+      "#71706e",
+      "#e5e7eb",
+      "#9ca3af",
+      "#171717",
+      "#f2f1f0"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#ff4d00",
+      "accent_2": "#dc2a00",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xff4d00",
+      "three_fill": "0xdc2a00"
+    },
+    "libraries": [
+      "gsap",
+      "threejs",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "obys",
+    "url": "https://obys.agency/",
+    "domain": "obys.agency",
+    "mode": "CRAZY",
+    "domain_type": "design & motion agency",
+    "focus": "kinetic serif/sans collision, custom cursor, and WebGL image distortion",
+    "title": "Obys Agency",
+    "raw_colors": [
+      "#c9c9c9",
+      "#ffffff",
+      "#000000"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#c9c9c9",
+      "surface": "#bdbdbd",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#d9381e",
+      "accent_2": "#b61500",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xc9c9c9",
+      "three_key": "0xd9381e",
+      "three_fill": "0xb61500"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "cuberto",
+    "url": "https://cuberto.com/",
+    "domain": "cuberto.com",
+    "mode": "CRAZY",
+    "domain_type": "digital product studio",
+    "focus": "liquid magnetic interactions, playful kinetic typography, and crisp monochrome",
+    "title": "Cuberto | Digital Design &amp; Development Agency",
+    "raw_colors": [
+      "#ffffff",
+      "#000000",
+      "#a0a3b4",
+      "#161616",
+      "#00092b",
+      "#e3f5f3",
+      "#8f8f8f",
+      "#6f6f6f",
+      "#eeeeee",
+      "#f1f1f1",
+      "#f1f3fa",
+      "#01d7fd",
+      "#51c67d",
+      "#ff9f4d"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#01d7fd",
+      "accent_2": "#ff9f4d",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x01d7fd",
+      "three_fill": "0xff9f4d"
+    },
+    "libraries": [
+      "gsap",
+      "threejs",
+      "webflow"
+    ]
+  },
+  {
+    "slug": "zajno",
+    "url": "https://zajno.com/",
+    "domain": "zajno.com",
+    "mode": "CRAZY",
+    "domain_type": "creative digital agency",
+    "focus": "bold acid/tangerine editorial palette, kinetic grids, and WebGL motion",
+    "title": "Zajno Digital Design &amp; Development Studio",
+    "raw_colors": [
+      "#ffffff",
+      "#ebebeb",
+      "#000000",
+      "#1a1a1a",
+      "#b2b2b2",
+      "#003399",
+      "#ff3928",
+      "#222222",
+      "#3ec25d"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#003399",
+      "accent_2": "#ff3928",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x003399",
+      "three_fill": "0xff3928"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "exoape",
+    "url": "https://www.exoape.com/",
+    "domain": "www.exoape.com",
+    "mode": "CRAZY",
+    "domain_type": "digital experience studio",
+    "focus": "cinematic scroll storytelling, warm charcoal/ivory, and silky Lenis transitions",
+    "title": "Exo Ape - Global Digital Design Studio",
+    "raw_colors": [
+      "#0d0e13",
+      "#ffffff",
+      "#e4e0db",
+      "#e0ccbb",
+      "#070707",
+      "#f8f8f8",
+      "#e0030a"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#0d0e13",
+      "surface": "#070707",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#e0030a",
+      "accent_2": "#7cc4fa",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x0d0e13",
+      "three_key": "0xe0030a",
+      "three_fill": "0x7cc4fa"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "immersive_garden",
+    "url": "https://immersive-g.com/",
+    "domain": "immersive-g.com",
+    "mode": "CRAZY",
+    "domain_type": "experiential WebGL studio",
+    "focus": "3D atmospheric storytelling, poetic serif headers, and WebGL lighting",
+    "title": "Immersive Garden",
+    "raw_colors": [
+      "#030303",
+      "#e8e8e8",
+      "#000000",
+      "#ffff00",
+      "#90ee90",
+      "#ffffff",
+      "#a6a6a6"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#030303",
+      "surface": "#000000",
+      "ink": "#e8e8e8",
+      "muted": "#898989",
+      "accent": "#90ee90",
+      "accent_2": "#7cc4fa",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x030303",
+      "three_key": "0x90ee90",
+      "three_fill": "0x7cc4fa"
+    },
+    "libraries": [
+      "threejs",
+      "lenis",
+      "lottie"
+    ]
+  },
+  {
+    "slug": "unseen_studio",
+    "url": "https://unseen.co/",
+    "domain": "unseen.co",
+    "mode": "CRAZY",
+    "domain_type": "brand & digital studio",
+    "focus": "dreamlike 3D particle/shader worlds and expressive editorial layouts",
+    "title": "Unseen Studio® – Brand, Digital &amp; Motion",
+    "raw_colors": [
+      "#ffffff",
+      "#212121",
+      "#000000",
+      "#32373c",
+      "#efded9",
+      "#0a0a0a",
+      "#424242",
+      "#d6d6d6",
+      "#003399",
+      "#abb8c3",
+      "#f78da7",
+      "#cf2e2e",
+      "#ff6900",
+      "#fcb900"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#212121",
+      "muted": "#737373",
+      "accent": "#003399",
+      "accent_2": "#ff6900",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x003399",
+      "three_fill": "0xff6900"
+    },
+    "libraries": [
+      "threejs"
+    ]
+  },
+  {
+    "slug": "bruno_simon",
+    "url": "https://bruno-simon.com/",
+    "domain": "bruno-simon.com",
+    "mode": "CRAZY",
+    "domain_type": "interactive 3D portfolio",
+    "focus": "playful terracotta/warm-sunlight 3D interactive WebGL playground",
+    "title": "Bruno's",
+    "raw_colors": [
+      "#ffffff",
+      "#ffceca",
+      "#251f2b",
+      "#d5ff95",
+      "#1d1721",
+      "#555555",
+      "#c21515",
+      "#46123b",
+      "#ff6a7c",
+      "#ffc67b",
+      "#141414",
+      "#ff87a2",
+      "#cccccc",
+      "#767676"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#251f2b",
+      "muted": "#77717d",
+      "accent": "#c21515",
+      "accent_2": "#ff6a7c",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xc21515",
+      "three_fill": "0xff6a7c"
+    },
+    "libraries": [
+      "threejs"
+    ]
+  },
+  {
+    "slug": "active_theory",
+    "url": "https://activetheory.net/",
+    "domain": "activetheory.net",
+    "mode": "CRAZY",
+    "domain_type": "creative technology studio",
+    "focus": "dark futuristic WebGL shaders, chromatic glow, and spatial HUD navigation",
+    "title": "Active Theory · Creative Digital Experiences",
+    "raw_colors": [
+      "#000000",
+      "#333333",
+      "#ffffff"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#333333",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#d2ff00",
+      "accent_2": "#7cc4fa",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0xd2ff00",
+      "three_fill": "0x7cc4fa"
+    },
+    "libraries": [
+      "threejs"
+    ]
+  },
+  {
+    "slug": "studio_freight",
+    "url": "https://studiofreight.com/",
+    "domain": "studiofreight.com",
+    "mode": "CRAZY",
+    "domain_type": "creative engineering studio",
+    "focus": "Lenis creators—brutalist neon/black typography, marquee motion, and scroll physics",
+    "title": "Studio Freight",
+    "raw_colors": [
+      "#dadada",
+      "#000000",
+      "#fefdfc",
+      "#1a1a1a",
+      "#f9f9f9",
+      "#9acd32",
+      "#457db6",
+      "#00ff6a"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#dadada",
+      "surface": "#cecece",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#00ff6a",
+      "accent_2": "#9acd32",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xdadada",
+      "three_key": "0x00ff6a",
+      "three_fill": "0x9acd32"
+    },
+    "libraries": [
+      "lenis"
+    ]
+  },
+  {
+    "slug": "toyfight",
+    "url": "https://toyfight.co/",
+    "domain": "toyfight.co",
+    "mode": "CRAZY",
+    "domain_type": "brand & digital agency",
+    "focus": "high-energy cobalt/coral/yellow color blocks and playful 3D character energy",
+    "title": "ToyFight",
+    "raw_colors": [
+      "#0d0d0e",
+      "#faf6ef",
+      "#f1ede7",
+      "#1c1c1e",
+      "#e9e3f3",
+      "#3d3d40",
+      "#f2f2f2",
+      "#dcdcdc",
+      "#ffe500",
+      "#ffd8f5",
+      "#fff490",
+      "#fdedd4",
+      "#212826"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#0d0d0e",
+      "surface": "#1c1c1e",
+      "ink": "#faf6ef",
+      "muted": "#9b9790",
+      "accent": "#ffe500",
+      "accent_2": "#7cc4fa",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x0d0d0e",
+      "three_key": "0xffe500",
+      "three_fill": "0x7cc4fa"
+    },
+    "libraries": [
+      "gsap",
+      "lenis",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "monolith_nyc",
+    "url": "https://www.monolith.nyc/",
+    "domain": "www.monolith.nyc",
+    "mode": "CRAZY",
+    "domain_type": "architectural creative studio",
+    "focus": "sculptural dark stone brutalism and precision scroll transitions",
+    "title": "Monolith Studio | Collectible Furniture &amp; Lighting",
+    "raw_colors": [
+      "#eceae5",
+      "#ffffff",
+      "#dddad1",
+      "#1d1c1b",
+      "#0e0e0e",
+      "#161616",
+      "#28282a",
+      "#dfd9d3",
+      "#373739",
+      "#000000",
+      "#b53020",
+      "#e9e6e0",
+      "#282722",
+      "#007aff"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#eceae5",
+      "surface": "#e0ded9",
+      "ink": "#1d1c1b",
+      "muted": "#6f6e6d",
+      "accent": "#007aff",
+      "accent_2": "#b53020",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xeceae5",
+      "three_key": "0x007aff",
+      "three_fill": "0xb53020"
+    },
+    "libraries": [
+      "lenis",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "aristide_benoist",
+    "url": "https://www.aristidebenoist.com/",
+    "domain": "www.aristidebenoist.com",
+    "mode": "CRAZY",
+    "domain_type": "independent creative developer",
+    "focus": "ultra-clean WebGL horizontal gallery, kinetic inertia, and warm paper minimalism",
+    "title": "Aristide Benoist — Independent developer",
+    "raw_colors": [
+      "#141414",
+      "#ffffff",
+      "#000000",
+      "#bac4b8",
+      "#0b0c0c",
+      "#171717"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#141414",
+      "surface": "#000000",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#d2ff00",
+      "accent_2": "#7cc4fa",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x141414",
+      "three_key": "0xd2ff00",
+      "three_fill": "0x7cc4fa"
+    },
+    "libraries": []
   }
 ]
