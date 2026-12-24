@@ -21,13 +21,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check Python syntax
-        run: python3 -m py_compile *.py
+      - name: Check Python syntax & urls.json
+        run: |
+          python3 -m py_compile *.py
+          python3 -c 'import json; urls = json.load(open("urls.json")); assert len(urls) >= 5; print(f"[OK] urls.json has {len(urls)} real reference sites")'
 
-      - name: Rebuild dataset and preview gallery
-        run: python3 build_dataset.py
-
-      - name: Validate JSONL schema, HTML completeness, and token budget
+      - name: Validate real-website dataset (uniqueness, zero overlap, token budget)
         run: python3 validate_dataset.py
 
       - name: Validate Colab notebook JSON

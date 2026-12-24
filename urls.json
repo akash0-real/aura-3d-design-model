@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "beachhack",
+    "url": "https://www.beachhack.in/",
+    "mode": "CRAZY",
+    "focus": "coastal hackathon theme, vibrant colors, and energetic visual design"
+  },
+  {
+    "slug": "vivmgmt",
+    "url": "https://vivmgmt.com/",
+    "mode": "PROFESSIONAL",
+    "focus": "editorial photography agency transitions and refined restrained motion"
+  },
+  {
+    "slug": "neutomni",
+    "url": "https://neutomni.com/",
+    "mode": "CRAZY",
+    "focus": "scrolling animations, studio layout pacing, and crisp contrast"
+  },
+  {
+    "slug": "nabilissa",
+    "url": "https://nabilissa.com/",
+    "mode": "CRAZY",
+    "focus": "cinematography, filmic pacing, and visual storytelling"
+  },
+  {
+    "slug": "charlesleclerc",
+    "url": "https://charlesleclerc.com/en/",
+    "mode": "PROFESSIONAL",
+    "focus": "editorial layout hierarchy, monochrome contrast, and visual poise"
+  },
+  {
+    "slug": "landonorris",
+    "url": "https://landonorris.com/",
+    "mode": "CRAZY",
+    "focus": "3D hero presence, high-energy volt color palette, and kinetic animations"
+  },
+  {
+    "slug": "yugaantar",
+    "url": "https://yugaantar.org/",
+    "mode": "CRAZY",
+    "focus": "atmospheric festival theme, deep palette, and event storytelling"
+  },
+  {
+    "slug": "loopsii",
+    "url": "https://loopsii.com/",
+    "mode": "PROFESSIONAL",
+    "focus": "clean product-company layouts, tactile surfaces, and restrained micro-motion"
+  },
+  {
+    "slug": "igloo",
+    "url": "https://www.igloo.inc/",
+    "mode": "CRAZY",
+    "focus": "interactive 3D WebGL spatial world and tactile interactions"
+  },
+  {
+    "slug": "kprverse",
+    "url": "https://kprverse.com/",
+    "mode": "CRAZY",
+    "focus": "multi-act interactive story animations and bold cyber-editorial design"
+  },
+  {
+    "slug": "manayerbamate",
+    "url": "https://en.manayerbamate.com/",
+    "mode": "CRAZY",
+    "focus": "vibrant multi-color palette and playful scroll-triggered animations"
+  },
+  {
+    "slug": "ecell_rvu",
+    "url": "https://ecell-rvu.vercel.app/",
+    "mode": "PROFESSIONAL",
+    "focus": "clean startup platform layout, warm palette, and structured hierarchy"
+  }
+]
