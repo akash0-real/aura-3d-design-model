@@ -210,7 +210,7 @@
     "domain": "landonorris.com",
     "mode": "CRAZY",
     "domain_type": "motorsport flagship",
-    "focus": "3D visor hero, volt lime accent, and kinetic speed",
+    "focus": "3D aero hero, volt lime accent, and kinetic speed",
     "title": "McLaren Formula 1 Driver — Lando Norris",
     "raw_colors": [
       "#ffffff",
@@ -253,7 +253,7 @@
     "domain": "yugaantar.org",
     "mode": "CRAZY",
     "domain_type": "tech & culture festival",
-    "focus": "celestial deep indigo theme and orbital 3D stage",
+    "focus": "celestial deep indigo theme and orbital stage",
     "title": "Yugaantar 2026, Scaler School of Technology",
     "raw_colors": [
       "#0b1f4b",
@@ -377,7 +377,7 @@
     "domain": "en.manayerbamate.com",
     "mode": "CRAZY",
     "domain_type": "botanical beverage brand",
-    "focus": "vibrant scroll-triggered full-page color morphing and 3D vessel",
+    "focus": "vibrant scroll-triggered full-page color morphing",
     "title": "MANA yerba mate | Energizing infusion | Made in Quebec - MANA yerba mate",
     "raw_colors": [
       "#0e0e0e",
@@ -461,7 +461,7 @@
     "domain": "linear.app",
     "mode": "PROFESSIONAL",
     "domain_type": "developer issue tracker",
-    "focus": "precision dark-mode glass hairline borders and restrained micro-motion",
+    "focus": "precision dark-mode hairline borders and restrained micro-motion",
     "title": "Linear – Plan, build, and review software",
     "raw_colors": [
       "#08090a",
@@ -487,7 +487,6 @@
       "three_fill": "0x1c85e8"
     },
     "libraries": [
-      "gsap",
       "nextjs"
     ]
   },
@@ -497,7 +496,7 @@
     "domain": "www.raycast.com",
     "mode": "PROFESSIONAL",
     "domain_type": "macOS productivity launcher",
-    "focus": "rich crimson-dark obsidian surfaces and crisp command-palette UI",
+    "focus": "crimson-dark obsidian surfaces and command-palette clarity",
     "title": "Raycast - Your shortcut to everything",
     "raw_colors": [
       "#ffffff",
@@ -507,8 +506,8 @@
       "#56c2ff",
       "#59d499",
       "#070d4f",
-      "#ff3333",
       "#0d0d0d",
+      "#ff9217",
       "#550062",
       "#523091",
       "#1a0b33",
@@ -522,11 +521,11 @@
       "ink": "#000000",
       "muted": "#525252",
       "accent": "#043f96",
-      "accent_2": "#ff3333",
+      "accent_2": "#ff9217",
       "border": "rgba(18, 18, 18, 0.14)",
       "three_bg": "0xffffff",
       "three_key": "0x043f96",
-      "three_fill": "0xff3333"
+      "three_fill": "0xff9217"
     },
     "libraries": [
       "framer",
@@ -539,7 +538,7 @@
     "domain": "resend.com",
     "mode": "PROFESSIONAL",
     "domain_type": "developer email API",
-    "focus": "monochrome precision, clean code cards, and subtle specular light",
+    "focus": "monochrome precision, clean code cards, and subtle light",
     "title": "Resend · Email for developers",
     "raw_colors": [
       "#ffffff",
@@ -581,7 +580,7 @@
     "domain": "vercel.com",
     "mode": "PROFESSIONAL",
     "domain_type": "cloud deployment platform",
-    "focus": "architectural grid lines, ultra-high contrast monochrome, and crisp hierarchy",
+    "focus": "architectural grid lines and ultra-high contrast monochrome",
     "title": "Agentic Infrastructure - Vercel",
     "raw_colors": [
       "#ffffff",
@@ -665,7 +664,7 @@
     "domain": "www.framer.com",
     "mode": "PROFESSIONAL",
     "domain_type": "interactive web builder",
-    "focus": "bold dark canvas, tactile component showcases, and sharp typography",
+    "focus": "bold dark canvas, tactile component showcases, and sharp type",
     "title": "Framer: Free website builder and AI design agent",
     "raw_colors": [
       "#000000",
@@ -706,7 +705,7 @@
     "domain": "teenage.engineering",
     "mode": "PROFESSIONAL",
     "domain_type": "industrial audio hardware",
-    "focus": "Dieter Rams Swiss grid, signal orange hardware accents, and raw clarity",
+    "focus": "Dieter Rams Swiss grid, signal orange hardware accents",
     "title": "teenage engineering",
     "raw_colors": [
       "#ffffff",
@@ -747,7 +746,7 @@
     "domain": "nothing.tech",
     "mode": "PROFESSIONAL",
     "domain_type": "consumer hardware brand",
-    "focus": "dot-matrix technical typography, monochrome minimalism, and red signal dot",
+    "focus": "dot-matrix technical typography and monochrome minimalism",
     "title": "Nothing | UK",
     "raw_colors": [
       "#000000",
@@ -786,7 +785,7 @@
     "domain": "supabase.com",
     "mode": "PROFESSIONAL",
     "domain_type": "Postgres developer platform",
-    "focus": "emerald-on-charcoal dark engineering aesthetic and modular feature grid",
+    "focus": "emerald-on-charcoal dark engineering aesthetic",
     "title": "Supabase | The Postgres Development Platform",
     "raw_colors": [
       "#ffffff",
@@ -827,7 +826,7 @@
     "domain": "railway.com",
     "mode": "PROFESSIONAL",
     "domain_type": "cloud infrastructure",
-    "focus": "deep space charcoal, warm magenta/amber status badges, and clean cards",
+    "focus": "deep space charcoal and warm status badges",
     "title": "Railway | The all-in-one intelligent cloud provider",
     "raw_colors": [
       "#a78bfe",
@@ -866,7 +865,7 @@
     "domain": "www.loom.com",
     "mode": "PROFESSIONAL",
     "domain_type": "async video workspace",
-    "focus": "approachable warm light surfaces, crisp rounded cards, and clear hierarchy",
+    "focus": "approachable warm light surfaces and rounded cards",
     "title": "Free screen recorder for Mac and PC | Loom",
     "raw_colors": [
       "#101214",
@@ -907,7 +906,7 @@
     "domain": "cal.com",
     "mode": "PROFESSIONAL",
     "domain_type": "open-source scheduling SaaS",
-    "focus": "clean editorial monochrome light mode with crisp hairline borders",
+    "focus": "clean editorial monochrome light mode with hairline borders",
     "title": "Cal.com | Scheduling Software for Online Bookings",
     "raw_colors": [
       "#ffffff",
@@ -949,7 +948,7 @@
     "domain": "clerk.com",
     "mode": "PROFESSIONAL",
     "domain_type": "authentication platform",
-    "focus": "tactile UI component previews, subtle surface depth, and crisp typography",
+    "focus": "tactile UI component previews and subtle surface depth",
     "title": "Clerk | Auth and User Management for Humans and Agents",
     "raw_colors": [
       "#f7f7f8",
@@ -990,7 +989,7 @@
     "domain": "www.polestar.com",
     "mode": "PROFESSIONAL",
     "domain_type": "Scandinavian electric vehicle",
-    "focus": "Nordic alabaster minimalism, warm gold accents, and automotive poise",
+    "focus": "Nordic alabaster minimalism and warm gold accents",
     "title": "Polestar – Electric cars | Polestar US",
     "raw_colors": [
       "#d9d9d6",
@@ -1019,7 +1018,7 @@
     "domain": "rivian.com",
     "mode": "PROFESSIONAL",
     "domain_type": "adventure electric vehicles",
-    "focus": "earthy forest/sand/amber palette and editorial photography grid",
+    "focus": "earthy forest/sand/amber palette and editorial grid",
     "title": "Rivian: Electric Vehicles Designed For Adventure",
     "raw_colors": [
       "#ffffff",
@@ -1060,7 +1059,7 @@
     "domain": "www.bang-olufsen.com",
     "mode": "PROFESSIONAL",
     "domain_type": "luxury Danish acoustics",
-    "focus": "brushed aluminum warmth, champagne gold, and spacious editorial pacing",
+    "focus": "brushed aluminum warmth and spacious editorial pacing",
     "title": "Bang &amp; Olufsen - High-end Headphones, Speakers, and Televisions",
     "raw_colors": [
       "#191817",
@@ -1097,12 +1096,459 @@
     ]
   },
   {
+    "slug": "pitch",
+    "url": "https://pitch.com/",
+    "domain": "pitch.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "collaborative presentation SaaS",
+    "focus": "bold editorial contrast and structured feature blocks",
+    "title": "The agentic presentation platform | Pitch",
+    "raw_colors": [
+      "#000000",
+      "#ffffff",
+      "#666666",
+      "#280f62",
+      "#0099ff",
+      "#ebe3fe",
+      "#5318eb",
+      "#c6a5ff",
+      "#c4ee87",
+      "#fbfaff",
+      "#0c021c",
+      "#363636",
+      "#f9f6ff",
+      "#ff2344"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#280f62",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#0099ff",
+      "accent_2": "#5318eb",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0x0099ff",
+      "three_fill": "0x5318eb"
+    },
+    "libraries": [
+      "framer"
+    ]
+  },
+  {
+    "slug": "figma",
+    "url": "https://www.figma.com/",
+    "domain": "www.figma.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "collaborative design platform",
+    "focus": "crisp multi-color playful precision and modular grids",
+    "title": "Figma: The collaborative canvas for design, code, and AI",
+    "raw_colors": [
+      "#000000",
+      "#ffffff",
+      "#00b6ff",
+      "#e5f4ff",
+      "#0d99ff",
+      "#e3ecf2",
+      "#972121",
+      "#ffb3b3",
+      "#e4ff97",
+      "#e6e6e6",
+      "#24cb71",
+      "#ff7237",
+      "#ff3737",
+      "#874fff"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#0e0e0e",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#00b6ff",
+      "accent_2": "#0d99ff",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0x00b6ff",
+      "three_fill": "0x0d99ff"
+    },
+    "libraries": [
+      "threejs",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "notion",
+    "url": "https://www.notion.com/",
+    "domain": "www.notion.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "connected workspace SaaS",
+    "focus": "warm editorial ink on clean paper with tactile icons",
+    "title": "A shared brain for your team and agents | Notion",
+    "raw_colors": [
+      "#e5533d",
+      "#0b76e0",
+      "#f0a91c",
+      "#2eb67d",
+      "#c34c9a",
+      "#ffffff",
+      "#000000",
+      "#ffff00",
+      "#1b1616",
+      "#2383e2",
+      "#f9f9f8",
+      "#f6f5f4",
+      "#dfdcd9",
+      "#a39e98"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#0b76e0",
+      "accent_2": "#f0a91c",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x0b76e0",
+      "three_fill": "0xf0a91c"
+    },
+    "libraries": [
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "arc_browser",
+    "url": "https://arc.net/",
+    "domain": "arc.net",
+    "mode": "PROFESSIONAL",
+    "domain_type": "modern web browser",
+    "focus": "warm sunlit cream, cobalt ink, and expressive editorial craft",
+    "title": "Thank you for using Arc",
+    "raw_colors": [
+      "#ffffff",
+      "#000000",
+      "#1a1a1a",
+      "#0b0b0b",
+      "#3139fb",
+      "#d2d2d2",
+      "#2702c2",
+      "#3eb489",
+      "#f4f4f4",
+      "#e3ac38",
+      "#000354",
+      "#2404aa",
+      "#fb3a4d",
+      "#fffcec"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#3139fb",
+      "accent_2": "#fb3a4d",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x3139fb",
+      "three_fill": "0xfb3a4d"
+    },
+    "libraries": [
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "cron_calendar",
+    "url": "https://www.amie.so/",
+    "domain": "www.amie.so",
+    "mode": "PROFESSIONAL",
+    "domain_type": "joyful productivity calendar",
+    "focus": "crisp light surfaces, soft elevation, and punchy color pills",
+    "title": "Amie - AI Note Taker",
+    "raw_colors": [
+      "#ff9d00",
+      "#ff6154",
+      "#ffffff",
+      "#b5b5b7",
+      "#000000",
+      "#2e93ff",
+      "#ececf1",
+      "#0c131a",
+      "#0f124a",
+      "#72100a",
+      "#152e47",
+      "#3543bb",
+      "#c11b11",
+      "#f6673c"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#ff9d00",
+      "accent_2": "#72100a",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xff9d00",
+      "three_fill": "0x72100a"
+    },
+    "libraries": [
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "planetscale",
+    "url": "https://planetscale.com/",
+    "domain": "planetscale.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "serverless database platform",
+    "focus": "stark industrial black/white with signal orange accents",
+    "title": "Planetscale",
+    "raw_colors": [
+      "#ffffff",
+      "#0b6ec5",
+      "#818181",
+      "#111111",
+      "#000000",
+      "#ffe5e9",
+      "#341418",
+      "#d7fbdf",
+      "#0a2b13",
+      "#f6f8fa",
+      "#1f2328",
+      "#656d76",
+      "#336791",
+      "#00758f"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#111111",
+      "muted": "#636363",
+      "accent": "#00758f",
+      "accent_2": "#0b6ec5",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x00758f",
+      "three_fill": "0x0b6ec5"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "turso",
+    "url": "https://turso.tech/",
+    "domain": "turso.tech",
+    "mode": "PROFESSIONAL",
+    "domain_type": "edge SQLite database",
+    "focus": "deep teal-black engineering palette and clean metrics",
+    "title": "Turso - Millions of Databases. One Architecture.",
+    "raw_colors": [
+      "#4ff8d2",
+      "#283945",
+      "#0d1318",
+      "#88ffe4",
+      "#3a4e5c",
+      "#152029",
+      "#0f1317",
+      "#ffffff",
+      "#111827",
+      "#ff8f40",
+      "#1ebca1",
+      "#000000",
+      "#293945",
+      "#1b252d"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#4ff8d2",
+      "surface": "#43ecc6",
+      "ink": "#283945",
+      "muted": "#7a8b97",
+      "accent": "#1ebca1",
+      "accent_2": "#ff8f40",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0x4ff8d2",
+      "three_key": "0x1ebca1",
+      "three_fill": "0xff8f40"
+    },
+    "libraries": [
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "fly_io",
+    "url": "https://fly.io/",
+    "domain": "fly.io",
+    "mode": "PROFESSIONAL",
+    "domain_type": "global edge compute",
+    "focus": "editorial serif/mono pairing with distinctive warm surfaces",
+    "title": "Fly.io | Deploy apps and agents on hardware-isolated VMs",
+    "raw_colors": [
+      "#ffffff",
+      "#7c3aed",
+      "#5b4f78",
+      "#e6e6e6",
+      "#fa8651",
+      "#000000",
+      "#6d28d9",
+      "#362659",
+      "#393939",
+      "#569ff7",
+      "#6d5f8f",
+      "#281950",
+      "#5eead4",
+      "#959ea9"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#6d28d9",
+      "accent_2": "#7c3aed",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x6d28d9",
+      "three_fill": "0x7c3aed"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "posthog",
+    "url": "https://posthog.com/",
+    "domain": "posthog.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "product analytics suite",
+    "focus": "warm newsprint off-white, bold black borders, and amber highlights",
+    "title": "Posthog",
+    "raw_colors": [
+      "#000000",
+      "#ffffff",
+      "#111827",
+      "#f54e00",
+      "#eb9d2a",
+      "#9ca3af",
+      "#374151",
+      "#e5e7eb",
+      "#1490e8",
+      "#ff5c1c",
+      "#808080",
+      "#ffa81c",
+      "#6b7280",
+      "#4b5563"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#111827",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#f54e00",
+      "accent_2": "#1490e8",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0xf54e00",
+      "three_fill": "0x1490e8"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "mintlify",
+    "url": "https://mintlify.com/",
+    "domain": "mintlify.com",
+    "mode": "PROFESSIONAL",
+    "domain_type": "developer documentation platform",
+    "focus": "emerald glow accents on clean high-contrast layouts",
+    "title": "Mintlify - The documentation platform for agents",
+    "raw_colors": [
+      "#ffffff",
+      "#000000",
+      "#0c8c5e",
+      "#f9f6f3",
+      "#0f0f12",
+      "#121715",
+      "#1b211e",
+      "#0052ff",
+      "#ffa723",
+      "#18e299",
+      "#578bfa",
+      "#ffb100",
+      "#c44120",
+      "#0036a7"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#0052ff",
+      "accent_2": "#ffb100",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x0052ff",
+      "three_fill": "0xffb100"
+    },
+    "libraries": [
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "dub_co",
+    "url": "https://dub.co/",
+    "domain": "dub.co",
+    "mode": "PROFESSIONAL",
+    "domain_type": "link attribution platform",
+    "focus": "clean crisp SaaS cards, subtle borders, and tight typography",
+    "title": "Dub - The Modern Link Attribution Platform",
+    "raw_colors": [
+      "#ffffff",
+      "#171717",
+      "#e5e5e5",
+      "#000000",
+      "#262626",
+      "#855afc",
+      "#155dfc",
+      "#101828",
+      "#fafafa",
+      "#ff0000",
+      "#525252",
+      "#f5f5f5",
+      "#6a7282",
+      "#d4d4d4"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#171717",
+      "muted": "#696969",
+      "accent": "#ff0000",
+      "accent_2": "#155dfc",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xff0000",
+      "three_fill": "0x155dfc"
+    },
+    "libraries": [
+      "framer",
+      "nextjs"
+    ]
+  },
+  {
     "slug": "lusion",
     "url": "https://lusion.co/",
     "domain": "lusion.co",
     "mode": "CRAZY",
     "domain_type": "creative WebGL studio",
-    "focus": "real-time 3D fluid/cloth WebGL hero, bold cobalt/cream contrast, and kinetic scroll",
+    "focus": "real-time WebGL fluid/shader hero and bold cobalt/cream contrast",
     "title": "Lusion - Award Winning 3D and Interactive Web Studio",
     "raw_colors": [
       "#000000",
@@ -1141,7 +1587,7 @@
     "domain": "basement.studio",
     "mode": "CRAZY",
     "domain_type": "avant-garde creative studio",
-    "focus": "brutalist pitch-black, signal orange (#FF4D00), and interactive 3D chrome",
+    "focus": "brutalist pitch-black, signal orange, and interactive WebGL",
     "title": "basement.studio | We make cool shit that performs.",
     "raw_colors": [
       "#ff4d00",
@@ -1184,7 +1630,7 @@
     "domain": "obys.agency",
     "mode": "CRAZY",
     "domain_type": "design & motion agency",
-    "focus": "kinetic serif/sans collision, custom cursor, and WebGL image distortion",
+    "focus": "kinetic serif/sans collision and WebGL image distortion",
     "title": "Obys Agency",
     "raw_colors": [
       "#c9c9c9",
@@ -1212,7 +1658,7 @@
     "domain": "cuberto.com",
     "mode": "CRAZY",
     "domain_type": "digital product studio",
-    "focus": "liquid magnetic interactions, playful kinetic typography, and crisp monochrome",
+    "focus": "liquid magnetic interactions and playful kinetic typography",
     "title": "Cuberto | Digital Design &amp; Development Agency",
     "raw_colors": [
       "#ffffff",
@@ -1255,7 +1701,7 @@
     "domain": "zajno.com",
     "mode": "CRAZY",
     "domain_type": "creative digital agency",
-    "focus": "bold acid/tangerine editorial palette, kinetic grids, and WebGL motion",
+    "focus": "bold acid/tangerine editorial palette and WebGL motion",
     "title": "Zajno Digital Design &amp; Development Studio",
     "raw_colors": [
       "#ffffff",
@@ -1289,7 +1735,7 @@
     "domain": "www.exoape.com",
     "mode": "CRAZY",
     "domain_type": "digital experience studio",
-    "focus": "cinematic scroll storytelling, warm charcoal/ivory, and silky Lenis transitions",
+    "focus": "cinematic scroll storytelling and silky Lenis transitions",
     "title": "Exo Ape - Global Digital Design Studio",
     "raw_colors": [
       "#0d0e13",
@@ -1321,7 +1767,7 @@
     "domain": "immersive-g.com",
     "mode": "CRAZY",
     "domain_type": "experiential WebGL studio",
-    "focus": "3D atmospheric storytelling, poetic serif headers, and WebGL lighting",
+    "focus": "3D atmospheric storytelling and poetic serif headers",
     "title": "Immersive Garden",
     "raw_colors": [
       "#030303",
@@ -1357,7 +1803,7 @@
     "domain": "unseen.co",
     "mode": "CRAZY",
     "domain_type": "brand & digital studio",
-    "focus": "dreamlike 3D particle/shader worlds and expressive editorial layouts",
+    "focus": "dreamlike 3D particle/shader worlds and expressive layouts",
     "title": "Unseen Studio® – Brand, Digital &amp; Motion",
     "raw_colors": [
       "#ffffff",
@@ -1398,7 +1844,7 @@
     "domain": "bruno-simon.com",
     "mode": "CRAZY",
     "domain_type": "interactive 3D portfolio",
-    "focus": "playful terracotta/warm-sunlight 3D interactive WebGL playground",
+    "focus": "playful terracotta/warm-sunlight interactive WebGL playground",
     "title": "Bruno's",
     "raw_colors": [
       "#ffffff",
@@ -1439,7 +1885,7 @@
     "domain": "activetheory.net",
     "mode": "CRAZY",
     "domain_type": "creative technology studio",
-    "focus": "dark futuristic WebGL shaders, chromatic glow, and spatial HUD navigation",
+    "focus": "dark futuristic WebGL shaders and spatial HUD navigation",
     "title": "Active Theory · Creative Digital Experiences",
     "raw_colors": [
       "#000000",
@@ -1469,7 +1915,7 @@
     "domain": "studiofreight.com",
     "mode": "CRAZY",
     "domain_type": "creative engineering studio",
-    "focus": "Lenis creators—brutalist neon/black typography, marquee motion, and scroll physics",
+    "focus": "Lenis creators—brutalist neon/black typography and scroll physics",
     "title": "Studio Freight",
     "raw_colors": [
       "#dadada",
@@ -1504,14 +1950,14 @@
     "domain": "toyfight.co",
     "mode": "CRAZY",
     "domain_type": "brand & digital agency",
-    "focus": "high-energy cobalt/coral/yellow color blocks and playful 3D character energy",
+    "focus": "high-energy cobalt/coral/yellow color blocks and bold energy",
     "title": "ToyFight",
     "raw_colors": [
       "#0d0d0e",
       "#faf6ef",
       "#f1ede7",
-      "#1c1c1e",
       "#e9e3f3",
+      "#1c1c1e",
       "#3d3d40",
       "#f2f2f2",
       "#dcdcdc",
@@ -1588,7 +2034,7 @@
     "domain": "www.aristidebenoist.com",
     "mode": "CRAZY",
     "domain_type": "independent creative developer",
-    "focus": "ultra-clean WebGL horizontal gallery, kinetic inertia, and warm paper minimalism",
+    "focus": "ultra-clean WebGL horizontal gallery and warm paper minimalism",
     "title": "Aristide Benoist — Independent developer",
     "raw_colors": [
       "#141414",
@@ -1612,5 +2058,496 @@
       "three_fill": "0x7cc4fa"
     },
     "libraries": []
+  },
+  {
+    "slug": "dennis_snellenberg",
+    "url": "https://dennissnellenberg.com/",
+    "domain": "dennissnellenberg.com",
+    "mode": "CRAZY",
+    "domain_type": "creative developer portfolio",
+    "focus": "magnetic UI physics, smooth scroll reveals, and bold editorial minimalism",
+    "title": "Dennis Snellenberg • Freelance Designer & Developer",
+    "raw_colors": [
+      "#f1f1f1",
+      "#e0d9d1",
+      "#48494a",
+      "#101010",
+      "#ffffff",
+      "#1c1d20",
+      "#ffff00",
+      "#000000",
+      "#c0c0c0"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#f1f1f1",
+      "surface": "#e5e5e5",
+      "ink": "#101010",
+      "muted": "#626262",
+      "accent": "#d9381e",
+      "accent_2": "#b61500",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xf1f1f1",
+      "three_key": "0xd9381e",
+      "three_fill": "0xb61500"
+    },
+    "libraries": [
+      "gsap",
+      "lenis",
+      "webflow"
+    ]
+  },
+  {
+    "slug": "rejouice",
+    "url": "https://www.rejouice.com/",
+    "domain": "www.rejouice.com",
+    "mode": "CRAZY",
+    "domain_type": "venture creative agency",
+    "focus": "cinematic full-bleed motion reels, vermilion accents, and silky scroll",
+    "title": "REJOUICE® | The Growth Accelerator",
+    "raw_colors": [
+      "#ffffff",
+      "#000000",
+      "#9ca3af",
+      "#f7f7f7",
+      "#8f8f8f",
+      "#010101"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#d9381e",
+      "accent_2": "#b61500",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xd9381e",
+      "three_fill": "0xb61500"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "cynthia_ugwu",
+    "url": "https://cynthiaugwu.com/",
+    "domain": "cynthiaugwu.com",
+    "mode": "CRAZY",
+    "domain_type": "product designer portfolio",
+    "focus": "pitch-black kinetic typography and cursor-following hover reveals",
+    "title": "Cynthia Ugwu • Product Designer",
+    "raw_colors": [
+      "#ffffff",
+      "#000000",
+      "#a3a3a3",
+      "#d6d6d6",
+      "#9ca3af",
+      "#aaaaaa",
+      "#0c0c0c",
+      "#e5e7eb",
+      "#141414",
+      "#d7be96"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#d9381e",
+      "accent_2": "#b61500",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xd9381e",
+      "three_fill": "0xb61500"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "antigravity_studio",
+    "url": "https://www.studiomaertens.com/",
+    "domain": "www.studiomaertens.com",
+    "mode": "CRAZY",
+    "domain_type": "interactive design studio",
+    "focus": "bold color transitions, editorial motion, and sculptural typography",
+    "title": "Studio Mærtens",
+    "raw_colors": [
+      "#ffffff",
+      "#000000",
+      "#333333"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#d9381e",
+      "accent_2": "#b61500",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xd9381e",
+      "three_fill": "0xb61500"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "resn",
+    "url": "https://resn.co.nz/",
+    "domain": "resn.co.nz",
+    "mode": "CRAZY",
+    "domain_type": "experimental digital agency",
+    "focus": "surreal interactive WebGL art direction and dramatic contrast",
+    "title": "Resn - Creative Digital Agency | Ideation, Design, and Development",
+    "raw_colors": [
+      "#121212",
+      "#ffffff",
+      "#000000"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#121212",
+      "surface": "#000000",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#d2ff00",
+      "accent_2": "#7cc4fa",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x121212",
+      "three_key": "0xd2ff00",
+      "three_fill": "0x7cc4fa"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "dogstudio",
+    "url": "https://dogstudio.co/",
+    "domain": "dogstudio.co",
+    "mode": "CRAZY",
+    "domain_type": "multidisciplinary creative studio",
+    "focus": "atmospheric dark 3D lighting, crimson accents, and scroll choreography",
+    "title": "Dogstudio. Multidisciplinary Creative Studio.",
+    "raw_colors": [
+      "#ffffff",
+      "#000000",
+      "#ff4940",
+      "#131419",
+      "#e43333",
+      "#4f5b5f",
+      "#1aafff",
+      "#363c5c",
+      "#b7c5cd",
+      "#bbc2e5",
+      "#0e101a",
+      "#e24139",
+      "#003388",
+      "#c22b2b"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#003388",
+      "accent_2": "#1aafff",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x003388",
+      "three_fill": "0x1aafff"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "makemepulse",
+    "url": "https://www.makemepulse.com/",
+    "domain": "www.makemepulse.com",
+    "mode": "CRAZY",
+    "domain_type": "interactive production studio",
+    "focus": "real-time WebGL storytelling, bold typography, and seamless transitions",
+    "title": "makemepulse — Global Creative Studio",
+    "raw_colors": [
+      "#000000",
+      "#ffffff",
+      "#0f0f0f",
+      "#f2f2f2",
+      "#bcbec0",
+      "#a0aec0",
+      "#ea6161",
+      "#c4c4c4",
+      "#444444",
+      "#896fff",
+      "#5b5b5b",
+      "#23382c",
+      "#4c7036",
+      "#7a7671"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#0f0f0f",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#ea6161",
+      "accent_2": "#896fff",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0xea6161",
+      "three_fill": "0x896fff"
+    },
+    "libraries": [
+      "gsap",
+      "threejs",
+      "lenis",
+      "lottie"
+    ]
+  },
+  {
+    "slug": "ueno_style",
+    "url": "https://wokine.com/",
+    "domain": "wokine.com",
+    "mode": "CRAZY",
+    "domain_type": "creative digital studio",
+    "focus": "editorial scroll-over curtains, crisp grid rhythm, and bold ink",
+    "title": "Wokine | Agence Digitale &amp; Créative à Lille et Annecy",
+    "raw_colors": [
+      "#ffffff",
+      "#181717",
+      "#f4f4f4",
+      "#dcf48e",
+      "#939393",
+      "#000000",
+      "#ececec",
+      "#fa2a0e",
+      "#00e0ff",
+      "#0b0b0b",
+      "#d9d9d9",
+      "#3e3e3e",
+      "#111111",
+      "#919191"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#181717",
+      "muted": "#6a6969",
+      "accent": "#00e0ff",
+      "accent_2": "#fa2a0e",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x00e0ff",
+      "three_fill": "0xfa2a0e"
+    },
+    "libraries": [
+      "lenis"
+    ]
+  },
+  {
+    "slug": "baunfire",
+    "url": "https://www.baunfire.com/",
+    "domain": "www.baunfire.com",
+    "mode": "CRAZY",
+    "domain_type": "digital design agency",
+    "focus": "high-contrast agency storytelling, bold scale shifts, and crisp motion",
+    "title": "Award-Winning Web Design Agency in Silicon Valley | Baunfire",
+    "raw_colors": [
+      "#ffffff",
+      "#000000",
+      "#8a8a80",
+      "#f7efe9",
+      "#cccccc",
+      "#e4e4df",
+      "#a2a29b",
+      "#161615",
+      "#e5484d",
+      "#333333",
+      "#dddddd",
+      "#222222",
+      "#3898ec",
+      "#fafafa"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#3898ec",
+      "accent_2": "#e5484d",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0x3898ec",
+      "three_fill": "0xe5484d"
+    },
+    "libraries": [
+      "lenis",
+      "lottie",
+      "webflow"
+    ]
+  },
+  {
+    "slug": "hellomonday",
+    "url": "https://www.hellomonday.com/",
+    "domain": "www.hellomonday.com",
+    "mode": "CRAZY",
+    "domain_type": "creative brand studio",
+    "focus": "playful kinetic color bursts, custom cursor physics, and joyful transitions",
+    "title": "Hello Monday",
+    "raw_colors": [
+      "#000000",
+      "#ffffff",
+      "#c6c5c5",
+      "#f8f6f5",
+      "#2a2a2a",
+      "#1d1f23",
+      "#f4f4f4",
+      "#191919",
+      "#b9b9b9",
+      "#868686",
+      "#cacaca",
+      "#979797",
+      "#f0f0f0",
+      "#202020"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#2a2a2a",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#d2ff00",
+      "accent_2": "#7cc4fa",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0xd2ff00",
+      "three_fill": "0x7cc4fa"
+    },
+    "libraries": [
+      "gsap",
+      "lenis"
+    ]
+  },
+  {
+    "slug": "instrument",
+    "url": "https://www.instrument.com/",
+    "domain": "www.instrument.com",
+    "mode": "CRAZY",
+    "domain_type": "digital brand consultancy",
+    "focus": "monumental editorial typography, dark/light shifts, and fluid scroll",
+    "title": "Instrument | A technology-led brand, product, &amp; marketing agency | Instrument",
+    "raw_colors": [
+      "#ffffff",
+      "#000000",
+      "#070708",
+      "#e8e8e9",
+      "#f1f1f1",
+      "#eeeeea",
+      "#afb0b5",
+      "#111111",
+      "#f2f8fa",
+      "#f9ff84",
+      "#fdedd3",
+      "#1e160b",
+      "#dbbdf1",
+      "#f5e0f5"
+    ],
+    "tokens": {
+      "mode_tone": "light",
+      "bg": "#ffffff",
+      "surface": "#f3f3f3",
+      "ink": "#000000",
+      "muted": "#525252",
+      "accent": "#d9381e",
+      "accent_2": "#b61500",
+      "border": "rgba(18, 18, 18, 0.14)",
+      "three_bg": "0xffffff",
+      "three_key": "0xd9381e",
+      "three_fill": "0xb61500"
+    },
+    "libraries": []
+  },
+  {
+    "slug": "redcollar",
+    "url": "https://redcollar.co/",
+    "domain": "redcollar.co",
+    "mode": "CRAZY",
+    "domain_type": "creative technology agency",
+    "focus": "crimson-noir WebGL particle fields and bold futuristic motion",
+    "title": "Red Collar | Creating digital products with a human face",
+    "raw_colors": [
+      "#0d0c0c",
+      "#fafafa",
+      "#343434",
+      "#f51b1b",
+      "#666666",
+      "#ffffff",
+      "#000000",
+      "#cc0000",
+      "#2b5fe5",
+      "#48c6ee",
+      "#f1dfe3",
+      "#1f26be",
+      "#ed17be",
+      "#2867b2"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#0d0c0c",
+      "surface": "#343434",
+      "ink": "#fafafa",
+      "muted": "#9b9b9b",
+      "accent": "#cc0000",
+      "accent_2": "#ed17be",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x0d0c0c",
+      "three_key": "0xcc0000",
+      "three_fill": "0xed17be"
+    },
+    "libraries": [
+      "threejs"
+    ]
+  },
+  {
+    "slug": "fpp_studio",
+    "url": "https://www.fantasy.co/",
+    "domain": "www.fantasy.co",
+    "mode": "CRAZY",
+    "domain_type": "product vision studio",
+    "focus": "cinematic futuristic product storytelling and silky dark-mode transitions",
+    "title": "Fantasy | AI-Native Digital Product Design Agency",
+    "raw_colors": [
+      "#000000",
+      "#ffffff",
+      "#9ca3af",
+      "#f2f2f2",
+      "#8a8a8a",
+      "#8410bb",
+      "#4167c5",
+      "#808080",
+      "#838282",
+      "#7b7a7a",
+      "#828282",
+      "#968434",
+      "#838383",
+      "#818080"
+    ],
+    "tokens": {
+      "mode_tone": "dark",
+      "bg": "#000000",
+      "surface": "#8410bb",
+      "ink": "#ffffff",
+      "muted": "#a0a0a0",
+      "accent": "#8410bb",
+      "accent_2": "#4167c5",
+      "border": "rgba(255, 255, 255, 0.15)",
+      "three_bg": "0x000000",
+      "three_key": "0x8410bb",
+      "three_fill": "0x4167c5"
+    },
+    "libraries": [
+      "threejs",
+      "lenis"
+    ]
   }
 ]

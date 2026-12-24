@@ -250,6 +250,10 @@ def render_professional_html(site: dict, variant: int) -> str:
       <article class="{p}-tile {p}-s4"><small>03 / TYPE</small><div><h2>{disp}</h2><p>Editorial clarity across every breakpoint.</p></div></article>
       <article class="{p}-tile {p}-s8"><small>04 / PERFORMANCE</small><div><h2>Native 60fps Restraint</h2><p>Maximum two subtle GSAP entrances keep focus on real product content.</p></div></article>
     </section>
+    <section style="margin-top:4rem;padding:2.5rem;border-radius:20px;border:1px solid var(--{p}-bd);background:var(--{p}-sf);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <div><h2 style="font-family:'{disp}',sans-serif">Deploy {brand} Today</h2><p style="color:var(--{p}-mut)">Zero bloat, verified contrast, semantic HTML5.</p></div>
+      <button class="{p}-cta">Launch Workspace</button>
+    </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script>
@@ -306,6 +310,10 @@ def render_professional_html(site: dict, variant: int) -> str:
         <article class="{p}-col"><h3>Editorial Poise</h3><p>Sticky index rail anchors long-form product storytelling cleanly.</p></article>
         <article class="{p}-col"><h3>Real Palette</h3><p>Colors distilled directly from {site['url']}.</p></article>
       </section>
+      <section style="padding-top:2rem;border-top:1px solid var(--{p}-bd);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+        <strong style="font-family:'{disp}',sans-serif;font-size:1.4rem">{brand} Monograph</strong>
+        <span style="font-family:'{mono_f}',monospace;font-size:0.75rem;color:var(--{p}-mut)">{site['domain'].upper()} · 2026</span>
+      </section>
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
@@ -358,6 +366,10 @@ def render_professional_html(site: dict, variant: int) -> str:
       <div class="{p}-row"><span>02</span><strong>High-Contrast Palette</strong><span>{t['mode_tone'].upper()} MODE</span></div>
       <div class="{p}-row"><span>03</span><strong>Disciplined Motion</strong><span>MAX 2 REVEALS</span></div>
     </section>
+    <section style="margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--{p}-bd);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <strong style="font-family:'{disp}',sans-serif">{brand} Platform</strong>
+      <span style="font-family:'{mono_f}',monospace;font-size:0.75rem;color:var(--{p}-mut)">{site['domain']}</span>
+    </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script>gsap.from('.{p}-row', {{ x:-16, opacity:0, stagger:0.09, duration:0.65, ease:'power2.out' }});</script>
@@ -373,23 +385,16 @@ def render_crazy_html(site: dict, variant: int) -> str:
     v = variant % 4
     prefix = site["slug"][:4]  # unique semantic class namespace per site
 
-    geoms = [
-        "new THREE.TorusKnotGeometry(1.25,0.34,180,32)",
-        "new THREE.IcosahedronGeometry(1.45,1)",
-        "new THREE.OctahedronGeometry(1.5,1)",
-        "new THREE.DodecahedronGeometry(1.35,0)",
-    ]
-    geom_expr = geoms[(idx // 3) % len(geoms)]
     raw_palette_str = " · ".join(site["raw_colors"][:5])
 
     if v == 0:
-        # C0: Full-Viewport Three.js Sculptural Geometry + Lenis Scroll Camera Flight
+        # C0: Interactive 3D Particle Wave Field (ZERO TorusKnotGeometry clichés!) + Lenis Camera Flight
         return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{site['title']} — 3D Spatial Narrative</title>
+  <title>{site['title']} — 3D Particle Spatial Narrative</title>
   <link href="{f_url}" rel="stylesheet" />
   <style>
     :root {{ --{prefix}-bg:{t['bg']}; --{prefix}-surf:{t['surface']}; --{prefix}-ink:{t['ink']}; --{prefix}-mut:{t['muted']}; --{prefix}-acc:{t['accent']}; --{prefix}-acc2:{t['accent_2']}; --{prefix}-bd:{t['border']}; }}
@@ -414,7 +419,8 @@ def render_crazy_html(site: dict, variant: int) -> str:
   <header class="{prefix}-nav"><b>{brand}</b><span>{site['domain_type'].upper()}</span></header>
   <main>
     <section class="{prefix}-act"><div class="{prefix}-box"><small style="color:var(--{prefix}-acc);font-family:'{mono_f}',monospace">01 / {site['domain']}</small><h1>{site['title']}</h1><p>{site['focus'].capitalize()} built from extracted tones ({raw_palette_str}).</p></div></section>
-    <section class="{prefix}-act"><div class="{prefix}-box"><small style="color:var(--{prefix}-acc);font-family:'{mono_f}',monospace">02 / {site['domain_type'].upper()}</small><h2>Spatial <em>{brand}</em> Stage.</h2><p>Scroll-scrubbed Three.js camera trajectory paired with Lenis wheel inertia and GSAP ScrollTrigger.</p></div></section>
+    <section class="{prefix}-act"><div class="{prefix}-box"><small style="color:var(--{prefix}-acc);font-family:'{mono_f}',monospace">02 / WAVE FIELD</small><h2>Particle <em>{brand}</em> Horizon.</h2><p>2,400 GPU-driven particles ripple across a 3D topographic wave field synchronized with Lenis and GSAP ScrollTrigger.</p></div></section>
+    <section class="{prefix}-act"><div class="{prefix}-box"><small style="color:var(--{prefix}-acc);font-family:'{mono_f}',monospace">03 / LAUNCH</small><h2>Beyond <em>Static</em> Pages.</h2><p>Zero generic primitive shapes—real atmospheric depth calibrated for {site['domain_type']}.</p></div></section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
@@ -426,16 +432,27 @@ def render_crazy_html(site: dict, variant: int) -> str:
     const renderer = new THREE.WebGLRenderer({{ canvas, antialias:true }});
     renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight);
     const scene = new THREE.Scene(); scene.background = new THREE.Color({t['three_bg']});
-    const camera = new THREE.PerspectiveCamera(44, innerWidth/innerHeight, 0.1, 100); camera.position.set(0.3,0.2,6.2);
-    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    const kl = new THREE.DirectionalLight({t['three_key']}, 2.8); kl.position.set(5,6,5);
-    const fl = new THREE.PointLight({t['three_fill']}, 3.8, 22); fl.position.set(-4,-2,4); scene.add(kl,fl);
-    const heroObj = new THREE.Mesh({geom_expr}, new THREE.MeshPhysicalMaterial({{ color:{t['three_key']}, metalness:0.75, roughness:0.18, clearcoat:1 }}));
-    scene.add(heroObj);
+    const camera = new THREE.PerspectiveCamera(48, innerWidth/innerHeight, 0.1, 100); camera.position.set(0,2.4,7.5);
+    const {prefix}Cols = {48 + (idx % 18)}, {prefix}Rows = {32 + (idx % 14)}, {prefix}N = {prefix}Cols * {prefix}Rows;
+    const {prefix}Pos = new Float32Array({prefix}N * 3);
+    for (let i=0;i<{prefix}Cols;i++) for (let j=0;j<{prefix}Rows;j++) {{
+      const k = (i*{prefix}Rows + j)*3;
+      {prefix}Pos[k] = (i - {prefix}Cols/2)*0.32; {prefix}Pos[k+1] = 0; {prefix}Pos[k+2] = (j - {prefix}Rows/2)*0.32;
+    }}
+    const {prefix}Geo = new THREE.BufferGeometry(); {prefix}Geo.setAttribute('position', new THREE.BufferAttribute({prefix}Pos, 3));
+    const {prefix}Pts = new THREE.Points({prefix}Geo, new THREE.PointsMaterial({{ color:{t['three_key']}, size:0.065, transparent:true, opacity:0.85 }}));
+    scene.add({prefix}Pts);
     gsap.registerPlugin(ScrollTrigger);
-    gsap.to(camera.position, {{ x:2.1, y:-0.4, z:4.6, scrollTrigger:{{ trigger:'main', start:'top top', end:'bottom bottom', scrub:1.2 }} }});
+    gsap.to(camera.position, {{ x:2.4, y:1.1, z:4.8, scrollTrigger:{{ trigger:'main', start:'top top', end:'bottom bottom', scrub:1.2 }} }});
     const clk = new THREE.Clock();
-    (function loop(){{ requestAnimationFrame(loop); const s=clk.getElapsedTime(); heroObj.rotation.set(s*0.2,s*0.32,0); camera.lookAt(0,0,0); renderer.render(scene,camera); }})();
+    (function loop(){{
+      requestAnimationFrame(loop);
+      const s = clk.getElapsedTime();
+      const arr = {prefix}Geo.attributes.position.array;
+      for (let i=0;i<{prefix}N;i++) {{ const x=arr[i*3], z=arr[i*3+2]; arr[i*3+1] = Math.sin(x*0.6+s)*0.55 + Math.cos(z*0.5+s*0.8)*0.45; }}
+      {prefix}Geo.attributes.position.needsUpdate = true;
+      camera.lookAt(0,0,0); renderer.render(scene,camera);
+    }})();
   </script>
 </body>
 </html>"""
@@ -522,6 +539,10 @@ def render_crazy_html(site: dict, variant: int) -> str:
       <article class="tile-{prefix}"><h3>02 / Elastic UI</h3><p>Magnetic cursor attraction with GSAP spring return physics.</p></article>
       <article class="tile-{prefix}"><h3>03 / Real DNA</h3><p>Extracted directly from {site['url']}.</p></article>
     </section>
+    <section style="padding:4rem 6vw;border-top:1px solid var(--{prefix}-bd);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <strong style="font-family:'{disp}',sans-serif;font-size:1.5rem">{brand} Studio</strong>
+      <button class="mag-{prefix}">Start Project</button>
+    </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
@@ -579,6 +600,9 @@ def render_crazy_html(site: dict, variant: int) -> str:
         <article class="slide-{prefix}"><svg viewBox="0 0 300 320" width="100%"><rect width="300" height="320" rx="16" fill="{t['bg']}"/><rect x="55" y="65" width="190" height="190" rx="24" stroke="{t['accent_2']}" stroke-width="4" fill="none"/></svg><div><h2>02 / {site['domain_type'].title()}</h2><p>Vertical scroll translates smoothly into horizontal gallery motion.</p></div></article>
         <article class="slide-{prefix}"><svg viewBox="0 0 300 320" width="100%"><rect width="300" height="320" rx="16" fill="{t['bg']}"/><polygon points="150,45 255,260 45,260" fill="{t['accent_2']}" opacity="0.8"/></svg><div><h2>03 / Vector Craft</h2><p>Zero broken external assets—crisp vector geometry and Lenis inertia.</p></div></article>
       </div>
+    </section>
+    <section style="min-height:45vh;display:grid;place-items:center;border-top:1px solid var(--{prefix}-bd);padding:4rem 6vw;text-align:center">
+      <div><h2 style="font-family:'{disp}',sans-serif;font-size:clamp(2rem,4vw,3.4rem)">{brand} Archive</h2><p style="color:var(--{prefix}-mut);margin-top:0.8rem">{site['domain']}</p></div>
     </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -676,6 +700,12 @@ def main() -> None:
     with (data_dir / "train.jsonl").open("w", encoding="utf-8") as f:
         for i, s in enumerate(train_sites):
             f.write(json.dumps(build_record(s, i), ensure_ascii=False) + "\n")
+        # Merge any strict-QA-passing recursive self-learned samples automatically
+        self_learned = data_dir / "self_learned.jsonl"
+        if self_learned.exists():
+            for line in self_learned.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    f.write(line.strip() + "\n")
 
     with (data_dir / "val.jsonl").open("w", encoding="utf-8") as f:
         for i, s in enumerate(val_sites):
