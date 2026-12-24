@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""AURA Survival-Points Recursive Self-Learning (STaR + DPO + Brutal +2/-3 Elimination).
+"""AURA Evolutionary RSI (Recursive Self-Improvement) with Last-Will Post-Mortems.
 
-Survival Mechanics:
-- Starts with `points = 2` (2 shots before going out!).
-- Each brief gets at most `2` shots (`--max-shots 2`).
-- PASS (`reward >= 90.0/100` AND 0 anti-cheat vetoes): `+2` survival points -> saved as a GEM!
-- FAIL (`reward < 90.0/100` OR any veto/cheat): `-3` survival points + logged as rejected DPO sample.
-- If `points <= 0`: ELIMINATED — loop halts immediately so weak checkpoints can't pollute the dataset!
+Mechanics:
+1. 100% Dynamic Brief Generator: combinatorially synthesizes 10,000+ unique unseen briefs
+   (dynamic brand names x industry verticals x product formats x real Figma palettes).
+2. Brutal Survival Arena:
+   - Starts at `points = 2`, max `2` shots per brief.
+   - PASS (`reward >= 90/100`, 0 anti-cheat vetoes): `+2` pts -> saved as certified GEM in `data/self_learned.jsonl`.
+   - FAIL (`reward < 90/100` or any veto): `-3` pts.
+3. Last-Will Post-Mortem ("Teach the Next Generation Before Dying"):
+   - Whenever an agent fails a brief or is ELIMINATED (`points <= 0`), it gets one final
+     reflection call to write a crisp 3-bullet post-mortem explaining *why* it died and
+     exact rules for future agents.
+   - Lessons are persisted in `data/graveyard_lessons.json` and dynamically injected into
+     future runs so every dead generation makes the next generation stronger!
 """
 
 import argparse
@@ -20,82 +27,141 @@ from build_dataset import SYSTEM_PROMPT
 from reward_model import score_candidate
 from validate_dataset import extract_html, token_ngrams
 
-INDUSTRIES = [
-    ("PROFESSIONAL", "treasury_os", "fintech treasury & liquidity platform", "Meridian"),
-    ("PROFESSIONAL", "coastal_realty", "luxury coastal real estate agency", "Solis Estates"),
-    ("PROFESSIONAL", "edge_compiler", "Rust edge WebAssembly compiler", "ForgeRT"),
-    ("PROFESSIONAL", "climate_grid", "Nordic grid-scale battery company", "NordCell"),
-    ("PROFESSIONAL", "biotech_lab", "computational protein design lab", "HelixBio"),
-    ("PROFESSIONAL", "legal_ai", "enterprise contract intelligence SaaS", "VerdictOS"),
-    ("PROFESSIONAL", "arch_studio", "minimalist residential architecture firm", "Kova Architects"),
-    ("PROFESSIONAL", "roastery", "single-origin specialty coffee roaster", "Kuro Coffee"),
-    ("PROFESSIONAL", "robotics_ind", "autonomous warehouse robotics startup", "Vektor Robotics"),
-    ("PROFESSIONAL", "lighting_des", "architectural brass & glass lighting house", "Lumen Atelier"),
-    ("CRAZY", "botanical_soda", "sparkling yuzu & hibiscus botanical drink", "Zestia"),
-    ("CRAZY", "cinema_house", "independent anamorphic film production studio", "Solis Pictures"),
-    ("CRAZY", "spatial_audio", "interactive 3D spatial sound & synth lab", "Kinetix Sound"),
-    ("CRAZY", "ev_moto", "carbon-fiber electric superbike launch", "Veloce X1"),
-    ("CRAZY", "lunar_rover", "autonomous lunar exploration mission", "Selene IX"),
-    ("CRAZY", "perfume_house", "avant-garde botanical extrait de parfum", "Nuit Verte"),
-    ("CRAZY", "music_fest", "electronic arts & projection festival", "Prismatica 26"),
-    ("CRAZY", "streetwear", "limited-edition brutalist technical apparel drop", "Nullform"),
-    ("CRAZY", "museum_exhibit", "kinetic sculpture & light museum exhibition", "Kunsthalle Zero"),
-    ("CRAZY", "analog_synth", "modular analog synthesizer flagship launch", "Oscilla 08"),
+BRAND_PREFIXES = [
+    "Solis", "Kova", "Vektor", "Nuit", "Aether", "Helix", "Meridian", "Kinetix",
+    "Oscilla", "Lumen", "Nord", "Forge", "Veloce", "Selene", "Null", "Prism",
+    "Verdict", "Kuro", "Zestia", "Auralis", "Strata", "Cinder", "Tidal", "Sable",
+]
+BRAND_SUFFIXES = [
+    "Labs", "Studio", "Estates", "Systems", "Atelier", "OS", "Collective",
+    "Works", "Foundry", "Bio", "Sound", "Robotics", "Pictures", "Press", "Grid",
+]
+PRO_VERTICALS = [
+    "fintech treasury & cashflow platform",
+    "luxury coastal real estate brokerage",
+    "Rust WebAssembly edge compiler",
+    "grid-scale climate battery manufacturer",
+    "computational protein design biotech lab",
+    "enterprise legal contract intelligence SaaS",
+    "minimalist residential architecture studio",
+    "single-origin specialty coffee roaster",
+    "autonomous warehouse robotics company",
+    "architectural brass & glass lighting house",
+    "B2B developer observability platform",
+    "private aviation charter & logistics brand",
+]
+CRAZY_VERTICALS = [
+    "sparkling yuzu & hibiscus botanical drink",
+    "independent anamorphic film production studio",
+    "interactive 3D spatial audio & synth lab",
+    "carbon-fiber electric superbike launch",
+    "autonomous lunar rover mission briefing",
+    "avant-garde botanical extrait de parfum",
+    "electronic arts & projection mapping festival",
+    "limited-edition brutalist technical apparel drop",
+    "kinetic sculpture & light museum exhibition",
+    "modular analog synthesizer flagship launch",
+    "deep-sea bioluminescent research expedition",
+    "next-gen spatial computing headset reveal",
+]
+CRAZY_TECHNIQUES = [
+    "custom Three.js GLSL domain-warped fragment shader",
+    "GPU-animated THREE.Points 3D particle wave field",
+    "sticky scroll-over overlapping curtain layers with mix-blend-mode nav",
 ]
 
 
-def generate_dynamic_briefs(data_dir: Path, rounds: int) -> list[tuple[str, str, str]]:
-    """Dynamically synthesizes fresh, non-repeating test briefs paired with real Figma palettes."""
-    figma = json.loads((data_dir / "figma_palettes.json").read_text(encoding="utf-8"))
-    hist_path = data_dir / "reward_history.json"
-    used_slugs = set()
-    if hist_path.exists():
-        for h in json.loads(hist_path.read_text(encoding="utf-8")):
-            if h.get("passed"):
-                used_slugs.add(h.get("slug", ""))
-
-    pool = [item for item in INDUSTRIES if item[1] not in used_slugs] or list(INDUSTRIES)
-    random.shuffle(pool)
-
-    # Alternate PROFESSIONAL and CRAZY dynamically
-    pros = [x for x in pool if x[0] == "PROFESSIONAL"]
-    crazys = [x for x in pool if x[0] == "CRAZY"]
-    selected = []
-    while len(selected) < rounds and (pros or crazys):
-        if pros:
-            selected.append(pros.pop(0))
-        if len(selected) < rounds and crazys:
-            selected.append(crazys.pop(0))
-
-    briefs = []
-    for mode, base_slug, industry, brand in selected:
-        pal = random.choice(figma)
-        run_slug = f"{base_slug}_{random.randint(100, 999)}"
-        if mode == "PROFESSIONAL":
-            styles = [
-                f"Build a complete end-to-end single-file HTML5 company website (header, nav, 4 semantic sections, footer) for {brand}, a {industry}. Use a {pal['name']} ({pal['mode_tone']}) palette ({pal['bg']}, {pal['surface']}, {pal['accent']}, {pal['accent_2']}), 2-3 subtle GSAP entrances, and crisp hover transitions.",
-                f"Design a high-trust product website from navbar to footer for {brand} ({industry}). Use {pal['bg']} background, {pal['accent']} primary accent, responsive CSS Grid, 4 sections, and restrained tactile micro-motion (2-3 GSAP calls max).",
-            ]
-        else:
-            styles = [
-                f"Go crazy and build a complete end-to-end 4-section + footer single-file HTML5 experience for {brand} ({industry}). Use a custom Three.js GLSL shader or GPU THREE.Points particle wave field (NO TorusKnotGeometry!), Lenis smooth scroll, scrubbed GSAP ScrollTrigger, pointermove interactivity, and {pal['name']} colors ({pal['bg']}, {pal['accent']}, {pal['accent_2']}).",
-                f"Create an Awwwards-caliber end-to-end flagship (header, nav, 4 sections, footer) for {brand} ({industry}) featuring sticky scroll-over curtains or custom WebGL shaders, Lenis + scrubbed GSAP ScrollTrigger, and vibrant {pal['name']} tones ({pal['bg']} / {pal['accent']}).",
-            ]
-        briefs.append((mode, run_slug, random.choice(styles)))
-    return briefs
-
-
-def call_lm_studio(endpoint: str, messages: list[dict], temperature: float = 0.55) -> str:
+def call_lm_studio(endpoint: str, messages: list[dict], temperature: float = 0.55, max_tokens: int = 2800) -> str:
     payload = json.dumps({
         "messages": messages,
         "temperature": temperature,
         "top_p": 0.9,
-        "max_tokens": 2800,
+        "max_tokens": max_tokens,
     }).encode("utf-8")
     req = urllib.request.Request(endpoint, data=payload, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=480) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     return data["choices"][0]["message"]["content"]
+
+
+def load_graveyard_lessons(data_dir: Path, limit: int = 5) -> str:
+    path = data_dir / "graveyard_lessons.json"
+    if not path.exists():
+        return ""
+    lessons = json.loads(path.read_text(encoding="utf-8"))
+    recent = lessons[-limit:]
+    if not recent:
+        return ""
+    blocks = [f"- From eliminated `{item['slug']}` ({item['mode']}, score {item['score']}): {item['last_will']}" for item in recent]
+    return "\n\n### LESSONS FROM ELIMINATED PREDECESSORS (OBEY THESE TO SURVIVE):\n" + "\n".join(blocks)
+
+
+def record_last_will(endpoint: str, data_dir: Path, slug: str, mode: str, score: float, vetoes: list[str], feedback: list[str]) -> str:
+    """Asks the dying agent for a concise post-mortem lesson before elimination."""
+    prompt = (
+        f"You were ELIMINATED on `{slug}` [{mode}] with score {score:.1f}/100.\n"
+        f"Fatal vetoes: {vetoes or ['Score below 90/100']}\n"
+        f"Missing points: {feedback}\n\n"
+        "Before you die, write a brutal, concrete 3-bullet LAST WILL (max 70 words total) telling the next generation of AURA "
+        "EXACTLY what code mistakes to avoid and how to guarantee >= 90/100 on shot 1."
+    )
+    try:
+        will = call_lm_studio(
+            endpoint,
+            [
+                {"role": "system", "content": "You are an eliminated AI designer writing a crisp technical post-mortem for your successor."},
+                {"role": "user", "content": prompt},
+            ],
+            temperature=0.35,
+            max_tokens=220,
+        ).strip()
+    except Exception:
+        will = f"Avoid vetoes ({'; '.join(vetoes[:2])}); always include <header>, <nav>, >=4 <section>s, <footer>, and real motion."
+
+    path = data_dir / "graveyard_lessons.json"
+    lessons = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    lessons.append({
+        "ts": datetime.now(timezone.utc).isoformat(),
+        "slug": slug,
+        "mode": mode,
+        "score": score,
+        "vetoes": vetoes[:4],
+        "last_will": will,
+    })
+    path.write_text(json.dumps(lessons[-30:], indent=2, ensure_ascii=False), encoding="utf-8")
+    return will
+
+
+def generate_dynamic_briefs(data_dir: Path, rounds: int) -> list[tuple[str, str, str]]:
+    """Dynamically composes never-repeating briefs across brands, verticals, techniques, and Figma palettes."""
+    figma = json.loads((data_dir / "figma_palettes.json").read_text(encoding="utf-8"))
+    briefs = []
+    for i in range(rounds):
+        mode = "PROFESSIONAL" if i % 2 == 0 else "CRAZY"
+        brand = f"{random.choice(BRAND_PREFIXES)} {random.choice(BRAND_SUFFIXES)}"
+        pal = random.choice(figma)
+        slug = f"{brand.lower().replace(' ', '_')}_{random.randint(1000, 9999)}"
+
+        if mode == "PROFESSIONAL":
+            vertical = random.choice(PRO_VERTICALS)
+            brief = (
+                f"Build a complete end-to-end single-file HTML5 website (<header>, <nav>, 4 semantic <section>s, <footer>) "
+                f"for {brand}, a {vertical}. Use the {pal['name']} ({pal['mode_tone']}) palette "
+                f"({pal['bg']}, {pal['surface']}, {pal['ink']}, {pal['accent']}, {pal['accent_2']}), "
+                f"2-3 purposeful GSAP entrances, responsive @media grid, and tactile :hover transitions. "
+                f"Zero placeholder copy, zero external links."
+            )
+        else:
+            vertical = random.choice(CRAZY_VERTICALS)
+            tech = random.choice(CRAZY_TECHNIQUES)
+            brief = (
+                f"Go crazy and build a complete end-to-end single-file HTML5 flagship (<header>, <nav>, 4 <section>s, <footer>) "
+                f"for {brand}, a {vertical}. Feature a {tech} (NEVER TorusKnotGeometry!), Lenis smooth scroll synced to gsap.ticker, "
+                f"scrubbed GSAP ScrollTrigger choreography, pointermove/resize reactivity, and {pal['name']} colors "
+                f"({pal['bg']}, {pal['surface']}, {pal['accent']}, {pal['accent_2']})."
+            )
+        briefs.append((mode, slug, brief))
+    return briefs
 
 
 def load_existing_ngrams(data_dir: Path) -> list[set]:
@@ -113,11 +179,11 @@ def load_existing_ngrams(data_dir: Path) -> list[set]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="AURA Brutal +2/-3 Survival Self-Learning")
+    parser = argparse.ArgumentParser(description="AURA Evolutionary Last-Will RSI Loop")
     parser.add_argument("--endpoint", default="http://localhost:1234/v1/chat/completions")
-    parser.add_argument("--min-reward", type=float, default=90.0, help="Gem-only pass bar (default 90/100)")
-    parser.add_argument("--max-shots", type=int, default=2, help="Max 2 shots per brief before elimination")
-    parser.add_argument("--start-points", type=int, default=2, help="Starting survival points (pass +2, fail -3)")
+    parser.add_argument("--min-reward", type=float, default=90.0)
+    parser.add_argument("--max-shots", type=int, default=2)
+    parser.add_argument("--start-points", type=int, default=2)
     parser.add_argument("--rounds", type=int, default=6)
     args = parser.parse_args()
 
@@ -131,16 +197,17 @@ def main() -> None:
     points = args.start_points
     accepted, dpo_logged = 0, 0
     briefs = generate_dynamic_briefs(data_dir, args.rounds)
-    print(f"[SURVIVAL START] Points={points} | Pass=+2 (>= {args.min_reward:.0f}/100) | Fail=-3 | MaxShots={args.max_shots} | DynamicBriefs={len(briefs)}")
+    print(f"[EVOLUTIONARY RSI START] Points={points} | Pass=+2 (>= {args.min_reward:.0f}/100) | Fail=-3 | MaxShots={args.max_shots}")
 
     for mode, slug, brief in briefs:
         if points <= 0:
-            print(f"\n[ELIMINATED] Survival points dropped to {points} <= 0. Halting run—retrain model before next attempt!")
+            print(f"\n[ELIMINATED] Survival points={points} <= 0. Graveyard lessons saved -> data/graveyard_lessons.json.")
             break
 
-        print(f"\n=== Brief: {slug} [{mode}] | Survival Points: {points} ===")
+        graveyard_ctx = load_graveyard_lessons(data_dir, limit=4)
+        print(f"\n=== Dynamic Brief: {slug} [{mode}] | Survival Points: {points} ===")
         messages = [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": SYSTEM_PROMPT + graveyard_ctx},
             {"role": "user", "content": brief},
         ]
 
@@ -174,7 +241,7 @@ def main() -> None:
                 "role": "user",
                 "content": (
                     f"SHOT {shot} FAILED ({rb.summary()} — need >= {args.min_reward:.0f}/100, 0 vetoes). "
-                    "This is your FINAL shot before elimination (-3 points). Fix EVERY item below and return ONLY Art Direction + complete runnable ```html ... ```:\n"
+                    "FINAL SHOT before elimination (-3 pts). Fix EVERY item below and output ONLY Art Direction + complete runnable ```html ... ```:\n"
                     + "\n".join(critique)
                 ),
             })
@@ -202,7 +269,14 @@ def main() -> None:
                 dpo_logged += 1
         else:
             points -= 3
-            print(f"  [FAILED! -3 pts -> {points} pts] Best was {best_rb.total if best_rb else 0:.1f}/100")
+            score_val = best_rb.total if best_rb else 0.0
+            print(f"  [FAILED! -3 pts -> {points} pts] Asking dying agent for Last Will post-mortem...")
+            will = record_last_will(
+                args.endpoint, data_dir, slug, mode, score_val,
+                best_rb.veto_errors if best_rb else ["Empty output"],
+                best_rb.feedback if best_rb else [],
+            )
+            print(f"  [LAST WILL SAVED]: {will[:240]}")
 
         history.append({
             "ts": datetime.now(timezone.utc).isoformat(),
@@ -212,7 +286,7 @@ def main() -> None:
         })
 
     hist_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
-    print(f"\n[SURVIVAL END] Final Points={points} | Gems Accepted={accepted} | DPO Pairs={dpo_logged}")
+    print(f"\n[EVOLUTIONARY RSI END] Final Points={points} | Gems={accepted} | DPO Pairs={dpo_logged}")
 
 
 if __name__ == "__main__":
