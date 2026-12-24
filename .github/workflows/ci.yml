@@ -32,13 +32,14 @@ jobs:
 
       - name: Validate Colab notebook JSON
         run: |
-          python3 -c '
+          python3 - <<'EOF'
           import json
           nb = json.load(open("train_and_export_gguf.ipynb"))
+          cells = nb.get("cells", [])
           assert nb.get("nbformat") == 4, "Invalid nbformat"
-          assert len(nb.get("cells", [])) >= 8, "Unexpected cell count"
-          print(f"[OK] Notebook valid with {len(nb[\"cells\"])} cells")
-          '
+          assert len(cells) >= 8, "Unexpected cell count"
+          print(f"[OK] Notebook valid with {len(cells)} cells")
+          EOF
 
       - name: Upload validated dataset artifacts
         uses: actions/upload-artifact@v4
