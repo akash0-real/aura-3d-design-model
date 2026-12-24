@@ -11,6 +11,7 @@ Survival Mechanics:
 
 import argparse
 import json
+import random
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,14 +20,69 @@ from build_dataset import SYSTEM_PROMPT
 from reward_model import score_candidate
 from validate_dataset import extract_html, token_ngrams
 
-SELF_LEARN_BRIEFS = [
-    ("PROFESSIONAL", "coastal_realty", "Build a complete end-to-end single-file HTML5 website (header, nav, hero, featured properties, agency stats, client inquiry CTA, footer) for a luxury coastal real estate agency called Solis Estates. Use a warm sandstone/terracotta Figma editorial palette, 2-3 subtle GSAP entrances, and crisp hover transitions. Output ONLY Art Direction + ```html ... ```."),
-    ("CRAZY", "botanical_elixir", "Go crazy and build a complete end-to-end 4-section + footer single-file HTML5 storytelling website for a sparkling yuzu & hibiscus drink called Zestia. Use a custom Three.js GLSL liquid shader or GPU THREE.Points wave field (NO TorusKnotGeometry!), Lenis smooth scroll, scrubbed GSAP ScrollTrigger, and vibrant Figma citrus/tropicana colors."),
-    ("PROFESSIONAL", "treasury_os", "Create a crisp end-to-end product website (header, nav, 4 sections, footer) for a fintech treasury platform called Meridian. Deep forest canopy + warm brass accents, 2-3 subtle GSAP reveals, tactile hover elevation, single HTML5 file."),
-    ("CRAZY", "cinema_house", "Build an insane end-to-end 4-section + footer interactive film studio showcase called Solis Pictures with sticky scroll-over curtain chapters, mix-blend-mode nav, Lenis + scrubbed GSAP ScrollTrigger, and sunset-flare cinema colors in a single HTML5 file."),
-    ("PROFESSIONAL", "edge_compiler", "Design a clean developer platform website (header, nav, 4 sections, footer) for a Rust edge compiler called ForgeRT. Obsidian charcoal, vibrant studio coral & emerald accents, 2-3 subtle GSAP animations + hover states, single HTML5 file."),
-    ("CRAZY", "spatial_audio", "Create an Awwwards-level end-to-end 4-section + footer interactive spatial audio showcase called Kinetix Sound using a custom Three.js WebGL GLSL shader + scrubbed GSAP ScrollTrigger + Lenis (NO TorusKnotGeometry!), single HTML5 file."),
+INDUSTRIES = [
+    ("PROFESSIONAL", "treasury_os", "fintech treasury & liquidity platform", "Meridian"),
+    ("PROFESSIONAL", "coastal_realty", "luxury coastal real estate agency", "Solis Estates"),
+    ("PROFESSIONAL", "edge_compiler", "Rust edge WebAssembly compiler", "ForgeRT"),
+    ("PROFESSIONAL", "climate_grid", "Nordic grid-scale battery company", "NordCell"),
+    ("PROFESSIONAL", "biotech_lab", "computational protein design lab", "HelixBio"),
+    ("PROFESSIONAL", "legal_ai", "enterprise contract intelligence SaaS", "VerdictOS"),
+    ("PROFESSIONAL", "arch_studio", "minimalist residential architecture firm", "Kova Architects"),
+    ("PROFESSIONAL", "roastery", "single-origin specialty coffee roaster", "Kuro Coffee"),
+    ("PROFESSIONAL", "robotics_ind", "autonomous warehouse robotics startup", "Vektor Robotics"),
+    ("PROFESSIONAL", "lighting_des", "architectural brass & glass lighting house", "Lumen Atelier"),
+    ("CRAZY", "botanical_soda", "sparkling yuzu & hibiscus botanical drink", "Zestia"),
+    ("CRAZY", "cinema_house", "independent anamorphic film production studio", "Solis Pictures"),
+    ("CRAZY", "spatial_audio", "interactive 3D spatial sound & synth lab", "Kinetix Sound"),
+    ("CRAZY", "ev_moto", "carbon-fiber electric superbike launch", "Veloce X1"),
+    ("CRAZY", "lunar_rover", "autonomous lunar exploration mission", "Selene IX"),
+    ("CRAZY", "perfume_house", "avant-garde botanical extrait de parfum", "Nuit Verte"),
+    ("CRAZY", "music_fest", "electronic arts & projection festival", "Prismatica 26"),
+    ("CRAZY", "streetwear", "limited-edition brutalist technical apparel drop", "Nullform"),
+    ("CRAZY", "museum_exhibit", "kinetic sculpture & light museum exhibition", "Kunsthalle Zero"),
+    ("CRAZY", "analog_synth", "modular analog synthesizer flagship launch", "Oscilla 08"),
 ]
+
+
+def generate_dynamic_briefs(data_dir: Path, rounds: int) -> list[tuple[str, str, str]]:
+    """Dynamically synthesizes fresh, non-repeating test briefs paired with real Figma palettes."""
+    figma = json.loads((data_dir / "figma_palettes.json").read_text(encoding="utf-8"))
+    hist_path = data_dir / "reward_history.json"
+    used_slugs = set()
+    if hist_path.exists():
+        for h in json.loads(hist_path.read_text(encoding="utf-8")):
+            if h.get("passed"):
+                used_slugs.add(h.get("slug", ""))
+
+    pool = [item for item in INDUSTRIES if item[1] not in used_slugs] or list(INDUSTRIES)
+    random.shuffle(pool)
+
+    # Alternate PROFESSIONAL and CRAZY dynamically
+    pros = [x for x in pool if x[0] == "PROFESSIONAL"]
+    crazys = [x for x in pool if x[0] == "CRAZY"]
+    selected = []
+    while len(selected) < rounds and (pros or crazys):
+        if pros:
+            selected.append(pros.pop(0))
+        if len(selected) < rounds and crazys:
+            selected.append(crazys.pop(0))
+
+    briefs = []
+    for mode, base_slug, industry, brand in selected:
+        pal = random.choice(figma)
+        run_slug = f"{base_slug}_{random.randint(100, 999)}"
+        if mode == "PROFESSIONAL":
+            styles = [
+                f"Build a complete end-to-end single-file HTML5 company website (header, nav, 4 semantic sections, footer) for {brand}, a {industry}. Use a {pal['name']} ({pal['mode_tone']}) palette ({pal['bg']}, {pal['surface']}, {pal['accent']}, {pal['accent_2']}), 2-3 subtle GSAP entrances, and crisp hover transitions.",
+                f"Design a high-trust product website from navbar to footer for {brand} ({industry}). Use {pal['bg']} background, {pal['accent']} primary accent, responsive CSS Grid, 4 sections, and restrained tactile micro-motion (2-3 GSAP calls max).",
+            ]
+        else:
+            styles = [
+                f"Go crazy and build a complete end-to-end 4-section + footer single-file HTML5 experience for {brand} ({industry}). Use a custom Three.js GLSL shader or GPU THREE.Points particle wave field (NO TorusKnotGeometry!), Lenis smooth scroll, scrubbed GSAP ScrollTrigger, pointermove interactivity, and {pal['name']} colors ({pal['bg']}, {pal['accent']}, {pal['accent_2']}).",
+                f"Create an Awwwards-caliber end-to-end flagship (header, nav, 4 sections, footer) for {brand} ({industry}) featuring sticky scroll-over curtains or custom WebGL shaders, Lenis + scrubbed GSAP ScrollTrigger, and vibrant {pal['name']} tones ({pal['bg']} / {pal['accent']}).",
+            ]
+        briefs.append((mode, run_slug, random.choice(styles)))
+    return briefs
 
 
 def call_lm_studio(endpoint: str, messages: list[dict], temperature: float = 0.55) -> str:
@@ -34,10 +90,10 @@ def call_lm_studio(endpoint: str, messages: list[dict], temperature: float = 0.5
         "messages": messages,
         "temperature": temperature,
         "top_p": 0.9,
-        "max_tokens": 4096,
+        "max_tokens": 2800,
     }).encode("utf-8")
     req = urllib.request.Request(endpoint, data=payload, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=240) as resp:
+    with urllib.request.urlopen(req, timeout=480) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     return data["choices"][0]["message"]["content"]
 
@@ -62,7 +118,7 @@ def main() -> None:
     parser.add_argument("--min-reward", type=float, default=90.0, help="Gem-only pass bar (default 90/100)")
     parser.add_argument("--max-shots", type=int, default=2, help="Max 2 shots per brief before elimination")
     parser.add_argument("--start-points", type=int, default=2, help="Starting survival points (pass +2, fail -3)")
-    parser.add_argument("--rounds", type=int, default=len(SELF_LEARN_BRIEFS))
+    parser.add_argument("--rounds", type=int, default=6)
     args = parser.parse_args()
 
     data_dir = Path(__file__).resolve().parent / "data"
@@ -74,9 +130,10 @@ def main() -> None:
 
     points = args.start_points
     accepted, dpo_logged = 0, 0
-    print(f"[SURVIVAL START] Points={points} | Pass=+2 (>= {args.min_reward:.0f}/100) | Fail=-3 | MaxShots={args.max_shots}")
+    briefs = generate_dynamic_briefs(data_dir, args.rounds)
+    print(f"[SURVIVAL START] Points={points} | Pass=+2 (>= {args.min_reward:.0f}/100) | Fail=-3 | MaxShots={args.max_shots} | DynamicBriefs={len(briefs)}")
 
-    for mode, slug, brief in SELF_LEARN_BRIEFS[: args.rounds]:
+    for mode, slug, brief in briefs:
         if points <= 0:
             print(f"\n[ELIMINATED] Survival points dropped to {points} <= 0. Halting run—retrain model before next attempt!")
             break
