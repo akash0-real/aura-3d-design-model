@@ -1,49 +1,56 @@
 #!/usr/bin/env python3
-"""Builds the curated JSONL fine-tuning dataset (train.jsonl & val.jsonl)
-for AURA-3D: a specialized 3D storytelling, Three.js, GSAP, and art-directed color design model.
+"""Builds the STRICTLY UNIQUE, URL-derived two-mode dataset (train.jsonl & val.jsonl).
 
-Also generates a local HTML preview gallery so you can visually inspect the
-training templates in your browser before uploading to Colab/Kaggle.
+Modes trained into AURA-3D v2:
+- [MODE: PROFESSIONAL] — Product-company & studio restraint: max 2-3 subtle animations,
+  stunning even without scroll effects, eye-catching non-generic color palette, clean semantic HTML5.
+- [MODE: CRAZY] — Full Awwwards-grade 3D Three.js WebGL, custom GLSL shaders, Lenis smooth scroll,
+  GSAP ScrollTrigger camera choreography, scroll-over curtains, and bold color transitions.
 """
 
 import json
-import random
 from pathlib import Path
 
-from palettes import SYSTEM_PROMPT
-from templates_3d_storytelling import STORYTELLING_SPECS, build_orbital_storytelling
 from templates_awwwards_3d import build_awwwards_3d_templates
 from templates_awwwards_editorial import build_awwwards_editorial_templates
-from templates_shaders_and_motion import (
-    HORIZONTAL_SPECS,
-    SHADER_SPECS,
-    build_glsl_shader_hero,
-    build_pinned_horizontal_editorial,
+from templates_validation_unique import build_unique_validation_templates
+
+SYSTEM_PROMPT = (
+    "You are AURA-3D, a specialized Web & 3D Creative Technologist with TWO strict design modes:\n"
+    "- **[MODE: PROFESSIONAL]**: Built for product companies, SaaS, and studios. Clean semantic HTML5, "
+    "eye-catching non-generic color palette, razor-sharp typography, and MAXIMUM 2-3 subtle micro-animations "
+    "(looks extraordinary even with zero scroll animation; never over-animate or hijack scroll).\n"
+    "- **[MODE: CRAZY]**: Built for flagship 3D launches & storytelling. Full Three.js WebGL / custom GLSL shaders, "
+    "proper lighting + requestAnimationFrame render loop, Lenis smooth scroll, GSAP ScrollTrigger camera choreography, "
+    "and bold color-morphing transitions.\n\n"
+    "You are NOT a chatbot. Never output tutorials, npm install commands, or placeholder comments. "
+    "Always output:\n"
+    "1. **Art Direction** (Mode, exact hex color tokens, typography, layout & motion summary)\n"
+    "2. **Complete Production Code** — one self-contained, immediately runnable `<!DOCTYPE html>...</html>` file."
 )
-from templates_systems_and_components import (
-    CONFIGURATOR_SPECS,
-    DESIGN_SYSTEM_SPECS,
-    build_3d_configurator,
-    build_design_system_showcase,
-)
 
-# Diverse realistic user prompt phrasings so the fine-tuned model generalizes
-# across short prompts, detailed creative briefs, and redesign requests.
-PROMPT_WRAPPERS = [
-    "{base}",
-    "I need a standout, non-generic web template. {base} Make sure the animations feel fluid and the colors are rich.",
-    "Act strictly as a 3D & motion web designer—no chatbot fluff. {base}",
-]
+PROFESSIONAL_IDS = {
+    "aww_loopsii_bento",
+    "aww_leclerc_monograph",
+    "aww_viv_transitions",
+    "val_swiss_editorial_index",
+}
 
 
-def to_chat_record(prompt: str, response: str, meta: dict) -> dict:
+def get_mode(example_id: str) -> str:
+    return "PROFESSIONAL" if example_id in PROFESSIONAL_IDS else "CRAZY"
+
+
+def to_chat_record(ex: dict) -> dict:
+    mode = get_mode(ex["id"])
+    tagged_prompt = f"[MODE: {mode}] {ex['prompt']}"
+    tagged_response = f"<!-- AURA-3D-META: id={ex['id']} mode={mode} palette={ex['palette']} -->\n{ex['response']}"
     return {
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": prompt},
-            {"role": "assistant", "content": response},
-        ],
-        "meta": meta,
+            {"role": "user", "content": tagged_prompt},
+            {"role": "assistant", "content": tagged_response},
+        ]
     }
 
 
@@ -54,106 +61,63 @@ def main() -> None:
     data_dir.mkdir(exist_ok=True)
     preview_dir.mkdir(exist_ok=True)
 
-    base_examples = []
-
-    for spec in STORYTELLING_SPECS:
-        base_examples.append(build_orbital_storytelling(spec))
-
-    for spec in SHADER_SPECS:
-        base_examples.append(build_glsl_shader_hero(spec))
-
-    for spec in HORIZONTAL_SPECS:
-        base_examples.append(build_pinned_horizontal_editorial(spec))
-
-    for spec in CONFIGURATOR_SPECS:
-        base_examples.append(build_3d_configurator(spec))
-
-    for palette_key, domain, prompt in DESIGN_SYSTEM_SPECS:
-        base_examples.append(build_design_system_showcase(palette_key, domain, prompt))
-
-    base_examples.extend(build_awwwards_3d_templates())
-    base_examples.extend(build_awwwards_editorial_templates())
-
-    # Build multi-phrasing training records while keeping validation strictly
-    # on held-out examples so val loss measures real generalization.
-    rng = random.Random(42)
-    rng.shuffle(base_examples)
-
-    val_count = max(4, len(base_examples) // 6)
-    val_base = base_examples[:val_count]
-    train_base = base_examples[val_count:]
-
-    train_records = []
-    for ex in train_base:
-        for w_idx, wrapper in enumerate(PROMPT_WRAPPERS):
-            train_records.append(
-                to_chat_record(
-                    prompt=wrapper.format(base=ex["prompt"]),
-                    response=ex["response"],
-                    meta={
-                        "id": f"{ex['id']}_v{w_idx}",
-                        "category": ex["category"],
-                        "palette": ex["palette"],
-                    },
-                )
-            )
-
-    val_records = [
-        to_chat_record(
-            prompt=ex["prompt"],
-            response=ex["response"],
-            meta={"id": ex["id"], "category": ex["category"], "palette": ex["palette"]},
-        )
-        for ex in val_base
-    ]
-
-    rng.shuffle(train_records)
+    train_examples = build_awwwards_3d_templates() + build_awwwards_editorial_templates()
+    val_examples = build_unique_validation_templates()
 
     train_path = data_dir / "train.jsonl"
     val_path = data_dir / "val.jsonl"
 
     with train_path.open("w", encoding="utf-8") as f:
-        for rec in train_records:
-            f.write(json.dumps({"messages": rec["messages"]}, ensure_ascii=False) + "\n")
+        for ex in train_examples:
+            f.write(json.dumps(to_chat_record(ex), ensure_ascii=False) + "\n")
 
     with val_path.open("w", encoding="utf-8") as f:
-        for rec in val_records:
-            f.write(json.dumps({"messages": rec["messages"]}, ensure_ascii=False) + "\n")
+        for ex in val_examples:
+            f.write(json.dumps(to_chat_record(ex), ensure_ascii=False) + "\n")
 
-    # Export preview HTML files + an index gallery
+    # Clean old synthetic previews and rebuild gallery
+    for old_html in preview_dir.glob("*.html"):
+        if old_html.name != "model_test_output.html":
+            old_html.unlink()
+
+    all_examples = train_examples + val_examples
     gallery_links = []
-    for ex in sorted(base_examples, key=lambda x: (x["category"], x["id"])):
-        html_start = ex["response"].find("```html\n")
-        if html_start != -1:
-            html_code = ex["response"][html_start + len("```html\n") :]
-            html_end = html_code.rfind("\n```")
-            if html_end != -1:
-                html_code = html_code[:html_end]
+    for ex in all_examples:
+        mode = get_mode(ex["id"])
+        marker = "```html\n"
+        start = ex["response"].find(marker)
+        if start != -1:
+            html_code = ex["response"][start + len(marker) :]
+            end = html_code.rfind("\n```")
+            if end != -1:
+                html_code = html_code[:end]
             out_file = preview_dir / f"{ex['id']}.html"
             out_file.write_text(html_code, encoding="utf-8")
+            split_tag = "VAL" if ex["id"].startswith("val_") else "TRAIN"
             gallery_links.append(
                 f'<li><a href="{out_file.name}" target="_blank"><strong>{ex["id"]}</strong> '
-                f'<span>[{ex["category"]} · {ex["palette"]}]</span></a></li>'
+                f'<span>[{split_tag} · {mode} · {ex["palette"]}]</span></a></li>'
             )
 
     index_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>AURA-3D Training Dataset Preview Gallery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA-3D v2 — Professional & Crazy Mode Gallery</title>
   <style>
-    body {{ background:#0B090A; color:#F4EDE4; font-family:system-ui,sans-serif; padding:3rem; max-width:920px; margin:0 auto; }}
+    body {{ background:#0A0B0E; color:#F2F0EB; font-family:system-ui,sans-serif; padding:3rem; max-width:960px; margin:0 auto; }}
     h1 {{ font-size:2.2rem; margin-bottom:0.5rem; }}
-    p {{ color:#A3958B; margin-bottom:2rem; }}
+    p {{ color:#9A9DA6; margin-bottom:2rem; line-height:1.6; }}
     ul {{ list-style:none; padding:0; display:grid; gap:0.75rem; }}
-    a {{ display:flex; justify-content:space-between; padding:1rem 1.25rem; border-radius:12px; background:#161214; border:1px solid rgba(242,184,128,0.18); color:#F4EDE4; text-decoration:none; }}
-    a:hover {{ border-color:#D96B27; }}
-    span {{ color:#F2B880; font-family:monospace; font-size:0.85rem; }}
+    a {{ display:flex; justify-content:space-between; gap:1rem; padding:1rem 1.25rem; border-radius:12px; background:#14161C; border:1px solid rgba(255,255,255,0.12); color:#F2F0EB; text-decoration:none; }}
+    a:hover {{ border-color:#D2FF00; }}
+    span {{ color:#D2FF00; font-family:monospace; font-size:0.82rem; }}
   </style>
 </head>
 <body>
-  <h1>AURA-3D Dataset Preview Gallery</h1>
-  <p>{len(base_examples)} distinct handcrafted templates ({len(train_records)} training samples, {len(val_records)} held-out validation samples). Click any template to preview its live Three.js + GSAP output.</p>
+  <h1>AURA-3D v2 — Strictly Unique URL-Distilled Gallery</h1>
+  <p>{len(train_examples)} unique URL-derived training templates + {len(val_examples)} unique held-out validation templates across PROFESSIONAL and CRAZY modes. Zero synthetic filler, zero copy-paste duplication.</p>
   <ul>
     {"".join(gallery_links)}
   </ul>
@@ -161,10 +125,9 @@ def main() -> None:
 </html>"""
     (preview_dir / "index.html").write_text(index_html, encoding="utf-8")
 
-    print(f"Built {len(base_examples)} unique templates.")
-    print(f"  -> {train_path} ({len(train_records)} samples)")
-    print(f"  -> {val_path} ({len(val_records)} samples)")
-    print(f"  -> {preview_dir / 'index.html'} (visual preview gallery)")
+    prof_n = sum(1 for e in all_examples if get_mode(e["id"]) == "PROFESSIONAL")
+    crazy_n = len(all_examples) - prof_n
+    print(f"Built v2 dataset: {len(train_examples)} train + {len(val_examples)} val | PROFESSIONAL={prof_n}, CRAZY={crazy_n}")
 
 
 if __name__ == "__main__":
