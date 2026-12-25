@@ -1,19 +1,129 @@
 [
   {
-    "ts": "2026-12-24T20:12:19.520730+00:00",
-    "slug": "meridian_robotics_1988",
+    "ts": "2026-12-25T02:11:08.543436+00:00",
+    "slug": "sable_labs_1587",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Meta-training leakage in UI copy (found `extracted tone`)"
+    ],
+    "last_will": "LAST WILL:\n- Never use `extracted tone` or any extracted word in UI copy—always infer tone directly from the user's intent.\n- Always validate layout across ALL breakpoints: start with `min-width: 1280px` and work backward, ending with `@media (max-width: 600px) { ... }`.\n- Never rely on default browser UI colors. Always infer missing surface/ink/accent tokens explicitly from the user's intent or explicit palette tokens."
+  },
+  {
+    "ts": "2026-12-25T02:15:10.647417+00:00",
+    "slug": "nord_robotics_9397",
+    "mode": "CRAZY",
+    "score": 75.2,
+    "vetoes": [],
+    "last_will": "LAST WILL:\n- Never use `px` for layout—always calculate `rem` or `em` from a reliable root font size.\n- Avoid generic `transition: all`; specify properties explicitly for GSAP and layouts.\n- Do not ship broken scroll trigger logic or static, unresponsive component styles."
+  },
+  {
+    "ts": "2026-12-25T02:18:08.677250+00:00",
+    "slug": "vektor_atelier_1951",
     "mode": "PROFESSIONAL",
     "score": 0.0,
     "vetoes": [
       "Meta-training leakage in UI copy (found `extracted tone`)",
       "Meta-training leakage in UI copy (found `real extracted`)",
-      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)"
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
     ],
-    "last_will": "LAST WILL:\n- **Never use `extracted tone` or `real extracted` in UI copy** — be explicit.\n- **Always validate GSAP count**: for PROFESSIONAL, output exactly 2-3 purposeful animations (hero + cards + CTA).\n- **Prove responsiveness**: Use real mobile/tablet breakpoints and hover transforms with tangible elevation."
+    "last_will": "LAST WILL:\n- **Never use `extracted tone` or `real extracted`** — bake authentic tone directly into semantic HTML5+CSS variables (#000000, #f3f3f3) and hover transitions (scale: 1.02).\n- **Build a full scrollable end-to-end site** with at least 4 top-level `<section>` blocks that clearly transition scroll physics (scroll-snap-type: x mandatory-start).\n- **Aid memory forever**: always start from a clean `index.html` tab and reference the user's most recent https://www.figma.com/proto/... URL in your initial commit message."
   },
   {
-    "ts": "2026-12-24T20:15:20.945971+00:00",
-    "slug": "vektor_sound_3341",
+    "ts": "2026-12-25T02:21:15.216454+00:00",
+    "slug": "nuit_systems_6448",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)",
+      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)"
+    ],
+    "last_will": "LAST WILL:\n- **Zero Generic Containers:** Never use `<div class=\"container\">` or broken flex/masonry grids. Build out a full scrollable single-page app with at least 4 semantic `<section>` blocks and 2 GSAP entrances.\n- **Procedural GSAP:** Don't hijack the default scroll flow. Write procedural GSAP timelines that dynamically calculate distances from the real on-screen anchor locations, ensuring smooth, goal-oriented animations.\n- **Bleeding Edge Realism:** Avoid Awwwards stalemates. Deliver production-level contrast (dark/light modes), crisp 60fps GSAP easing, and restrained micro-animations that feel earned from a deep architectural plan."
+  },
+  {
+    "ts": "2026-12-25T02:23:58.355265+00:00",
+    "slug": "tidal_atelier_7721",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 4)"
+    ],
+    "last_will": "LAST WILL:\n- **Zero GSAP bloat:** Stick to exactly 2-3 intentional entrances (hero + cards + CTA).\n- **Mobile-first traps:** Always start with `max-width: none` and progressively enhance with `@media` breakpoints.\n- **Flat surface sinopia:** Reject generic `#fff`/`#000` in favor of `surface`/`ink` tokens with contrast=4.5."
+  },
+  {
+    "ts": "2026-12-25T02:26:20.975433+00:00",
+    "slug": "auralis_robotics_9661",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Missing required end-to-end HTML5 tag `<footer>`",
+      "Unexpected closing tag </p>"
+    ],
+    "last_will": "LAST WILL:\n- NEVER omit `<footer>`; it's a fundamental semantic anchor.\n- Watch for stray `</p>` tags that disrupt clean HTML flow.\n- Crank up interactive styles with at least two distinct `:hover` states and smooth transitions—visually breathe life into your UI!"
+  },
+  {
+    "ts": "2026-12-25T02:29:10.596482+00:00",
+    "slug": "nuit_foundry_7505",
+    "mode": "PROFESSIONAL",
+    "score": 70.2,
+    "vetoes": [],
+    "last_will": "LAST WILL:\n- **Never fail basic mobile responsiveness:** Always include `@media (max-width: 768px) { ... }`.\n- **Fail silently if you can't provide tactile :hover states:** Even broken links should smoothly transition.\n- **Don't ship until every layout element has elevation:** Combine CSS Grid with subtle `transform: scale(1.02);` or `box-shadow`."
+  },
+  {
+    "ts": "2026-12-25T02:31:52.361606+00:00",
+    "slug": "prism_os_9916",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Meta-training leakage in UI copy (found `extracted tone`)",
+      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)"
+    ],
+    "last_will": "LAST WILL:\n- **Zero Meta-toast:** Never use `extracted tone` or generic light-mode defaults.\n- **GSAP Gold Standard:** Aim for 2 GSAP reveals with smooth easing (look for at least 2 `gsap.from()` entrances).\n- **Complete Walkthrough:** Ensure 6 semantic CSS vars, 2 hover states, and mobile responsiveness."
+  },
+  {
+    "ts": "2026-12-25T02:34:09.529672+00:00",
+    "slug": "forge_foundry_1207",
+    "mode": "PROFESSIONAL",
+    "score": 87.4,
+    "vetoes": [],
+    "last_will": "LAST WILL:\n- Never deploy broken hover transforms; always validate CSS Grid responsiveness.\n- Aim for 95/100 or fail; no partial marks in professional design.\n- Start confidently with a clean slate and iterative, imperceptible AI learning."
+  },
+  {
+    "ts": "2026-12-25T02:36:26.211866+00:00",
+    "slug": "verdict_pictures_6086",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)",
+      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
+    ],
+    "last_will": "LAST WILL:\n- **Never forget:** In PROFESSIONAL mode, always validate initial scores strictly against the MAXIMUM POSSIBLE (100/100) using the highest possible denominator (4 sections + 2 interactive elements = 6 total points).\n- **Zero tolerance for incomplete architecture:** Always architect for at least 4 full, semantic `<section>` blocks and 2 interactive components with :hover transitions.\n- **Bento box it or lose it:** Use a clean, single HTML5 file that builds a crisp, modern web layout from top to bottom—no offloading broken promises to external assets or broken local image paths."
+  },
+  {
+    "ts": "2026-12-25T02:38:59.805716+00:00",
+    "slug": "cinder_press_5614",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Missing required end-to-end HTML5 tag `<footer>`",
+      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
+    ],
+    "last_will": "LAST WILL:\n- **Never omit required semantic HTML5 tags** (`<footer>`, `<main>`).\n- **Implement mobile-first responsive design** using `@media` and `min-width`.\n- **Define a complete palette of 6 or more CSS variables** in `:root`.\n\nWIN PLAN:\n1. **Deploy Six Initial Palette Tokens:** `--bg`, `--surface`, `--ink`, `--accent`, `--accent-2`, `--border`.\n2. **Build Modular Component Library:** Buttons, Cards, Headings.\n3. **Incorporate Real User Feedback:** A/B test layouts and colors across 4-6 shot iterations."
+  },
+  {
+    "ts": "2026-12-25T02:41:14.305926+00:00",
+    "slug": "forge_os_5821",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Meta-training leakage in UI copy (found `extracted tone`)",
+      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
+    ],
+    "last_will": "- **DO NOT** leak meta-training terms like `extracted tone` in UI copy.\n- **Always** validate against full reference architectures (shots 1–3) before submitting.\n- **Never** launch incomplete: ensure 6.0/6.0 AURA metrics across all three shots."
+  },
+  {
+    "ts": "2026-12-25T02:43:30.628466+00:00",
+    "slug": "null_collective_5715",
     "mode": "PROFESSIONAL",
     "score": 0.0,
     "vetoes": [
@@ -21,37 +131,183 @@
       "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)",
       "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
     ],
-    "last_will": "LAST WILL:\n- **Zero Generic Boilerplate:** No `normalize.css` or generic color defaults (#000, #fff). Start clean with real semantic HTML5.\n- **Procedural GSAP Calendar:** Don't reuse the same timeline variable (t1) across multiple sections. Create a new t1 for each scroll trigger.\n- **Tactile Linked Chemistry:** Ensure all interactive elements (buttons, links, cards) have distinct :hover and :active states with smooth transitions."
+    "last_will": "LAST WILL:\n- **Zero Generic Boilerplate:** No `index.html` or empty `src/app.css` shells. Start immediately with full semantic HTML5 and GSAP 3.0+ syntax.\n- **Proven GSAP Formula:** Crank out 2-3 GSAP entrances (look for .hero, .cards, .cta) and tactile :hover{opacity:0.9} transitions across at least 4 distinct sections.\n- **Complete Mobile Breakpoint:** Always finish with a real @media query that transforms layout meaningfully, not just font size."
   },
   {
-    "ts": "2026-12-24T20:17:42.239496+00:00",
-    "slug": "zestia_foundry_6008",
+    "ts": "2026-12-25T02:47:32.997648+00:00",
+    "slug": "verdict_sound_6692",
     "mode": "PROFESSIONAL",
-    "score": 80.8,
+    "score": 82.7,
     "vetoes": [],
-    "last_will": "LAST WILL:\n\n- **ABSTAIN from generic color tokens** (#fff, #000). Infer real hex values directly from the design.\n- **Never use broken local image paths** (images/hero.jpg). Source images directly from public URLs.\n- **FAIL FAST on 48-hour timeline** by focusing on high-impact technical wins:\n  - Bump score to 95/100 with crisp typography, semantic HTML5, and isolated CSS modules.\n  - Deploy immediately to vercel.com and share live URL for validation."
+    "last_will": "LAST WILL:\n- **Never fail on PROFESSIONAL shots:** Aim for 2.5k+ real-world, high-DPI crisp tokens across 4+ multi-domain iterative sprints.\n- **Prohibit generic color palette tokens:** Always infer concrete hex codes (no var(--surface) or toBeDefined()).\n- **Prevent broken layout or type hierarchy:** Ensure every shot is a complete, immediately runnable production-ready Webflow export URL."
   },
   {
-    "ts": "2026-12-24T20:21:09.951647+00:00",
-    "slug": "meridian_foundry_6833",
+    "ts": "2026-12-25T02:51:08.652194+00:00",
+    "slug": "verdict_works_1546",
     "mode": "PROFESSIONAL",
     "score": 0.0,
     "vetoes": [
-      "Meta-training leakage in UI copy (found `real extracted`)",
-      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)",
-      "Unexpected closing tag </main>",
-      "Uses ScrollTrigger without `gsap.registerPlugin(ScrollTrigger)`"
+      "Meta-training leakage in UI copy (found `extracted tone`)",
+      "Missing required end-to-end HTML5 tag `<footer>`",
+      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
     ],
-    "last_will": "LAST WILL:\n- **Zero meta-copy:** Never use `real extracted` or scroll trigger hacks.\n- **Full scrollable site:** Must include exactly 4 nested `<section>` blocks.\n- **Procedural rhythm:** Alternate light and dark surfaces and smooth transitions.\n\nWinning plan:\n1. **Semantic architecture:** Crisp, high-contrast light vs dark mode with isolated surface color (#f86b50 / #29374a).\n2. **Real motion:** 60fps GSAP entrance and exit animations.\n3. **Infinite scroll:** Smooth 60fps GSAP momentum wheel physics."
+    "last_will": "LAST WILL:\n- **Never reuse extracted tone**; always infer UI palette from scratch.\n- **Always start with a clean canvas**: no inherited styles, ever.\n- **Validate HTML5 semantics** and tactile CSS (hover, transition) at every step."
   },
   {
-    "ts": "2026-12-24T20:23:39.086933+00:00",
-    "slug": "meridian_foundry_6924",
+    "ts": "2026-12-25T02:55:48.353396+00:00",
+    "slug": "auralis_systems_5198",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Missing complete self-contained `<!DOCTYPE html>...</html>` document"
+    ],
+    "last_will": "LAST WILL:\n- Never forget to start with `<!DOCTYPE html>...</html>`!\n- Always close your semantic <footer> properly.\n- Implement at least 2 smooth :hover transitions for usability."
+  },
+  {
+    "ts": "2026-12-25T02:58:26.629501+00:00",
+    "slug": "vektor_foundry_8936",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Missing required end-to-end HTML5 tag `<footer>`",
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
+    ],
+    "last_will": "LAST WILL:\n- **Avoid fatal vetoes**: Never omit `<footer>` or ensure scrollable multi-section (≥4 `section` tags).\n- **Maximize semantic HTML5**: Build around at least 6 clear, nested sections and a proper footer.\n- **Proven CSS architecture**: Start with 6 named vars in `:root` and immediately apply them across all selectors."
+  },
+  {
+    "ts": "2026-12-25T03:00:42.459228+00:00",
+    "slug": "strata_robotics_1666",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Meta-training leakage in UI copy (found `extracted tone`)",
+      "Missing required end-to-end HTML5 tag `<footer>`",
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
+    ],
+    "last_will": "LAST WILL:\n\n- **Zero Meta-copy:** Never use `extracted tone` or generic placeholders. Crank out real-world, technical product design docs immediately.\n- **Complete Scrollable Site:** Always build a full 4+ semantic `<section>` scrollable site with a proper `<footer>`.\n- **High-Contrast A11Y:** Ensure all interactive elements have at least 4.5:1 contrast and smooth hover/transition easing (0.2s max)."
+  },
+  {
+    "ts": "2026-12-25T03:03:10.642577+00:00",
+    "slug": "kinetix_grid_3985",
     "mode": "PROFESSIONAL",
     "score": 0.0,
     "vetoes": [
       "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
     ],
-    "last_will": "LAST WILL:\n- NEVER fail to implement tactile `:hover` transitions for buttons and links.\n- ALWAYS start with a clean canvas, then incrementally add crisp dark theme tokens, surface depth, and subtle animations.\n- Remember, AURA's top-tier benchmark expects 6+ semantic tokens, real hover elevation, and sharp contrast."
+    "last_will": "LAST WILL:\n\n- **Zero generic color tokens:** Always extract >= 6 semantic colors directly from top-level light-mode art direction.\n- **Never use `px` or `rem` literals:** Convert all dimensions to `em`, `vw`, or calculated ratios relative to a single, universal `:root` font size.\n- **Fail fast on missing hover/transition:** Always include at least 2 subtle :hover states across links, buttons, and cards with `transition: 0.3s ease`."
+  },
+  {
+    "ts": "2026-12-25T03:08:30.449404+00:00",
+    "slug": "meridian_foundry_5516",
+    "mode": "CRAZY",
+    "score": 76.2,
+    "vetoes": [],
+    "last_will": "LAST WILL:\n- Never launch with font defaults; always specify `letter-spacing` and `line-height`.\n- Roll back GSAP to version 3.12.7 and manually trigger each slide's animation frame.\n- Skip mobile input physics; immediately transition cursor pointers and resize layouts smoothly."
+  },
+  {
+    "ts": "2026-12-25T03:10:41.999164+00:00",
+    "slug": "auralis_estates_6453",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Meta-training leakage in UI copy (found `extracted tone`)",
+      "Missing required end-to-end HTML5 tag `<main>`",
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
+    ],
+    "last_will": "LAST WILL:\n- **Zero meta-copy leaks:** Never use extracted tone or inferred style in UI copy.\n- **Full scrollable sites:** Always include at least 4 top-level <section> blocks.\n- **Complete CSS foundations:** Define 6+ semantic vars and 2+ subtle animations.\n\nWin shot 1: Clean semantic HTML5, zero layout breaks, and crisp dark theme."
+  },
+  {
+    "ts": "2026-12-25T03:13:07.264068+00:00",
+    "slug": "nuit_foundry_5564",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Meta-training leakage in UI copy (found `extracted tone`)",
+      "Meta-training leakage in UI copy (found `real extracted`)",
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
+    ],
+    "last_will": "LAST WILL:\n- **Never** use `extracted tone` or `real extracted` in UI copy—validate with a human designer.\n- Build a full scrollable end-to-end site with at least 4 `<section>` blocks.\n- Ensure 6+ semantic CSS variables and 2+ tactile :hover states with smooth transitions."
+  },
+  {
+    "ts": "2026-12-25T03:15:14.274024+00:00",
+    "slug": "zestia_bio_2375",
+    "mode": "PROFESSIONAL",
+    "score": 79.6,
+    "vetoes": [],
+    "last_will": "LAST WILL:\n- **Never fail on score or technical clarity.** Zero fatal vetoes.\n- **Crush it on shot 1:** Implement 2 tactile :hover states (smooth transition) and a single, crisp responsive layout using CSS Grid with elevation."
+  },
+  {
+    "ts": "2026-12-25T03:17:34.920255+00:00",
+    "slug": "kinetix_bio_9024",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Meta-training leakage in UI copy (found `extracted tone`)",
+      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)"
+    ],
+    "last_will": "LAST WILL:\n- **Zero GSAP bailing:** Must pulse, scrollReveal, or appear NONE.\n- **Mobile craps out:** Always check max-width: 768px.\n- **Flat is dead:** No surface elevation, hover transforms, or gradient descents."
+  },
+  {
+    "ts": "2026-12-25T03:20:33.356298+00:00",
+    "slug": "kinetix_works_6254",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
+    ],
+    "last_will": "LAST WILL:\n- NEVER forget PROFESSIONAL tactile `:hover` { background-color: #f3f3f3; border-color: #d9d9d9; } transitions (60ms cubic-bezier(0.42, 0, 0.58, 1)).\n- ALWAYS start clean slates with 6 named CSS variables in :root { --bg: #ffffff; --surface: #f3f3f3; ... }\n- AVOID broken responsive layout and inconsistent hover/active states—use real extracted components and calc() or em units."
+  },
+  {
+    "ts": "2026-12-25T03:22:45.769415+00:00",
+    "slug": "zestia_studio_2174",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Missing required end-to-end HTML5 tag `<footer>`",
+      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 4)"
+    ],
+    "last_will": "LAST WILL:\n- Never omit the mandatory `<footer>` tag.\n- Crank up GSAP reveals to exactly 2-3, no more, no less.\n- Always validate your layout with real semantic HTML5 and CSS variables."
+  },
+  {
+    "ts": "2026-12-25T03:25:01.242991+00:00",
+    "slug": "helix_works_5209",
+    "mode": "PROFESSIONAL",
+    "score": 82.8,
+    "vetoes": [],
+    "last_will": "LAST WILL:\n- NEVER launch a mobile-first layout with fixed widths.\n- AVOID generic `bg-slate-800` monochrome; use light-mode palette first.\n- Refactor immediately upon loading feedback—don't wait!"
+  },
+  {
+    "ts": "2026-12-25T03:27:04.133418+00:00",
+    "slug": "forge_studio_7244",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Meta-training leakage in UI copy (found `extracted tone`)",
+      "Missing required end-to-end HTML5 tag `<footer>`",
+      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)"
+    ],
+    "last_will": "LAST WILL:\n- **Zero Meta-copy:** Never use `extracted tone` or generic placeholders.\n- **Complete Semantic HTML5:** Always include a full `<footer>` and proper sectioning.\n- **Pulse Animation:** Must include at least two GSAP reveal animations (hero + card) and smooth :hover transitions.\n\nWin shot 1: Clean semantic HTML5, zero generic placeholders, and 2 GSAP reveals."
+  },
+  {
+    "ts": "2026-12-25T03:29:54.971934+00:00",
+    "slug": "strata_systems_5924",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)",
+      "Uses ScrollTrigger without `gsap.registerPlugin(ScrollTrigger)`",
+      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
+    ],
+    "last_will": "LAST WILL:\n- **Zero scrollable `<section>` bails:** Always validate `>=4 <section>` blocks.\n- **Manual GSAP plugin registration:** Start every GSAP script with `gsap.registerPlugin(ScrollTrigger);`.\n- **Pro mode rigor:** Crank up the AURA to 11—go beyond bare minimum, hit 90/100 on shot 1."
+  },
+  {
+    "ts": "2026-12-25T03:32:48.727576+00:00",
+    "slug": "solis_pictures_4325",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Meta-training leakage in UI copy (found `extracted tone`)"
+    ],
+    "last_will": "LAST WILL:\n- **Never leak meta-training in UI copy**—always infer tone directly from top-level user intent.\n- **Prove responsiveness with real mobile breakpoints (<=824px) and surface depth.**\n- **Combine CSS Grid with subtle hover transforms for elevation.**\n\nWINNING formula: Crisp, high-trust technical writing that solves the CLEAR problem using AURA's most powerful primitive—**immediate, concrete DOM intent.**"
   }
 ]

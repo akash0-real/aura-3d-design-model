@@ -99,5 +99,1463 @@
     "best_reward": 0.0,
     "passed": false,
     "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:28:00.692239+00:00",
+    "gen": 1,
+    "slug": "prism_atelier_2311",
+    "mode": "PROFESSIONAL",
+    "best_reward": 80.6,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:31:21.967904+00:00",
+    "gen": 2,
+    "slug": "selene_atelier_5259",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:33:52.188829+00:00",
+    "gen": 3,
+    "slug": "nuit_pictures_2297",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:36:26.430431+00:00",
+    "gen": 4,
+    "slug": "kinetix_labs_4022",
+    "mode": "PROFESSIONAL",
+    "best_reward": 88.2,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:38:55.515825+00:00",
+    "gen": 5,
+    "slug": "forge_robotics_5216",
+    "mode": "PROFESSIONAL",
+    "best_reward": 80.8,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:42:08.274793+00:00",
+    "gen": 6,
+    "slug": "kuro_robotics_4590",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:45:32.098836+00:00",
+    "gen": 7,
+    "slug": "helix_pictures_7266",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:48:07.267858+00:00",
+    "gen": 8,
+    "slug": "selene_press_2742",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:50:46.678570+00:00",
+    "gen": 9,
+    "slug": "selene_works_5674",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:53:26.814554+00:00",
+    "gen": 10,
+    "slug": "kinetix_labs_3547",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:56:04.661003+00:00",
+    "gen": 11,
+    "slug": "meridian_works_7348",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T20:58:36.455152+00:00",
+    "gen": 12,
+    "slug": "tidal_labs_1240",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:01:43.278083+00:00",
+    "gen": 13,
+    "slug": "meridian_systems_1584",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:03:39.069836+00:00",
+    "gen": 14,
+    "slug": "nord_robotics_9937",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:05:58.630004+00:00",
+    "gen": 15,
+    "slug": "nuit_pictures_6229",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:09:09.475774+00:00",
+    "gen": 16,
+    "slug": "kinetix_os_8385",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:11:57.992678+00:00",
+    "gen": 17,
+    "slug": "aether_works_8476",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:14:45.342684+00:00",
+    "gen": 18,
+    "slug": "kuro_bio_7339",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:17:31.936560+00:00",
+    "gen": 19,
+    "slug": "helix_sound_3523",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:19:54.802257+00:00",
+    "gen": 20,
+    "slug": "nord_estates_7512",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:22:10.270722+00:00",
+    "gen": 21,
+    "slug": "solis_studio_2881",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:25:21.651134+00:00",
+    "gen": 22,
+    "slug": "sable_systems_6493",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:27:58.819362+00:00",
+    "gen": 23,
+    "slug": "cinder_sound_9716",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:31:07.756720+00:00",
+    "gen": 24,
+    "slug": "sable_atelier_7569",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:33:19.144768+00:00",
+    "gen": 25,
+    "slug": "forge_bio_4832",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:35:37.568389+00:00",
+    "gen": 26,
+    "slug": "meridian_studio_7293",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:37:49.500382+00:00",
+    "gen": 27,
+    "slug": "sable_estates_3722",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:40:38.268774+00:00",
+    "gen": 28,
+    "slug": "null_os_6953",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:44:11.017748+00:00",
+    "gen": 29,
+    "slug": "forge_robotics_4357",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:48:37.166647+00:00",
+    "gen": 30,
+    "slug": "vektor_pictures_6849",
+    "mode": "PROFESSIONAL",
+    "best_reward": 81.6,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:50:48.390985+00:00",
+    "gen": 31,
+    "slug": "auralis_robotics_8222",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:53:41.748288+00:00",
+    "gen": 32,
+    "slug": "oscilla_atelier_4432",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:56:49.150953+00:00",
+    "gen": 33,
+    "slug": "vektor_atelier_3521",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T21:59:18.077798+00:00",
+    "gen": 34,
+    "slug": "tidal_works_2432",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:02:08.426529+00:00",
+    "gen": 35,
+    "slug": "verdict_estates_5887",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:04:33.978282+00:00",
+    "gen": 36,
+    "slug": "null_bio_9794",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:06:58.275435+00:00",
+    "gen": 37,
+    "slug": "kova_labs_5951",
+    "mode": "PROFESSIONAL",
+    "best_reward": 89.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:09:45.439378+00:00",
+    "gen": 38,
+    "slug": "zestia_systems_7078",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:12:33.194127+00:00",
+    "gen": 39,
+    "slug": "verdict_os_9878",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:15:09.179416+00:00",
+    "gen": 40,
+    "slug": "lumen_pictures_2548",
+    "mode": "PROFESSIONAL",
+    "best_reward": 82.8,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:17:12.685998+00:00",
+    "gen": 41,
+    "slug": "null_sound_5658",
+    "mode": "PROFESSIONAL",
+    "best_reward": 81.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:20:29.667322+00:00",
+    "gen": 42,
+    "slug": "lumen_pictures_5828",
+    "mode": "PROFESSIONAL",
+    "best_reward": 88.9,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:25:07.875156+00:00",
+    "gen": 43,
+    "slug": "vektor_labs_9554",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:27:29.559751+00:00",
+    "gen": 44,
+    "slug": "lumen_works_9238",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:30:25.382824+00:00",
+    "gen": 45,
+    "slug": "veloce_bio_9222",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:33:57.273328+00:00",
+    "gen": 46,
+    "slug": "prism_os_3782",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:36:30.717379+00:00",
+    "gen": 47,
+    "slug": "veloce_robotics_6296",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:38:44.206559+00:00",
+    "gen": 48,
+    "slug": "selene_studio_7353",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:41:36.398910+00:00",
+    "gen": 49,
+    "slug": "kinetix_foundry_6500",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:43:54.591483+00:00",
+    "gen": 50,
+    "slug": "oscilla_systems_4417",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:46:03.755234+00:00",
+    "gen": 51,
+    "slug": "prism_sound_9846",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:48:48.997706+00:00",
+    "gen": 52,
+    "slug": "helix_collective_6664",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:51:08.061383+00:00",
+    "gen": 53,
+    "slug": "helix_bio_5173",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:53:30.690625+00:00",
+    "gen": 54,
+    "slug": "oscilla_foundry_7318",
+    "mode": "PROFESSIONAL",
+    "best_reward": 72.6,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:55:51.084055+00:00",
+    "gen": 55,
+    "slug": "kinetix_press_8259",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T22:59:04.584496+00:00",
+    "gen": 56,
+    "slug": "null_grid_9915",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:01:35.371458+00:00",
+    "gen": 57,
+    "slug": "sable_systems_3525",
+    "mode": "PROFESSIONAL",
+    "best_reward": 81.1,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:04:35.881819+00:00",
+    "gen": 58,
+    "slug": "meridian_works_8504",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:07:14.488405+00:00",
+    "gen": 59,
+    "slug": "sable_robotics_5021",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:10:00.828624+00:00",
+    "gen": 60,
+    "slug": "strata_studio_1507",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:12:32.086534+00:00",
+    "gen": 61,
+    "slug": "kuro_studio_6128",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:15:03.298773+00:00",
+    "gen": 62,
+    "slug": "veloce_systems_7996",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:18:05.158765+00:00",
+    "gen": 63,
+    "slug": "strata_labs_8663",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:21:04.464710+00:00",
+    "gen": 64,
+    "slug": "auralis_collective_3798",
+    "mode": "PROFESSIONAL",
+    "best_reward": 89.1,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:23:29.162583+00:00",
+    "gen": 65,
+    "slug": "zestia_collective_7453",
+    "mode": "PROFESSIONAL",
+    "best_reward": 79.3,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:26:07.607016+00:00",
+    "gen": 66,
+    "slug": "vektor_labs_4567",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:28:34.287998+00:00",
+    "gen": 67,
+    "slug": "kova_foundry_6595",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:31:22.004575+00:00",
+    "gen": 68,
+    "slug": "aether_foundry_8764",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:34:46.239026+00:00",
+    "gen": 69,
+    "slug": "verdict_robotics_4802",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:37:13.633263+00:00",
+    "gen": 70,
+    "slug": "strata_grid_3047",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:39:35.514495+00:00",
+    "gen": 71,
+    "slug": "vektor_robotics_4506",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:42:18.680322+00:00",
+    "gen": 72,
+    "slug": "aether_works_5482",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:45:21.360731+00:00",
+    "gen": 73,
+    "slug": "helix_bio_2512",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:49:05.310394+00:00",
+    "gen": 74,
+    "slug": "nord_pictures_4201",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:51:30.041126+00:00",
+    "gen": 75,
+    "slug": "sable_bio_5080",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:54:13.473646+00:00",
+    "gen": 76,
+    "slug": "kinetix_grid_9748",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:56:48.262940+00:00",
+    "gen": 77,
+    "slug": "nord_bio_4199",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-24T23:58:56.514355+00:00",
+    "gen": 78,
+    "slug": "nord_pictures_5230",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:00:58.929398+00:00",
+    "gen": 79,
+    "slug": "nuit_estates_2087",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:03:06.065164+00:00",
+    "gen": 80,
+    "slug": "selene_press_4798",
+    "mode": "PROFESSIONAL",
+    "best_reward": 61.3,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:05:37.819885+00:00",
+    "gen": 81,
+    "slug": "solis_collective_4757",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:08:16.358499+00:00",
+    "gen": 82,
+    "slug": "nuit_collective_5016",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:10:50.985650+00:00",
+    "gen": 83,
+    "slug": "nord_pictures_7411",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:13:35.999236+00:00",
+    "gen": 84,
+    "slug": "verdict_atelier_9091",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:16:40.627067+00:00",
+    "gen": 85,
+    "slug": "kuro_atelier_2326",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:18:58.240790+00:00",
+    "gen": 86,
+    "slug": "tidal_atelier_1202",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:21:24.388792+00:00",
+    "gen": 87,
+    "slug": "tidal_labs_2926",
+    "mode": "PROFESSIONAL",
+    "best_reward": 68.8,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:23:54.596768+00:00",
+    "gen": 88,
+    "slug": "auralis_atelier_5707",
+    "mode": "PROFESSIONAL",
+    "best_reward": 68.3,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:26:46.547126+00:00",
+    "gen": 89,
+    "slug": "selene_pictures_6328",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:29:58.437103+00:00",
+    "gen": 90,
+    "slug": "selene_robotics_2541",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:31:52.690218+00:00",
+    "gen": 91,
+    "slug": "zestia_atelier_1294",
+    "mode": "PROFESSIONAL",
+    "best_reward": 79.2,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:34:15.973628+00:00",
+    "gen": 92,
+    "slug": "sable_sound_7235",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:36:45.660537+00:00",
+    "gen": 93,
+    "slug": "solis_os_5002",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:39:15.049938+00:00",
+    "gen": 94,
+    "slug": "tidal_atelier_4385",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:41:51.962454+00:00",
+    "gen": 95,
+    "slug": "selene_press_1030",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:43:59.071928+00:00",
+    "gen": 96,
+    "slug": "sable_robotics_4746",
+    "mode": "PROFESSIONAL",
+    "best_reward": 75.6,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:45:46.035644+00:00",
+    "gen": 97,
+    "slug": "forge_collective_7226",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:47:59.738093+00:00",
+    "gen": 98,
+    "slug": "kova_collective_9224",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:50:25.942741+00:00",
+    "gen": 99,
+    "slug": "kuro_studio_8270",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:52:29.488250+00:00",
+    "gen": 100,
+    "slug": "veloce_robotics_1342",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:54:49.707041+00:00",
+    "gen": 101,
+    "slug": "kinetix_os_7306",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T00:57:38.793123+00:00",
+    "gen": 102,
+    "slug": "cinder_pictures_6029",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:01:26.235042+00:00",
+    "gen": 103,
+    "slug": "helix_systems_5775",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:03:26.628630+00:00",
+    "gen": 104,
+    "slug": "lumen_labs_7590",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:06:56.677085+00:00",
+    "gen": 105,
+    "slug": "nord_pictures_2189",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:09:09.843589+00:00",
+    "gen": 106,
+    "slug": "solis_collective_5178",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:11:26.548899+00:00",
+    "gen": 107,
+    "slug": "kinetix_estates_4604",
+    "mode": "PROFESSIONAL",
+    "best_reward": 75.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:14:00.789192+00:00",
+    "gen": 108,
+    "slug": "null_collective_2456",
+    "mode": "PROFESSIONAL",
+    "best_reward": 77.9,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:16:24.390750+00:00",
+    "gen": 109,
+    "slug": "tidal_estates_1140",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:18:13.287029+00:00",
+    "gen": 110,
+    "slug": "meridian_systems_3442",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:20:20.426495+00:00",
+    "gen": 111,
+    "slug": "selene_labs_3829",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:22:41.176713+00:00",
+    "gen": 112,
+    "slug": "nuit_labs_7834",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:24:29.983093+00:00",
+    "gen": 113,
+    "slug": "prism_foundry_6985",
+    "mode": "PROFESSIONAL",
+    "best_reward": 70.2,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:26:44.897184+00:00",
+    "gen": 114,
+    "slug": "tidal_atelier_8517",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:29:55.755663+00:00",
+    "gen": 115,
+    "slug": "solis_bio_3515",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:32:16.959858+00:00",
+    "gen": 116,
+    "slug": "forge_works_2305",
+    "mode": "PROFESSIONAL",
+    "best_reward": 84.2,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:34:17.987422+00:00",
+    "gen": 117,
+    "slug": "nord_robotics_6943",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:36:43.889949+00:00",
+    "gen": 118,
+    "slug": "helix_atelier_8179",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:39:34.789387+00:00",
+    "gen": 119,
+    "slug": "vektor_bio_7770",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:42:59.111061+00:00",
+    "gen": 120,
+    "slug": "kova_atelier_8702",
+    "mode": "PROFESSIONAL",
+    "best_reward": 92.9,
+    "passed": true,
+    "survival_points_after": 4
+  },
+  {
+    "ts": "2026-12-25T01:45:21.816071+00:00",
+    "gen": 120,
+    "slug": "vektor_labs_3311",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": 1
+  },
+  {
+    "ts": "2026-12-25T01:48:04.248037+00:00",
+    "gen": 120,
+    "slug": "veloce_foundry_8557",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -2
+  },
+  {
+    "ts": "2026-12-25T01:50:44.748634+00:00",
+    "gen": 121,
+    "slug": "veloce_labs_1535",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:52:25.088072+00:00",
+    "gen": 122,
+    "slug": "zestia_robotics_5426",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:54:58.358619+00:00",
+    "gen": 123,
+    "slug": "tidal_works_3117",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T01:57:12.259704+00:00",
+    "gen": 124,
+    "slug": "auralis_atelier_5441",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:00:23.307174+00:00",
+    "gen": 125,
+    "slug": "forge_grid_5367",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:03:52.396040+00:00",
+    "gen": 126,
+    "slug": "tidal_collective_4494",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:06:01.290245+00:00",
+    "gen": 127,
+    "slug": "zestia_estates_4405",
+    "mode": "PROFESSIONAL",
+    "best_reward": 69.9,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:08:33.405696+00:00",
+    "gen": 128,
+    "slug": "veloce_atelier_9431",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:11:08.543700+00:00",
+    "gen": 129,
+    "slug": "sable_labs_1587",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:13:21.084815+00:00",
+    "gen": 130,
+    "slug": "forge_labs_9755",
+    "mode": "PROFESSIONAL",
+    "best_reward": 96.6,
+    "passed": true,
+    "survival_points_after": 4
+  },
+  {
+    "ts": "2026-12-25T02:15:10.647831+00:00",
+    "gen": 130,
+    "slug": "nord_robotics_9397",
+    "mode": "CRAZY",
+    "best_reward": 75.2,
+    "passed": false,
+    "survival_points_after": 1
+  },
+  {
+    "ts": "2026-12-25T02:18:08.677688+00:00",
+    "gen": 130,
+    "slug": "vektor_atelier_1951",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -2
+  },
+  {
+    "ts": "2026-12-25T02:21:15.216709+00:00",
+    "gen": 131,
+    "slug": "nuit_systems_6448",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:23:58.355513+00:00",
+    "gen": 132,
+    "slug": "tidal_atelier_7721",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:26:20.975687+00:00",
+    "gen": 133,
+    "slug": "auralis_robotics_9661",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:29:10.596885+00:00",
+    "gen": 134,
+    "slug": "nuit_foundry_7505",
+    "mode": "PROFESSIONAL",
+    "best_reward": 70.2,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:31:52.361857+00:00",
+    "gen": 135,
+    "slug": "prism_os_9916",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:34:09.529918+00:00",
+    "gen": 136,
+    "slug": "forge_foundry_1207",
+    "mode": "PROFESSIONAL",
+    "best_reward": 87.4,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:36:26.212127+00:00",
+    "gen": 137,
+    "slug": "verdict_pictures_6086",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:38:59.805994+00:00",
+    "gen": 138,
+    "slug": "cinder_press_5614",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:41:14.306214+00:00",
+    "gen": 139,
+    "slug": "forge_os_5821",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:43:30.628728+00:00",
+    "gen": 140,
+    "slug": "null_collective_5715",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:47:32.997934+00:00",
+    "gen": 141,
+    "slug": "verdict_sound_6692",
+    "mode": "PROFESSIONAL",
+    "best_reward": 82.7,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:51:08.652555+00:00",
+    "gen": 142,
+    "slug": "verdict_works_1546",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:55:48.353812+00:00",
+    "gen": 143,
+    "slug": "auralis_systems_5198",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T02:58:26.629744+00:00",
+    "gen": 144,
+    "slug": "vektor_foundry_8936",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T03:00:42.459693+00:00",
+    "gen": 145,
+    "slug": "strata_robotics_1666",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T03:03:10.642977+00:00",
+    "gen": 146,
+    "slug": "kinetix_grid_3985",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T03:05:26.287988+00:00",
+    "gen": 147,
+    "slug": "auralis_pictures_9748",
+    "mode": "PROFESSIONAL",
+    "best_reward": 92.3,
+    "passed": true,
+    "survival_points_after": 4
+  },
+  {
+    "ts": "2026-12-25T03:08:30.449790+00:00",
+    "gen": 147,
+    "slug": "meridian_foundry_5516",
+    "mode": "CRAZY",
+    "best_reward": 76.2,
+    "passed": false,
+    "survival_points_after": 1
+  },
+  {
+    "ts": "2026-12-25T03:10:41.999570+00:00",
+    "gen": 147,
+    "slug": "auralis_estates_6453",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -2
+  },
+  {
+    "ts": "2026-12-25T03:13:07.264500+00:00",
+    "gen": 148,
+    "slug": "nuit_foundry_5564",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T03:15:14.274274+00:00",
+    "gen": 149,
+    "slug": "zestia_bio_2375",
+    "mode": "PROFESSIONAL",
+    "best_reward": 79.6,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T03:17:34.920697+00:00",
+    "gen": 150,
+    "slug": "kinetix_bio_9024",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T03:20:33.356565+00:00",
+    "gen": 151,
+    "slug": "kinetix_works_6254",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T03:22:45.769687+00:00",
+    "gen": 152,
+    "slug": "zestia_studio_2174",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T03:25:01.243243+00:00",
+    "gen": 153,
+    "slug": "helix_works_5209",
+    "mode": "PROFESSIONAL",
+    "best_reward": 82.8,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T03:27:04.133787+00:00",
+    "gen": 154,
+    "slug": "forge_studio_7244",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T03:29:54.972371+00:00",
+    "gen": 155,
+    "slug": "strata_systems_5924",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-25T03:32:48.727826+00:00",
+    "gen": 156,
+    "slug": "solis_pictures_4325",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
   }
 ]
