@@ -1,9 +1,17 @@
 {
-  "started_at": "2026-12-25T01:54:49.447714",
-  "updated_at": "2026-12-25T09:02:48.728067",
-  "generations_run": 156,
-  "briefs_tested": 162,
-  "gems_accepted": 3,
-  "dpo_pairs": 3,
-  "best_score_seen": 96.6
+  "started_at": "2026-12-27T13:27:29.795164",
+  "updated_at": "2026-12-27T14:48:13.096653",
+  "mode": "both",
+  "model": "aura-qwen2.5-coder-7b",
+  "generations_run": 29,
+  "briefs_tested": 29,
+  "pro_tested": 14,
+  "crazy_tested": 15,
+  "gems_accepted": 0,
+  "pro_gems": 0,
+  "crazy_gems": 0,
+  "dpo_pairs": 0,
+  "best_score_seen": 74.6,
+  "best_pro_score": 0.0,
+  "best_crazy_score": 74.6
 }

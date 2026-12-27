@@ -1557,5 +1557,266 @@
     "best_reward": 0.0,
     "passed": false,
     "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:01:15.809846+00:00",
+    "gen": 1,
+    "slug": "veloce_press_6399",
+    "mode": "CRAZY",
+    "best_reward": 74.6,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:03:58.282102+00:00",
+    "gen": 2,
+    "slug": "sable_works_7861",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:06:45.236556+00:00",
+    "gen": 3,
+    "slug": "oscilla_os_1614",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:08:52.877001+00:00",
+    "gen": 4,
+    "slug": "nuit_foundry_7240",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:12:28.658983+00:00",
+    "gen": 5,
+    "slug": "veloce_systems_4915",
+    "mode": "CRAZY",
+    "best_reward": 73.6,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:16:04.651722+00:00",
+    "gen": 6,
+    "slug": "meridian_foundry_4038",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:18:15.457392+00:00",
+    "gen": 7,
+    "slug": "veloce_labs_1784",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:20:37.914547+00:00",
+    "gen": 8,
+    "slug": "cinder_studio_5975",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:22:47.360095+00:00",
+    "gen": 9,
+    "slug": "nuit_works_4392",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:26:00.694574+00:00",
+    "gen": 10,
+    "slug": "lumen_works_2374",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:29:01.798321+00:00",
+    "gen": 11,
+    "slug": "zestia_systems_5622",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:31:51.372862+00:00",
+    "gen": 12,
+    "slug": "helix_sound_8748",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:33:56.562231+00:00",
+    "gen": 13,
+    "slug": "aether_systems_9191",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:36:35.060590+00:00",
+    "gen": 14,
+    "slug": "null_pictures_7960",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:39:03.625176+00:00",
+    "gen": 15,
+    "slug": "null_estates_6825",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:42:00.350202+00:00",
+    "gen": 16,
+    "slug": "cinder_studio_8295",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:44:14.322322+00:00",
+    "gen": 17,
+    "slug": "auralis_collective_5138",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:46:46.330043+00:00",
+    "gen": 18,
+    "slug": "meridian_works_4832",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:49:05.971941+00:00",
+    "gen": 19,
+    "slug": "strata_sound_6092",
+    "mode": "CRAZY",
+    "best_reward": 67.1,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:51:59.992589+00:00",
+    "gen": 20,
+    "slug": "lumen_atelier_7274",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:55:31.374161+00:00",
+    "gen": 21,
+    "slug": "strata_works_5209",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T08:58:45.398516+00:00",
+    "gen": 22,
+    "slug": "zestia_atelier_2144",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T09:00:40.727580+00:00",
+    "gen": 23,
+    "slug": "zestia_foundry_1097",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T09:04:18.888873+00:00",
+    "gen": 24,
+    "slug": "vektor_systems_6290",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T09:07:24.631586+00:00",
+    "gen": 25,
+    "slug": "meridian_grid_3439",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T09:09:32.578257+00:00",
+    "gen": 26,
+    "slug": "nuit_press_5477",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T09:12:10.217390+00:00",
+    "gen": 27,
+    "slug": "tidal_bio_5336",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T09:14:26.648511+00:00",
+    "gen": 28,
+    "slug": "auralis_studio_1219",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T09:18:13.096453+00:00",
+    "gen": 29,
+    "slug": "prism_robotics_6604",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -1
   }
 ]

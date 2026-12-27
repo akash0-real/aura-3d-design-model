@@ -38,20 +38,25 @@ PURE_CODE_GUARD = (
 )
 
 
-def past_stop_time(stop_hour: int, stop_minute: int) -> bool:
+def should_stop(deadline_ts: float | None, stop_hour: int, stop_minute: int) -> bool:
+    if deadline_ts is not None:
+        return time.time() >= deadline_ts
     now = datetime.now()
-    # Overnight window: if we started after midnight (00:00..08:59), stop once now >= 09:00
     return (now.hour > stop_hour) or (now.hour == stop_hour and now.minute >= stop_minute)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Overnight Continuous Last-Will RSI until 09:00 AM")
+    parser = argparse.ArgumentParser(description="Continuous Evolutionary Last-Will RSI Runner (3D + Professional)")
     parser.add_argument("--endpoint", default="http://localhost:1234/v1/chat/completions")
+    parser.add_argument("--model", default="aura-qwen2.5-coder-7b")
+    parser.add_argument("--mode", choices=["both", "crazy", "professional"], default="both")
     parser.add_argument("--min-reward", type=float, default=90.0)
     parser.add_argument("--max-shots", type=int, default=2)
     parser.add_argument("--start-points", type=int, default=2)
     parser.add_argument("--stop-hour", type=int, default=9)
     parser.add_argument("--stop-minute", type=int, default=0)
+    parser.add_argument("--hours", type=float, default=None, help="Run for N hours from now (overrides --stop-hour/--stop-minute)")
+    parser.add_argument("--max-generations", type=int, default=None, help="Optional cap on generations to run")
     args = parser.parse_args()
 
     data_dir = Path(__file__).resolve().parent / "data"
@@ -63,26 +68,40 @@ def main() -> None:
     existing_ngrams = load_existing_ngrams(data_dir)
     history = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
 
+    deadline_ts = (time.time() + args.hours * 3600.0) if args.hours is not None else None
+    only_mode = None if args.mode == "both" else args.mode.upper()
+
     gen = 0
     total_gems = 0
+    pro_gems = 0
+    crazy_gems = 0
+    pro_tested = 0
+    crazy_tested = 0
     total_dpo = 0
     total_briefs = 0
     best_score_seen = 0.0
+    best_pro_score = 0.0
+    best_crazy_score = 0.0
     started_at = datetime.now().isoformat()
 
+    stop_desc = f"for {args.hours:.1f}h" if args.hours is not None else f"until {args.stop_hour:02d}:{args.stop_minute:02d} local"
     print(
-        f"[OVERNIGHT RSI STARTED] {started_at} | Stop at {args.stop_hour:02d}:{args.stop_minute:02d} local | "
-        f"Bar>={args.min_reward:.0f}/100 | +2/-3 Survival | MaxShots={args.max_shots}"
+        f"[CONTINUOUS RSI STARTED] {started_at} | Mode={args.mode.upper()} | Model={args.model} | "
+        f"Run {stop_desc} | Bar>={args.min_reward:.0f}/100 | +2/-3 Survival | MaxShots={args.max_shots}"
     )
 
-    while not past_stop_time(args.stop_hour, args.stop_minute):
+    while not should_stop(deadline_ts, args.stop_hour, args.stop_minute):
+        if args.max_generations is not None and gen >= args.max_generations:
+            print(f"[MAX GENERATIONS REACHED] {gen}/{args.max_generations} — stopping cleanly.")
+            break
         gen += 1
         points = args.start_points
-        briefs = generate_dynamic_briefs(data_dir, rounds=6)
-        print(f"\n================ OVERNIGHT GEN {gen} ({datetime.now().strftime('%H:%M:%S')}) ================")
+        lead_mode = "CRAZY" if gen % 2 == 1 else "PROFESSIONAL"
+        briefs = generate_dynamic_briefs(data_dir, rounds=6, lead_mode=lead_mode, only_mode=only_mode)
+        print(f"\n================ RSI GEN {gen} ({datetime.now().strftime('%H:%M:%S')}) [Lead: {only_mode or lead_mode}] ================")
 
         for mode, slug, brief in briefs:
-            if past_stop_time(args.stop_hour, args.stop_minute):
+            if should_stop(deadline_ts, args.stop_hour, args.stop_minute):
                 print(f"[STOP TIME REACHED] {datetime.now().strftime('%H:%M:%S')} — stopping cleanly.")
                 break
             if points <= 0:
@@ -90,10 +109,20 @@ def main() -> None:
                 break
 
             total_briefs += 1
-            graveyard_ctx = load_graveyard_lessons(data_dir, limit=5)
+            if mode == "CRAZY":
+                crazy_tested += 1
+            else:
+                pro_tested += 1
+
+            graveyard_ctx = load_graveyard_lessons(data_dir, limit=5, mode=mode)
+            default_tip = (
+                " Always include <header>, <nav>, >=4 <section>s, <footer>, custom Three.js GLSL ShaderMaterial or THREE.Points (never TorusKnot), Lenis, scrubbed ScrollTrigger, and pointermove/resize."
+                if mode == "CRAZY"
+                else " Always include <header>, <nav>, >=4 <section>s, <footer>, 2-3 GSAP reveals, and >=2 tactile :hover transitions."
+            )
             user_brief = (
                 f"{brief}\n\n"
-                f"MANDATORY CHECKLIST FROM FALLEN PREDECESSORS (READ & OBEY):{graveyard_ctx or ' Always include <header>, <nav>, >=4 <section>s, <footer>, and real motion.'}"
+                f"MANDATORY CHECKLIST FROM FALLEN {mode} PREDECESSORS (READ & OBEY):{graveyard_ctx or default_tip}"
             )
             print(f"\n--- Gen {gen} | {slug} [{mode}] | Points: {points} ---")
             messages = [
@@ -107,7 +136,13 @@ def main() -> None:
 
             for shot in range(1, args.max_shots + 1):
                 try:
-                    reply = call_lm_studio(args.endpoint, messages, temperature=0.58 if shot == 1 else 0.38, max_tokens=2800)
+                    reply = call_lm_studio(
+                        args.endpoint,
+                        messages,
+                        temperature=0.58 if shot == 1 else 0.38,
+                        max_tokens=2800,
+                        model=args.model,
+                    )
                 except Exception as exc:
                     print(f"  [WARN] LM Studio call failed ({exc}); backing off 15s...")
                     time.sleep(15)
@@ -124,6 +159,10 @@ def main() -> None:
                 if worst_rb is None or rb.total < worst_rb.total:
                     worst_reply, worst_rb = reply, rb
                 best_score_seen = max(best_score_seen, rb.total)
+                if mode == "CRAZY":
+                    best_crazy_score = max(best_crazy_score, rb.total)
+                else:
+                    best_pro_score = max(best_pro_score, rb.total)
 
                 if rb.total >= args.min_reward and not rb.veto_errors:
                     passed = True
@@ -143,7 +182,11 @@ def main() -> None:
             if passed and best_rb and best_reply:
                 points += 2
                 total_gems += 1
-                print(f"  [GEM #{total_gems} ACCEPTED! +2 pts -> {points} pts] Score: {best_rb.total:.1f}/100")
+                if mode == "CRAZY":
+                    crazy_gems += 1
+                else:
+                    pro_gems += 1
+                print(f"  [GEM #{total_gems} ({mode}) ACCEPTED! +2 pts -> {points} pts] Score: {best_rb.total:.1f}/100")
                 tagged = f"<!-- SOURCE: url=self-learned://{slug} domain=self-learned.{slug} mode={mode} reward={best_rb.total} -->\n{best_reply}"
                 with out_sft.open("a", encoding="utf-8") as f:
                     f.write(json.dumps({
@@ -182,14 +225,27 @@ def main() -> None:
             report_path.write_text(json.dumps({
                 "started_at": started_at,
                 "updated_at": datetime.now().isoformat(),
+                "mode": args.mode,
+                "model": args.model,
                 "generations_run": gen,
                 "briefs_tested": total_briefs,
+                "pro_tested": pro_tested,
+                "crazy_tested": crazy_tested,
                 "gems_accepted": total_gems,
+                "pro_gems": pro_gems,
+                "crazy_gems": crazy_gems,
                 "dpo_pairs": total_dpo,
                 "best_score_seen": best_score_seen,
+                "best_pro_score": best_pro_score,
+                "best_crazy_score": best_crazy_score,
             }, indent=2), encoding="utf-8")
 
-    print(f"\n[OVERNIGHT RSI COMPLETE at {datetime.now().strftime('%H:%M:%S')}] Gens={gen} | Briefs={total_briefs} | Gems={total_gems} | DPO={total_dpo} | Best={best_score_seen:.1f}/100")
+    print(
+        f"\n[CONTINUOUS RSI COMPLETE at {datetime.now().strftime('%H:%M:%S')}] "
+        f"Gens={gen} | Briefs={total_briefs} (PRO={pro_tested}, 3D/CRAZY={crazy_tested}) | "
+        f"Gems={total_gems} (PRO={pro_gems}, 3D/CRAZY={crazy_gems}) | DPO={total_dpo} | "
+        f"Best PRO={best_pro_score:.1f} | Best 3D/CRAZY={best_crazy_score:.1f}"
+    )
 
 
 if __name__ == "__main__":

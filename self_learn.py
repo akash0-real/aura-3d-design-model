@@ -71,29 +71,53 @@ CRAZY_TECHNIQUES = [
 ]
 
 
-def call_lm_studio(endpoint: str, messages: list[dict], temperature: float = 0.55, max_tokens: int = 2800) -> str:
-    payload = json.dumps({
+def call_lm_studio(
+    endpoint: str,
+    messages: list[dict],
+    temperature: float = 0.55,
+    max_tokens: int = 2800,
+    model: str | None = None,
+) -> str:
+    body = {
         "messages": messages,
         "temperature": temperature,
         "top_p": 0.9,
         "max_tokens": max_tokens,
-    }).encode("utf-8")
+    }
+    if model:
+        body["model"] = model
+    payload = json.dumps(body).encode("utf-8")
     req = urllib.request.Request(endpoint, data=payload, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=480) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     return data["choices"][0]["message"]["content"]
 
 
-def load_graveyard_lessons(data_dir: Path, limit: int = 5) -> str:
+def _sanitize_will(text: str) -> str:
+    """Strip pink-elephant trigger phrases so injected Last Wills never cause the model to echo veto words."""
+    for phrase in (
+        "extracted tone", "real extracted", "verified sources", "across 4 modes",
+        "TorusKnotGeometry", "codepen.io", "jsfiddle.net", "codesandbox.io",
+    ):
+        text = text.replace(phrase, "[banned-phrase]").replace(phrase.lower(), "[banned-phrase]")
+    return text
+
+
+def load_graveyard_lessons(data_dir: Path, limit: int = 5, mode: str | None = None) -> str:
     path = data_dir / "graveyard_lessons.json"
     if not path.exists():
         return ""
     lessons = json.loads(path.read_text(encoding="utf-8"))
+    if mode:
+        lessons = [item for item in lessons if item.get("mode") == mode]
     recent = lessons[-limit:]
     if not recent:
         return ""
-    blocks = [f"- From eliminated `{item['slug']}` ({item['mode']}, score {item['score']}): {item['last_will']}" for item in recent]
-    return "\n\n### LESSONS FROM ELIMINATED PREDECESSORS (OBEY THESE TO SURVIVE):\n" + "\n".join(blocks)
+    blocks = [
+        f"- From eliminated `{item['slug']}` ({item['mode']}, score {item['score']}): {_sanitize_will(item['last_will'])}"
+        for item in recent
+    ]
+    return f"\n\n### LESSONS FROM ELIMINATED {mode or ''} PREDECESSORS (OBEY THESE TO SURVIVE):\n" + "\n".join(blocks)
 
 
 def record_last_will(endpoint: str, data_dir: Path, slug: str, mode: str, score: float, vetoes: list[str], feedback: list[str]) -> str:
@@ -128,16 +152,22 @@ def record_last_will(endpoint: str, data_dir: Path, slug: str, mode: str, score:
         "vetoes": vetoes[:4],
         "last_will": will,
     })
-    path.write_text(json.dumps(lessons[-30:], indent=2, ensure_ascii=False), encoding="utf-8")
+    path.write_text(json.dumps(lessons[-60:], indent=2, ensure_ascii=False), encoding="utf-8")
     return will
 
 
-def generate_dynamic_briefs(data_dir: Path, rounds: int) -> list[tuple[str, str, str]]:
+def generate_dynamic_briefs(
+    data_dir: Path,
+    rounds: int,
+    lead_mode: str = "PROFESSIONAL",
+    only_mode: str | None = None,
+) -> list[tuple[str, str, str]]:
     """Dynamically composes never-repeating briefs across brands, verticals, techniques, and Figma palettes."""
     figma = json.loads((data_dir / "figma_palettes.json").read_text(encoding="utf-8"))
     briefs = []
+    other_mode = "CRAZY" if lead_mode == "PROFESSIONAL" else "PROFESSIONAL"
     for i in range(rounds):
-        mode = "PROFESSIONAL" if i % 2 == 0 else "CRAZY"
+        mode = only_mode if only_mode else (lead_mode if i % 2 == 0 else other_mode)
         brand = f"{random.choice(BRAND_PREFIXES)} {random.choice(BRAND_SUFFIXES)}"
         pal = random.choice(figma)
         slug = f"{brand.lower().replace(' ', '_')}_{random.randint(1000, 9999)}"
@@ -186,6 +216,8 @@ def main() -> None:
     parser.add_argument("--start-points", type=int, default=2)
     parser.add_argument("--rounds", type=int, default=6)
     parser.add_argument("--generations", type=int, default=1, help="Number of evolutionary generations (each spawns with fresh points + prior Last Wills)")
+    parser.add_argument("--mode", choices=["both", "crazy", "professional"], default="both")
+    parser.add_argument("--model", default="aura-qwen2.5-coder-7b")
     args = parser.parse_args()
 
     data_dir = Path(__file__).resolve().parent / "data"
@@ -195,10 +227,12 @@ def main() -> None:
     existing_ngrams = load_existing_ngrams(data_dir)
     history = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
 
+    only_mode = None if args.mode == "both" else args.mode.upper()
     accepted, dpo_logged = 0, 0
     for gen in range(1, args.generations + 1):
         points = args.start_points
-        briefs = generate_dynamic_briefs(data_dir, args.rounds)
+        lead_mode = "CRAZY" if gen % 2 == 1 else "PROFESSIONAL"
+        briefs = generate_dynamic_briefs(data_dir, args.rounds, lead_mode=lead_mode, only_mode=only_mode)
         print(f"\n================ GENERATION {gen}/{args.generations} ================")
         print(f"[EVOLUTIONARY RSI] Points={points} | Pass=+2 (>= {args.min_reward:.0f}/100) | Fail=-3 | MaxShots={args.max_shots}")
 
@@ -207,7 +241,7 @@ def main() -> None:
                 print(f"\n[GEN {gen} ELIMINATED] Points={points} <= 0. Passing Last Wills to Generation {gen + 1}...")
                 break
 
-            graveyard_ctx = load_graveyard_lessons(data_dir, limit=4)
+            graveyard_ctx = load_graveyard_lessons(data_dir, limit=4, mode=mode)
             print(f"\n=== Gen {gen} Brief: {slug} [{mode}] | Survival Points: {points} ===")
             messages = [
                 {"role": "system", "content": SYSTEM_PROMPT + graveyard_ctx},
@@ -220,7 +254,7 @@ def main() -> None:
 
             for shot in range(1, args.max_shots + 1):
                 try:
-                    reply = call_lm_studio(args.endpoint, messages, temperature=0.6 if shot == 1 else 0.4)
+                    reply = call_lm_studio(args.endpoint, messages, temperature=0.6 if shot == 1 else 0.4, model=args.model)
                 except Exception as exc:
                     print(f"  [ERROR] Cannot reach LM Studio at {args.endpoint}: {exc}")
                     hist_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
