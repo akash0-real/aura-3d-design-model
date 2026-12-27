@@ -1818,5 +1818,95 @@
     "best_reward": 0.0,
     "passed": false,
     "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T12:14:24.956386+00:00",
+    "gen": 1,
+    "slug": "nord_studio_3504",
+    "mode": "CRAZY",
+    "best_reward": 81.8,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T12:17:05.839237+00:00",
+    "gen": 2,
+    "slug": "kova_bio_7073",
+    "mode": "PROFESSIONAL",
+    "best_reward": 91.2,
+    "passed": true,
+    "survival_points_after": 4
+  },
+  {
+    "ts": "2026-12-27T12:21:14.402574+00:00",
+    "gen": 2,
+    "slug": "veloce_foundry_1521",
+    "mode": "CRAZY",
+    "best_reward": 74.2,
+    "passed": false,
+    "survival_points_after": 1
+  },
+  {
+    "ts": "2026-12-27T12:23:58.708792+00:00",
+    "gen": 2,
+    "slug": "kinetix_collective_6655",
+    "mode": "PROFESSIONAL",
+    "best_reward": 96.0,
+    "passed": true,
+    "survival_points_after": 3
+  },
+  {
+    "ts": "2026-12-27T12:28:05.838179+00:00",
+    "gen": 2,
+    "slug": "sable_os_9495",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": 0
+  },
+  {
+    "ts": "2026-12-27T12:32:22.586571+00:00",
+    "gen": 3,
+    "slug": "solis_systems_9269",
+    "mode": "CRAZY",
+    "best_reward": 84.4,
+    "passed": false,
+    "survival_points_after": -1
+  },
+  {
+    "ts": "2026-12-27T12:34:51.290452+00:00",
+    "gen": 4,
+    "slug": "meridian_atelier_8653",
+    "mode": "PROFESSIONAL",
+    "best_reward": 93.1,
+    "passed": true,
+    "survival_points_after": 4
+  },
+  {
+    "ts": "2026-12-27T12:40:06.655978+00:00",
+    "gen": 4,
+    "slug": "veloce_robotics_6944",
+    "mode": "CRAZY",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": 1
+  },
+  {
+    "ts": "2026-12-27T12:42:43.582558+00:00",
+    "gen": 4,
+    "slug": "auralis_labs_4010",
+    "mode": "PROFESSIONAL",
+    "best_reward": 0.0,
+    "passed": false,
+    "survival_points_after": -2
+  },
+  {
+    "ts": "2026-12-27T12:46:57.350836+00:00",
+    "gen": 5,
+    "slug": "kuro_works_8329",
+    "mode": "CRAZY",
+    "best_reward": 93.8,
+    "passed": true,
+    "survival_points_after": 4
   }
 ]

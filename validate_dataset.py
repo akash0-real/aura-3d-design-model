@@ -133,6 +133,11 @@ def validate_html_candidate(html: str, mode: str, full_reply: str = "") -> list[
             errors.append("Uses Three.js but missing `renderer.render(...)` call")
         if ("MeshStandardMaterial" in html or "MeshPhysicalMaterial" in html) and "Light(" not in html:
             errors.append("Uses PBR material without any Three.js Light")
+        if not re.search(r'"three"\s*:\s*"https://[^"]+"', html):
+            errors.append('Broken Three.js importmap: `"three"` MUST map to a real `"https://..."` module URL')
+
+    if re.search(r"body\s*\{[^}]*color\s*:\s*var\(--[^)]*(?:surf|sf|bg)[^)]*\)", html, re.I):
+        errors.append("Contrast bug: `body` text `color` uses a surface/background CSS variable instead of `--*-ink`")
 
     if "ScrollTrigger" in html and "gsap.registerPlugin(ScrollTrigger)" not in html:
         errors.append("Uses ScrollTrigger without `gsap.registerPlugin(ScrollTrigger)`")

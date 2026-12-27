@@ -33,8 +33,9 @@ PURE_CODE_GUARD = (
     "- NEVER mention, invoke, or reference any external agent skills, REA, MCP tools, or CodePen/JSFiddle links.\n"
     "- Output ONLY pure, standalone, immediately runnable HTML5 + CSS + JS.\n"
     "- Every single page MUST have <header>, <nav>, >= 4 semantic <section>s, and <footer>.\n"
-    "- In PROFESSIONAL mode: include 2-3 GSAP reveals AND >= 2 tactile CSS :hover states with transition: properties.\n"
-    "- In CRAZY mode: include custom Three.js GLSL ShaderMaterial or GPU THREE.Points (NEVER TorusKnotGeometry!), Lenis smooth scroll, scrubbed GSAP ScrollTrigger, and pointermove/resize handlers.\n"
+    "- Define >= 6 semantic CSS variables in :root (bg, surface, ink, muted, accent, accent-2) and ALWAYS set `body { background: var(--*-bg); color: var(--*-ink); }` (NEVER use surface/bg as text color!).\n"
+    "- In PROFESSIONAL mode: include 2-3 GSAP reveals, explicit letter-spacing + line-height, AND >= 2 tactile CSS :hover states with transition: properties.\n"
+    "- In CRAZY mode: ALWAYS include `<script type=\"importmap\">{\"imports\":{\"three\":\"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js\"}}</script>`, custom Three.js GLSL ShaderMaterial or GPU THREE.Points (NEVER TorusKnotGeometry!), Lenis smooth scroll, scrubbed GSAP ScrollTrigger, and pointermove/resize handlers.\n"
 )
 
 
@@ -48,7 +49,7 @@ def should_stop(deadline_ts: float | None, stop_hour: int, stop_minute: int) -> 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Continuous Evolutionary Last-Will RSI Runner (3D + Professional)")
     parser.add_argument("--endpoint", default="http://localhost:1234/v1/chat/completions")
-    parser.add_argument("--model", default="aura-qwen2.5-coder-7b")
+    parser.add_argument("--model", default="aura-v5-7b")
     parser.add_argument("--mode", choices=["both", "crazy", "professional"], default="both")
     parser.add_argument("--min-reward", type=float, default=90.0)
     parser.add_argument("--max-shots", type=int, default=2)

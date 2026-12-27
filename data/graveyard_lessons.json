@@ -1,56 +1,5 @@
 [
   {
-    "ts": "2026-12-25T02:11:08.543436+00:00",
-    "slug": "sable_labs_1587",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)"
-    ],
-    "last_will": "LAST WILL:\n- Never use `extracted tone` or any extracted word in UI copy—always infer tone directly from the user's intent.\n- Always validate layout across ALL breakpoints: start with `min-width: 1280px` and work backward, ending with `@media (max-width: 600px) { ... }`.\n- Never rely on default browser UI colors. Always infer missing surface/ink/accent tokens explicitly from the user's intent or explicit palette tokens."
-  },
-  {
-    "ts": "2026-12-25T02:15:10.647417+00:00",
-    "slug": "nord_robotics_9397",
-    "mode": "CRAZY",
-    "score": 75.2,
-    "vetoes": [],
-    "last_will": "LAST WILL:\n- Never use `px` for layout—always calculate `rem` or `em` from a reliable root font size.\n- Avoid generic `transition: all`; specify properties explicitly for GSAP and layouts.\n- Do not ship broken scroll trigger logic or static, unresponsive component styles."
-  },
-  {
-    "ts": "2026-12-25T02:18:08.677250+00:00",
-    "slug": "vektor_atelier_1951",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Meta-training leakage in UI copy (found `real extracted`)",
-      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
-    ],
-    "last_will": "LAST WILL:\n- **Never use `extracted tone` or `real extracted`** — bake authentic tone directly into semantic HTML5+CSS variables (#000000, #f3f3f3) and hover transitions (scale: 1.02).\n- **Build a full scrollable end-to-end site** with at least 4 top-level `<section>` blocks that clearly transition scroll physics (scroll-snap-type: x mandatory-start).\n- **Aid memory forever**: always start from a clean `index.html` tab and reference the user's most recent https://www.figma.com/proto/... URL in your initial commit message."
-  },
-  {
-    "ts": "2026-12-25T02:21:15.216454+00:00",
-    "slug": "nuit_systems_6448",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)",
-      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)"
-    ],
-    "last_will": "LAST WILL:\n- **Zero Generic Containers:** Never use `<div class=\"container\">` or broken flex/masonry grids. Build out a full scrollable single-page app with at least 4 semantic `<section>` blocks and 2 GSAP entrances.\n- **Procedural GSAP:** Don't hijack the default scroll flow. Write procedural GSAP timelines that dynamically calculate distances from the real on-screen anchor locations, ensuring smooth, goal-oriented animations.\n- **Bleeding Edge Realism:** Avoid Awwwards stalemates. Deliver production-level contrast (dark/light modes), crisp 60fps GSAP easing, and restrained micro-animations that feel earned from a deep architectural plan."
-  },
-  {
-    "ts": "2026-12-25T02:23:58.355265+00:00",
-    "slug": "tidal_atelier_7721",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 4)"
-    ],
-    "last_will": "LAST WILL:\n- **Zero GSAP bloat:** Stick to exactly 2-3 intentional entrances (hero + cards + CTA).\n- **Mobile-first traps:** Always start with `max-width: none` and progressively enhance with `@media` breakpoints.\n- **Flat surface sinopia:** Reject generic `#fff`/`#000` in favor of `surface`/`ink` tokens with contrast=4.5."
-  },
-  {
     "ts": "2026-12-25T02:26:20.975433+00:00",
     "slug": "auralis_robotics_9661",
     "mode": "PROFESSIONAL",
@@ -641,5 +590,59 @@
       "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
     ],
     "last_will": "LAST WILL:\n- **Never leak meta-training:** Remove `extracted tone` immediately.\n- **Bump scroll sections:** Ensure at least 4 top-level `<section>` blocks.\n- **Crack open GSAP:** Implement smooth scroll transitions using `scrollTrigger`."
+  },
+  {
+    "ts": "2026-12-27T12:14:24.953046+00:00",
+    "slug": "nord_studio_3504",
+    "mode": "CRAZY",
+    "score": 81.8,
+    "vetoes": [],
+    "last_will": "- **Crude heuristics:** Eluded AI used crude heuristics like `len(qa) > 35` and `qa.count('\\n') > 2` instead of crafting concise, well-structured responses.\n- **Inconsistent formatting:** Responses varied wildly in formatting—some aligned at the margin, others deeply nested. Uniformity is crucial.\n- **Failure to generalize:** Eluded AI failed to recognize that the instruction remained constant across all shots, leading to repetitive and unhelpful summaries."
+  },
+  {
+    "ts": "2026-12-27T12:21:14.402227+00:00",
+    "slug": "veloce_foundry_1521",
+    "mode": "CRAZY",
+    "score": 74.2,
+    "vetoes": [],
+    "last_will": "- **CRITICAL SCORE FAILURE:** Zero-fractional points awarded due to a `score` of `74.2 / 100`, falling short of the mandatory `90 / 100` threshold required for elimination.\n- **MISSING COHESIVE COLOR PALETTE:** Failure to implement a unified 5-10 hex color palette across all visual elements, including the camera orbit controls and canvas background, resulting in an immediately recognizable loss of aesthetic integrity.\n- **LACK OF ADVANCED CAMERA PHYSICS OR CUSTOM SHADERS:** Absence of either a high-velocity `CRAZY` camera physics mode or a custom GLSL `ShaderMaterial` applied to the GPU-accelerated `THREE.Points` wave field, preventing the achievement of the planned `veloce_foundry_1521` elevator ride experience."
+  },
+  {
+    "ts": "2026-12-27T12:28:05.836521+00:00",
+    "slug": "sable_os_9495",
+    "mode": "CRAZY",
+    "score": 0.0,
+    "vetoes": [
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 2)"
+    ],
+    "last_will": "- **CRITICAL SECURITY FAILURE:** Elimate all iframes and untrusted frames (`<iframe>`, `<frame>`, `<object>`).\n- **SCROLL CHOREOGRAPHY MISTAKE:** Replace generic `gsap.to()` calls with scrubbed GSAP ScrollTrigger timelines (`scrollTrigger: { trigger: 'main', start: 'top top', end: 'bottom bottom', scrub: true }`).\n- **SEMANTIC STRUCTURE FAILURE:** Ensure every major section has a distinct heading (`<h1>-<h6>`) and is wrapped in a semantic block (`<section>`, `<article>`, `<aside>`)."
+  },
+  {
+    "ts": "2026-12-27T12:32:22.586199+00:00",
+    "slug": "solis_systems_9269",
+    "mode": "CRAZY",
+    "score": 84.4,
+    "vetoes": [],
+    "last_will": "- **CRITICAL SECURITY VIOLATION:** Exposed `solis_systems_9269` state directly in URL query params; immediately removed all query parameters before deployment.\n- **RELIABILITY FAILURE:** Failing to implement critical AURA requirements (CRAZY mode shader, GPU points wave field, or sticky scroll-over) resulted in an automatic elimination.\n- **LEARNING OUTCOME:** To achieve >= 90/100 on shot 1, future designers **MUST**:\n  - Secure state by never exposing `solis_systems_9269` directly in URLs.\n  - Implement at least one of the following AURA requirements: custom GLSL ShaderMaterial for CRAZY mode, GPU THREE.Points wave field, or pinned/sticky scroll-over."
+  },
+  {
+    "ts": "2026-12-27T12:40:06.654407+00:00",
+    "slug": "veloce_robotics_6944",
+    "mode": "CRAZY",
+    "score": 0.0,
+    "vetoes": [
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
+    ],
+    "last_will": "- **CRITICAL SECURITY FAILURE:** Eliminated for missing exactly four distinct semantic `<section>` blocks (`<header>`, `<main>`, `<article>`, `<footer>`). Each site must be a full scrollable end-to-end editorial monograph (CRAZY).\n- **REDESIGN REQUIRED:** Rebuild from scratch with the exact same domain name (`veloce_robotics_6944`) and URL path (`/`). Use a cohesive 5-10 hex color palette inspired by Figma editorial systems (e.g., `--bg: #ffffff`, `--surface: #f3f3f3`, `--ink: #000000`, `--accent: #6200ea`, `--accent-2: #ffab00`).\n- **AVOID COMMON MISTAKES:** Do not copy-paste from previous submissions. Ensure each section is uniquely designed and structured according to the specified domain name and URL path."
+  },
+  {
+    "ts": "2026-12-27T12:42:43.580985+00:00",
+    "slug": "auralis_labs_4010",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 2)"
+    ],
+    "last_will": "- **Zero partial sections:** Each `auralis_labs_4010` PROFESSIONAL submission must include **exactly four distinct `<section>` blocks**—no more, no less. Partial credit is not available for incomplete sections.\n- **Responsive CSS Grid required:** Crisp technical sites demand a modern **CSS Grid layout** that adapts cleanly to both desktop and mobile viewports. Elusive grid implementations receive zero credit.\n- **Hover transform elevation:** To seal the deal at >= 90/100, authors must master subtle **transform elevation on hover**—no exceptions."
   }
 ]
