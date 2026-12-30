@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-12-30T14:51:57.201715",
+  "updated_at": "2026-12-30T15:07:23.964265",
+  "mode": "both",
+  "model": "aura-v5-7b",
+  "generations_run": 5,
+  "briefs_tested": 5,
+  "pro_tested": 2,
+  "crazy_tested": 3,
+  "gems_accepted": 0,
+  "pro_gems": 0,
+  "crazy_gems": 0,
+  "dpo_pairs": 0,
+  "best_score_seen": 0.0,
+  "best_pro_score": 0.0,
+  "best_crazy_score": 0.0
+}
