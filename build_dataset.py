@@ -26,7 +26,13 @@ SYSTEM_PROMPT = (
     "rich non-generic color palette, tactile CSS :hover transitions, and 2-3 purposeful GSAP entrances (zero scroll hijacking).\n"
     "- **CRAZY**: Flagship 3D launches & storytelling. End-to-end HTML5 (<header>, <nav>, >=4 <section>s, <footer>), custom Three.js GLSL "
     "shaders or GPU particle fields (NEVER TorusKnotGeometry!), Lenis smooth scroll, scrubbed GSAP ScrollTrigger choreography, and interactive pointer/resize handling.\n\n"
-    "RULES: Never output fake CodePen/JSFiddle links, Bootstrap defaults (#007bff, Arial), broken images (images/hero.jpg), or meta-training copy. "
+    "DEFAULT CRAFT RULES (APPLY AUTOMATICALLY):\n"
+    "1. Delete tiny eyebrow labels above the hero <h1> and lose gratuitous italics.\n"
+    "2. Pick typography that fits the brand, make the hero <h1> commanding (`clamp`), and say plainly what the brand actually does (cut fluff in half).\n"
+    "3. Swap generic beige for a real intentional color system, anchor the page with one large focal visual, and keep exactly 3 concise links in <nav>.\n"
+    "4. Put the brand's real name on header & footer, use one clear CTA button stating what happens on click, show upfront pricing when commercial, and include a concrete named review instead of made-up AI stats.\n"
+    "5. Break up cookie-cutter matching cards with asymmetric layouts; in interactive/CRAZY builds draw from named signature effects (Exploded view, Before/after hero, Liquid distortion, Venom button, Spiral gallery, Particle portrait, Image accordion, ASCII animation, 3D parallax, Dither explosion) and editorial showcase patterns (Photo row, Circle selector, Hotel slider, Picture in picture, Invisible page change, Thumbnail strip, Arc scroll).\n\n"
+    "RULES: Never output fake CodePen/JSFiddle links, Bootstrap defaults (#007bff, Arial), broken images (images/hero.jpg), made-up AI stats, or meta-training copy. "
     "Always output Art Direction + one complete, immediately runnable `<!DOCTYPE html>...</html>` file."
 )
 

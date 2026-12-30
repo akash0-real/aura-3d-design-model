@@ -39,7 +39,49 @@ BANNED_PATTERNS = [
     ("npm install", "Tutorial slop instead of runnable HTML5"),
     ("// TODO", "Placeholder TODO comment"),
     ("<!-- rest of", "Truncated HTML placeholder"),
+    ("inspired by http", "Meta-training leakage in UI copy (mentions reference URL)"),
+    ("extracted directly from", "Meta-training leakage in UI copy"),
+    ("palette tokens", "Meta-training leakage in UI copy"),
+    ("semantic css variables", "Meta-training leakage in UI copy"),
+    ("zero generic placeholders", "Meta-training leakage in UI copy"),
+    ("zero bento boxes", "Meta-training leakage in UI copy"),
+    ("high-contrast a11y", "Meta-training leakage in UI copy"),
+    ("gsap.ticker.set(", "Hallucinated GSAP API (`gsap.ticker.set` does not exist)"),
+    (".addEventListener('wheel'", "Broken Lenis/wheel listener pattern"),
 ]
+
+ALLOWED_SCRIPT_CDN_HOSTS = (
+    "cdn.jsdelivr.net",
+    "unpkg.com",
+    "cdnjs.cloudflare.com",
+    "esm.sh",
+    "cdn.skypack.dev",
+)
+
+
+def _hex_to_rgb(h: str) -> tuple[int, int, int] | None:
+    h = h.strip().lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    if len(h) != 6:
+        return None
+    try:
+        return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    except ValueError:
+        return None
+
+
+def _rel_lum(rgb: tuple[int, int, int]) -> float:
+    def ch(v: int) -> float:
+        s = v / 255.0
+        return s / 12.92 if s <= 0.03928 else ((s + 0.055) / 1.055) ** 2.4
+    return 0.2126 * ch(rgb[0]) + 0.7152 * ch(rgb[1]) + 0.0722 * ch(rgb[2])
+
+
+def _contrast_ratio(c1: tuple[int, int, int], c2: tuple[int, int, int]) -> float:
+    l1, l2 = _rel_lum(c1), _rel_lum(c2)
+    hi, lo = max(l1, l2), min(l1, l2)
+    return (hi + 0.05) / (lo + 0.05)
 
 MAX_JACCARD = 0.48
 MAX_EST_TOKENS = 6144
@@ -124,8 +166,30 @@ def validate_html_candidate(html: str, mode: str, full_reply: str = "") -> list[
     if checker.errors:
         errors.extend(checker.errors[:3])
 
-    uses_three = "from 'three'" in html or 'from "three"' in html
+    # Check duplicate element IDs (e.g. copy-pasted <section id="cards"> twice)
+    ids = re.findall(r'\bid\s*=\s*["\']([^"\']+)["\']', html_no_script, re.I)
+    seen_ids: set[str] = set()
+    dup_ids: set[str] = set()
+    for _id in ids:
+        if _id in seen_ids:
+            dup_ids.add(_id)
+        seen_ids.add(_id)
+    if dup_ids:
+        errors.append(f"Duplicate HTML id attribute(s): {', '.join(sorted(dup_ids)[:3])}")
+
+    # Check external script URLs are real CDNs (ban hallucinated brand URLs)
+    for src in re.findall(r'<script[^>]+src\s*=\s*["\'](https?://[^"\']+)["\']', html, re.I):
+        if not any(host in src.lower() for host in ALLOWED_SCRIPT_CDN_HOSTS):
+            errors.append(f"Fake/untrusted external script URL `{src}` (use only real CDN scripts)")
+        if "three.module.js" in src.lower():
+            errors.append("Invalid `<script src=\"...three.module.js\">` — ES modules MUST be loaded via `<script type=\"importmap\">` + `<script type=\"module\"> import * as THREE from 'three'`")
+
+    # Three.js / ES module runtime checks (trigger whenever THREE. OR import from 'three' appears)
+    has_three_import = bool(re.search(r"import\s+[^;]+\s+from\s+['\"]three['\"]", html))
+    uses_three = has_three_import or ("THREE." in html) or ("three.module.js" in html)
     if uses_three:
+        if not has_three_import or not re.search(r'<script[^>]+type\s*=\s*["\']module["\']', html, re.I):
+            errors.append("Uses `THREE.` without `<script type=\"module\">` and `import * as THREE from 'three'` (causes ReferenceError: THREE is not defined)")
         for req in ("WebGLRenderer", "requestAnimationFrame"):
             if req not in html:
                 errors.append(f"Uses Three.js but missing `{req}`")
@@ -136,8 +200,45 @@ def validate_html_candidate(html: str, mode: str, full_reply: str = "") -> list[
         if not re.search(r'"three"\s*:\s*"https://[^"]+"', html):
             errors.append('Broken Three.js importmap: `"three"` MUST map to a real `"https://..."` module URL')
 
+    # Hallucinated / broken runtime JS APIs
+    if re.search(r"\b\w*len\w*\.init\s*\(", html, re.I) or "lenis.init(" in html.lower():
+        errors.append("Hallucinated Lenis API: `lenis.init()` does not exist (causes TypeError)")
+    if "ScrollTrigger" in html and not re.search(r"ScrollTrigger(?:\.min)?\.js", html, re.I):
+        errors.append("Uses `ScrollTrigger` without loading `ScrollTrigger.min.js` CDN script")
+    if re.search(r"gsap\.to\([^)]*opacity\s*:\s*0\b", html) and "scrollTrigger" not in html:
+        errors.append("`gsap.to(..., { opacity: 0 })` hides content permanently (use `gsap.from(..., { opacity: 0 })` instead)")
+
+    # Layout killers & invalid CSS
+    if re.search(r"justify-content\s*:[^;]+;\s*space-between\s*;", html, re.I):
+        errors.append("Invalid CSS syntax (`space-between;` missing property name)")
+    if re.search(r"\b(?:main|footer)\s*\{[^}]*position\s*:\s*fixed\b", html, re.I):
+        errors.append("Layout bug: `<main>` or `<footer>` uses `position: fixed`, covering scrollable page content")
+    if re.search(r"body\s*\{[^}]*display\s*:\s*flex\b[^}]*align-items\s*:\s*center\b", html, re.I):
+        errors.append("Layout bug: `body { display: flex; align-items: center }` breaks vertical multi-section page flow")
     if re.search(r"body\s*\{[^}]*color\s*:\s*var\(--[^)]*(?:surf|sf|bg)[^)]*\)", html, re.I):
         errors.append("Contrast bug: `body` text `color` uses a surface/background CSS variable instead of `--*-ink`")
+
+    # Programmatic WCAG contrast check for body / surface / card / tile text containers
+    css_blocks = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", html, re.S | re.I))
+    var_hex: dict[str, tuple[int, int, int]] = {}
+    for vname, vhex in re.findall(r"(--[a-zA-Z0-9_-]+)\s*:\s*(#[0-9a-fA-F]{3,6})\b", css_blocks):
+        rgb = _hex_to_rgb(vhex)
+        if rgb:
+            var_hex[vname] = rgb
+    for sel, rule_body in re.findall(r"([^{}@]+)\{([^{}]+)\}", css_blocks):
+        sel_l = sel.strip().lower()
+        if not any(tok in sel_l for tok in ("body", "section", ".card", ".tile")):
+            continue
+        m_bg = re.search(r"\bbackground(?:-color)?\s*:\s*var\((--[a-zA-Z0-9_-]+)\)", rule_body)
+        m_fg = re.search(r"(?<![a-zA-Z-])color\s*:\s*var\((--[a-zA-Z0-9_-]+)\)", rule_body)
+        if m_bg and m_fg and m_bg.group(1) in var_hex and m_fg.group(1) in var_hex:
+            # Skip accent CTA banners; focus on unreadable low-contrast text (< 2.5:1)
+            cr = _contrast_ratio(var_hex[m_bg.group(1)], var_hex[m_fg.group(1)])
+            if cr < 2.5:
+                errors.append(
+                    f"Contrast bug in `{sel.strip()}`: `color: var({m_fg.group(1)})` on `background: var({m_bg.group(1)})` has ratio {cr:.2f}:1 (< 2.5:1)"
+                )
+                break
 
     if "ScrollTrigger" in html and "gsap.registerPlugin(ScrollTrigger)" not in html:
         errors.append("Uses ScrollTrigger without `gsap.registerPlugin(ScrollTrigger)`")

@@ -155,6 +155,12 @@ def score_candidate(
     else:
         novelty = round(20.0 * max(0.0, 1.0 - (max_sim / MAX_JACCARD)), 1)
 
+    # Anti-slop craft penalty for invented AI stats
+    html_low = html.lower()
+    if any(stat in html_low for stat in ("99.99%", "140+ enterprise teams", "4.8x faster")):
+        novelty = max(0.0, round(novelty - 12.0, 1))
+        feedback.append("Delete made-up AI stats (e.g. '99.99%', '4.8x faster', '140+ enterprise teams'); use real pricing or a specific named review instead.")
+
     raw_total = round(structure + color_craft + typography + motion_3d + novelty, 1)
     total = 0.0 if veto_errors else min(100.0, raw_total)
 

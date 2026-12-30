@@ -29,19 +29,22 @@ from self_learn import (
 from validate_dataset import extract_html, token_ngrams
 
 PURE_CODE_GUARD = (
-    "\n\nSTRICT GUARDRAILS:\n"
-    "- NEVER mention, invoke, or reference any external agent skills, REA, MCP tools, or CodePen/JSFiddle links.\n"
-    "- Output ONLY pure, standalone, immediately runnable HTML5 + CSS + JS.\n"
-    "- Every single page MUST have <header>, <nav>, >= 4 semantic <section>s, and <footer>.\n"
-    "- Define >= 6 semantic CSS variables in :root (bg, surface, ink, muted, accent, accent-2) and ALWAYS set `body { background: var(--*-bg); color: var(--*-ink); }` (NEVER use surface/bg as text color!).\n"
-    "- In PROFESSIONAL mode: include 2-3 GSAP reveals, explicit letter-spacing + line-height, AND >= 2 tactile CSS :hover states with transition: properties.\n"
-    "- In CRAZY mode: ALWAYS include `<script type=\"importmap\">{\"imports\":{\"three\":\"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js\"}}</script>`, custom Three.js GLSL ShaderMaterial or GPU THREE.Points (NEVER TorusKnotGeometry!), Lenis smooth scroll, scrubbed GSAP ScrollTrigger, and pointermove/resize handlers.\n"
+    "\n\nSTRICT GUARDRAILS (VIOLATION = INSTANT 0/100):\n"
+    "- NEVER mention external agent skills, REA, MCP tools, CodePen/JSFiddle links, or meta-design phrases ('Inspired by https://...', 'palette tokens', 'semantic CSS variables', 'zero bento boxes', 'zero generic placeholders', 'high-contrast A11Y'). Write crisp, half-length authentic copy saying what the brand actually does.\n"
+    "- DEFAULT ANTI-SLOP CRAFT: Delete tiny eyebrow labels above <h1>; lose italics; pick a brand-fitting font; make <h1> huge (`clamp`); use real bold colors (not bland beige); include one big focal visual; keep 3 concise links in <nav>; put the brand name on header & footer; use ONE clear CTA button saying what happens on click; NEVER invent fake AI stats ('99.99% uptime', '4.8x faster', '140+ teams'); break up matching cards with asymmetric layouts; show upfront pricing or a specific named review.\n"
+    "- Output ONLY pure, standalone, immediately runnable HTML5 + CSS + JS with ZERO runtime JS errors.\n"
+    "- Every single page MUST have <header>, <nav>, >= 4 unique semantic <section>s (never duplicate id=), and <footer>. NEVER put `position: fixed` on <main> or <footer>, and NEVER put `display: flex; align-items: center` on `body`.\n"
+    "- Define >= 6 semantic CSS variables in :root (bg, surface, ink, muted, accent, accent-2) with high contrast (>= 4.5:1) and ALWAYS set `body { background: var(--*-bg); color: var(--*-ink); }`.\n"
+    "- In PROFESSIONAL mode: include 2-3 GSAP `gsap.from(...)` reveals (NEVER `gsap.to(..., { opacity: 0 })`), explicit letter-spacing + line-height, AND >= 2 tactile CSS :hover states with transition: properties.\n"
+    "- In CRAZY mode: ALWAYS load Three.js with `<script type=\"importmap\">{\"imports\":{\"three\":\"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js\"}}</script>` followed by `<script type=\"module\"> import * as THREE from 'three'; ...` (NEVER `<script src=\"...three.module.js\">`!). Include custom GLSL ShaderMaterial or GPU THREE.Points (NEVER TorusKnotGeometry!), `new Lenis()` with `lenis.on('scroll', ScrollTrigger.update)` (NEVER `lenis.init()` or `gsap.ticker.set()`), `ScrollTrigger.min.js` + `gsap.registerPlugin(ScrollTrigger)`, and pointermove/resize handlers.\n"
 )
 
 
-def should_stop(deadline_ts: float | None, stop_hour: int, stop_minute: int) -> bool:
+def should_stop(deadline_ts: float | None, stop_hour: int | None, stop_minute: int) -> bool:
     if deadline_ts is not None:
         return time.time() >= deadline_ts
+    if stop_hour is None:
+        return False
     now = datetime.now()
     return (now.hour > stop_hour) or (now.hour == stop_hour and now.minute >= stop_minute)
 
@@ -58,6 +61,7 @@ def main() -> None:
     parser.add_argument("--stop-minute", type=int, default=0)
     parser.add_argument("--hours", type=float, default=None, help="Run for N hours from now (overrides --stop-hour/--stop-minute)")
     parser.add_argument("--max-generations", type=int, default=None, help="Optional cap on generations to run")
+    parser.add_argument("--target-gems", type=int, default=None, help="Stop cleanly once N new >=min-reward gems are accepted")
     args = parser.parse_args()
 
     data_dir = Path(__file__).resolve().parent / "data"
@@ -70,6 +74,7 @@ def main() -> None:
     history = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
 
     deadline_ts = (time.time() + args.hours * 3600.0) if args.hours is not None else None
+    effective_stop_hour = None if (args.target_gems is not None and args.hours is None) else args.stop_hour
     only_mode = None if args.mode == "both" else args.mode.upper()
 
     gen = 0
@@ -85,25 +90,37 @@ def main() -> None:
     best_crazy_score = 0.0
     started_at = datetime.now().isoformat()
 
-    stop_desc = f"for {args.hours:.1f}h" if args.hours is not None else f"until {args.stop_hour:02d}:{args.stop_minute:02d} local"
+    if args.target_gems is not None and args.hours is None:
+        stop_desc = f"until {args.target_gems} new gems"
+    elif args.hours is not None:
+        stop_desc = f"for {args.hours:.1f}h" + (f" (or {args.target_gems} gems)" if args.target_gems else "")
+    else:
+        stop_desc = f"until {args.stop_hour:02d}:{args.stop_minute:02d} local"
     print(
         f"[CONTINUOUS RSI STARTED] {started_at} | Mode={args.mode.upper()} | Model={args.model} | "
-        f"Run {stop_desc} | Bar>={args.min_reward:.0f}/100 | +2/-3 Survival | MaxShots={args.max_shots}"
+        f"Run {stop_desc} | Bar>={args.min_reward:.0f}/100 | +2/-3 Survival | MaxShots={args.max_shots}",
+        flush=True,
     )
 
-    while not should_stop(deadline_ts, args.stop_hour, args.stop_minute):
+    while not should_stop(deadline_ts, effective_stop_hour, args.stop_minute):
+        if args.target_gems is not None and total_gems >= args.target_gems:
+            print(f"[TARGET GEMS REACHED] {total_gems}/{args.target_gems} — stopping cleanly.", flush=True)
+            break
         if args.max_generations is not None and gen >= args.max_generations:
-            print(f"[MAX GENERATIONS REACHED] {gen}/{args.max_generations} — stopping cleanly.")
+            print(f"[MAX GENERATIONS REACHED] {gen}/{args.max_generations} — stopping cleanly.", flush=True)
             break
         gen += 1
         points = args.start_points
         lead_mode = "CRAZY" if gen % 2 == 1 else "PROFESSIONAL"
         briefs = generate_dynamic_briefs(data_dir, rounds=6, lead_mode=lead_mode, only_mode=only_mode)
-        print(f"\n================ RSI GEN {gen} ({datetime.now().strftime('%H:%M:%S')}) [Lead: {only_mode or lead_mode}] ================")
+        print(f"\n================ RSI GEN {gen} ({datetime.now().strftime('%H:%M:%S')}) [Lead: {only_mode or lead_mode}] ================", flush=True)
 
         for mode, slug, brief in briefs:
-            if should_stop(deadline_ts, args.stop_hour, args.stop_minute):
-                print(f"[STOP TIME REACHED] {datetime.now().strftime('%H:%M:%S')} — stopping cleanly.")
+            if args.target_gems is not None and total_gems >= args.target_gems:
+                print(f"[TARGET GEMS REACHED] {total_gems}/{args.target_gems} — stopping cleanly.", flush=True)
+                break
+            if should_stop(deadline_ts, effective_stop_hour, args.stop_minute):
+                print(f"[STOP TIME REACHED] {datetime.now().strftime('%H:%M:%S')} — stopping cleanly.", flush=True)
                 break
             if points <= 0:
                 print(f"[GEN {gen} ELIMINATED] Points={points} <= 0 -> spawning Gen {gen + 1} with updated Last Wills...")

@@ -65,9 +65,25 @@ CRAZY_VERTICALS = [
     "next-gen spatial computing headset reveal",
 ]
 CRAZY_TECHNIQUES = [
-    "custom Three.js GLSL domain-warped fragment shader",
-    "GPU-animated THREE.Points 3D particle wave field",
-    "sticky scroll-over overlapping curtain layers with mix-blend-mode nav",
+    "Exploded view (scroll-driven 3D layered component separation with Three.js + scrubbed ScrollTrigger)",
+    "Before/after hero (interactive pointer-driven split reveal over a Three.js GLSL canvas)",
+    "Liquid distortion (custom Three.js GLSL domain-warped fluid displacement fragment shader)",
+    "Venom button (gooey magnetic morphing CTA with SVG feColorMatrix filter + Three.js GLSL backdrop)",
+    "Spiral gallery (3D curved orbital showcase in Three.js driven by Lenis + scrubbed ScrollTrigger)",
+    "Particle portrait (GPU-animated THREE.Points interactive 3D particle wave/silhouette field)",
+    "Image accordion (smooth flex-expanding visual showcase strips paired with Three.js GLSL shader canvas)",
+    "ASCII animation (real-time procedural canvas/DOM ASCII shader paired with Three.js + Lenis scroll)",
+    "3D parallax (pointer-reactive multi-plane Three.js depth tilt + scrubbed ScrollTrigger chapters)",
+    "Dither explosion (ordered Bayer dither Three.js GLSL shader burst reacting to pointermove & scroll)",
+]
+SHOWCASE_PATTERNS = [
+    "Photo row (horizontal scroll showcase with subtle parallax where clicking a project expands it while others dock below)",
+    "Circle selector (pinned showcase section with a clock-like radial selector in the center)",
+    "Hotel slider (smooth carousel where visual frames change height and typography animates in)",
+    "Picture in picture (fullscreen showcase where both background and center inset transition with clip-path)",
+    "Invisible page change (seamless parallax project list that expands smoothly into a full case study and returns)",
+    "Thumbnail strip (fullscreen showcase with compact bottom-right navigation and subtle blur transition)",
+    "Arc scroll (cards following a curved arc path, rotating slightly during horizontal scroll)",
 ]
 
 
@@ -174,21 +190,26 @@ def generate_dynamic_briefs(
 
         if mode == "PROFESSIONAL":
             vertical = random.choice(PRO_VERTICALS)
+            pattern = random.choice(SHOWCASE_PATTERNS)
             brief = (
-                f"Build a complete end-to-end single-file HTML5 website (<header>, <nav>, 4 semantic <section>s, <footer>) "
-                f"for {brand}, a {vertical}. Use the {pal['name']} ({pal['mode_tone']}) palette "
-                f"({pal['bg']}, {pal['surface']}, {pal['ink']}, {pal['accent']}, {pal['accent_2']}), "
-                f"2-3 purposeful GSAP entrances, responsive @media grid, and tactile :hover transitions. "
-                f"Zero placeholder copy, zero external links."
+                f"Build a complete end-to-end single-file HTML5 website (<header>, <nav> with 3 links, 4 semantic <section>s, <footer>) "
+                f"for {brand}, a {vertical}. Use the {pal['name']} ({pal['mode_tone']}) real color palette "
+                f"({pal['bg']}, {pal['surface']}, {pal['ink']}, {pal['accent']}, {pal['accent_2']}). "
+                f"Apply default anti-slop craft: no tiny eyebrow label above <h1>, no italics, commanding oversized <h1> saying plainly what {brand} does, "
+                f"one big focal visual, one clear action CTA button, asymmetric layout (break up matching cards) incorporating a {pattern}, "
+                f"upfront transparent pricing or concrete named customer review (zero made-up AI stats), cut text in half, "
+                f"2-3 purposeful GSAP entrances, responsive @media grid, and tactile :hover transitions."
             )
         else:
             vertical = random.choice(CRAZY_VERTICALS)
             tech = random.choice(CRAZY_TECHNIQUES)
+            pattern = random.choice(SHOWCASE_PATTERNS)
             brief = (
-                f"Go crazy and build a complete end-to-end single-file HTML5 flagship (<header>, <nav>, 4 <section>s, <footer>) "
-                f"for {brand}, a {vertical}. Feature a {tech} (NEVER TorusKnotGeometry!), Lenis smooth scroll synced to gsap.ticker, "
-                f"scrubbed GSAP ScrollTrigger choreography, pointermove/resize reactivity, and {pal['name']} colors "
-                f"({pal['bg']}, {pal['surface']}, {pal['accent']}, {pal['accent_2']})."
+                f"Go crazy and build a complete end-to-end single-file HTML5 flagship (<header>, <nav> with 3 links, 4 <section>s, <footer>) "
+                f"for {brand}, a {vertical}. Feature a {tech} (NEVER TorusKnotGeometry!) paired with a {pattern}, "
+                f"Lenis smooth scroll synced to gsap.ticker, scrubbed GSAP ScrollTrigger choreography, pointermove/resize reactivity, "
+                f"and {pal['name']} colors ({pal['bg']}, {pal['surface']}, {pal['accent']}, {pal['accent_2']}). "
+                f"No eyebrow badge above <h1>, no italics, plain bold headline, one clear CTA, asymmetric sections, zero made-up AI stats."
             )
         briefs.append((mode, slug, brief))
     return briefs
