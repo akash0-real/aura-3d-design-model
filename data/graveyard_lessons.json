@@ -1,305 +1,5 @@
 [
   {
-    "ts": "2026-12-27T08:03:58.281870+00:00",
-    "slug": "sable_works_7861",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
-    ],
-    "last_will": "LAST WILL:\n- **Never forget:** Always validate HTML5 semantics (at least 4 `<section>` tags).\n- **Bake it in:** Start every project with a crisp dark-mode initial state (`:root { --bg: #000; --ink: #fff; ... }`).\n- **No broken promises:** Deliver a scrollable single-page experience (not isolated static hero + index grids)."
-  },
-  {
-    "ts": "2026-12-27T08:06:45.236338+00:00",
-    "slug": "oscilla_os_1614",
-    "mode": "CRAZY",
-    "score": 0.0,
-    "vetoes": [
-      "Missing required end-to-end HTML5 tag `<footer>`",
-      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
-    ],
-    "last_will": "LAST WILL:\n- **Never forget:** Always validate HTML5 with a proper `<footer>`.\n- **Build tall:** Construct at least 4 distinct `<section>` floors.\n- **Run gsap:** Kickstart scroll animation with `gsap.registerPlugin(ScrollTrigger)`.\n\nWINNING PLAN:\n1. **Semantic Architecture:** Craft a crisp, modular light-mode Swiss grid with isolated self-contained modules.\n2. **High-Contrast Palette:** Crank up the color contrast against a #fef8e0 background using real anchor links and smooth scroll physics.\n3. **GSAP Choreography:** Bring the static site to life with 6 GSAP entrances and exits synchronized with scroll."
-  },
-  {
-    "ts": "2026-12-27T08:08:52.875116+00:00",
-    "slug": "nuit_foundry_7240",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Meta-training leakage in UI copy (found `real extracted`)",
-      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)",
-      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
-    ],
-    "last_will": "LAST WILL:\n- **Zero Meta-train leaks:** Never use `extracted tone` or `real extracted`. Crank up GSAP to 2-3 reveals with smooth `transition: property`.\n- **Complete technical plan:** Define 6 semantic vars (`--bg`, `--surface`, etc.) and craft a crisp, modern editorial monograph with 2-3 GSAP entrances and tactile `:hover` states.\n- **Maximum 0.1 tolerance:** Shoot for 98/100 by avoiding all 5 vetoes and cleanly nailing every technical objective in the AURA plan."
-  },
-  {
-    "ts": "2026-12-27T08:12:28.657706+00:00",
-    "slug": "veloce_systems_4915",
-    "mode": "CRAZY",
-    "score": 73.6,
-    "vetoes": [],
-    "last_will": "LAST WILL:\n- Never launch incomplete scroll triggers or broken GLSL shaders.\n- Always validate layout with both <header> and <nav> anchors.\n- Ensure crisp typography with explicit letter-spacing and line-height.\n\nWINNING PLAN:\n1. **High-Contrast UI:** Crisp dark theme with `#000000` bg and `#f8ce32` accents.\n2. **Complete Technical Specs:** 60fps WebGL render loop, 4 distinct scroll sections, and crisp pinnaclling.\n3. **Maximized Aesthetics:** Anti-aliased typography and restrained micro-motion."
-  },
-  {
-    "ts": "2026-12-27T08:16:04.651465+00:00",
-    "slug": "meridian_foundry_4038",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)",
-      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
-    ],
-    "last_will": "LAST WILL:\n- **Never leak meta-training:** Remove `extracted tone` immediately.\n- **Bake tactile UI:** Always include `:hover` transitions and semantic `<section>` blocks.\n- **Master CSS variables:** Define at least 6 in `:root` and use them consistently across the domain."
-  },
-  {
-    "ts": "2026-12-27T08:18:15.456938+00:00",
-    "slug": "veloce_labs_1784",
-    "mode": "CRAZY",
-    "score": 0.0,
-    "vetoes": [
-      "Missing required end-to-end HTML5 tag `<footer>`"
-    ],
-    "last_will": "- **Zero B.s.:** Always validate HTML5 tags (open vs. self-closing, order matters).\n- **Crystalline Palette:** Pick 2–3 high-contrast editorial colors and build everything around them.\n- **Procedural Performance:** Crank it up with GLSL shaders or GSAP ScrollTrigger choreography—nothing static."
-  },
-  {
-    "ts": "2026-12-27T08:20:37.914294+00:00",
-    "slug": "cinder_studio_5975",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Missing required end-to-end HTML5 tag `<main>`",
-      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)",
-      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)"
-    ],
-    "last_will": "LAST WILL:\n- **Zero UI leaks:** Never use extracted tone or generic color palette tokens.\n- **Complete scrollable site:** Always include at least 4 semantic `<section>` blocks.\n- **Proven GSAP animation:** Must have 2-3 GSAP entrances and hover reveals with smooth transitions.\n\nWINNING PLAN:\n1. **High-contrast UI:** Crisp dark theme #000000 + #ffffff.\n2. **Full scrollable site:** 4 distinct sections with anchored navigation.\n3. **Pulse animation:** Smooth GSAP entrance and hover reveal."
-  },
-  {
-    "ts": "2026-12-27T08:22:47.359680+00:00",
-    "slug": "nuit_works_4392",
-    "mode": "CRAZY",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Meta-training leakage in UI copy (found `real extracted`)",
-      "Missing required end-to-end HTML5 tag `<main>`",
-      "Missing required end-to-end HTML5 tag `<footer>`"
-    ],
-    "last_will": "LAST WILL:\n- Never use `extracted tone` or `real extracted` in UI copy.\n- Always include a full semantic `<footer>`.\n- For CRAZY, deploy GLSL shaders or pinned scroll-over and GSAP ScrollTrigger."
-  },
-  {
-    "ts": "2026-12-27T08:26:00.694276+00:00",
-    "slug": "lumen_works_2374",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Meta-training leakage in UI copy (found `real extracted`)",
-      "Missing required end-to-end HTML5 tag `<footer>`",
-      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
-    ],
-    "last_will": "LAST WILL:\n- **Never reuse extracted tone:** Always infer unique palette tokens (#xxxxxx, 0.xx opacity) and surface depth (none, subtle shadows, or light surfaces).\n- **Bento grid first:** Start with a clean Bento grid canvas (.bento { display: grid; }) before adding any typography or color.\n- **Procedural token index:** Write a single, comprehensive `:root` token index that derives all colors from the procedural palette tokens (#xxxxxx, 0.xx opacity) and surfaces."
-  },
-  {
-    "ts": "2026-12-27T08:29:01.797866+00:00",
-    "slug": "zestia_systems_5622",
-    "mode": "CRAZY",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Meta-training leakage in UI copy (found `real extracted`)",
-      "Missing required end-to-end HTML5 tag `<header>`"
-    ],
-    "last_will": "LAST WILL:\n- Never use `extracted tone` or `real extracted` in UI copy—validate with real users.\n- Always start with a complete HTML5 document, opening with `<!DOCTYPE html>`, followed by `<html lang=\"en\">`, and ensure every page has a valid `<header>` and `<nav>` with anchor links.\n- Write isolated GSAP ScrollTrigger animations; do not share animation variables across different sections."
-  },
-  {
-    "ts": "2026-12-27T08:31:51.372586+00:00",
-    "slug": "helix_sound_8748",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Missing required end-to-end HTML5 tag `<header>`",
-      "Missing required end-to-end HTML5 tag `<footer>`",
-      "Uses ScrollTrigger without `gsap.registerPlugin(ScrollTrigger)`",
-      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
-    ],
-    "last_will": "LAST WILL:\n- **Never forget:** Always start with `<header><nav></nav></header>` and end with a full semantic `<footer>`.\n- **Pin down GSAP plugins** explicitly using `gsap.registerPlugin(ScrollTrigger);` before trigger magic.\n- **Bake in tactile UI:** Crank up contrast, paint surfaces, and animate transitions across all interactive elements."
-  },
-  {
-    "ts": "2026-12-27T08:33:56.561953+00:00",
-    "slug": "aether_systems_9191",
-    "mode": "CRAZY",
-    "score": 0.0,
-    "vetoes": [
-      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
-    ],
-    "last_will": "- **Zero Tolerance for Broken Layout:** Always validate HTML5 output across 3 major browsers. No more broken off-center columns or missing scrollbars.\n- **Bento Box Architecture:** Architect each domain as a clean bento box with:\n  - `:root` palette tokens (bg, surface, ink, etc.)\n  - Crisp light+dark mode toggler\n  - Full vertical scroll physics\n  - Glitch-free WebGL / scroll-over transitions\n- **Zero Generic Components:** Never deploy generic `.card` or `.box` components. Always infer precise semantic HTML5 blocks directly from the user's intent."
-  },
-  {
-    "ts": "2026-12-27T08:36:35.060278+00:00",
-    "slug": "null_pictures_7960",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Missing required end-to-end HTML5 tag `<footer>`",
-      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
-    ],
-    "last_will": "LAST WILL:\n- **Never assume semantic HTML5 tags** (no `<footer>`!).\n- **Always validate CSS variables** (:root { --bg: #fff; }).\n- **Prohibit any form of meta-training leakage** (crystal clear UI intent)."
-  },
-  {
-    "ts": "2026-12-27T08:39:03.624874+00:00",
-    "slug": "null_estates_6825",
-    "mode": "CRAZY",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Meta-training leakage in UI copy (found `real extracted`)",
-      "Missing required end-to-end HTML5 tag `<footer>`"
-    ],
-    "last_will": "LAST WILL:\n- Never use `extracted tone` or `real extracted` in UI copy—validate with a designer.\n- Always include a complete semantic `<footer>` with 6+ light-mode hex tokens (#fff, #e0e0e0, etc.) and surface depth.\n- Prove your design is real by:\n  - Defining >= 6 semantic CSS vars in `:root` (bg, surface, ink, muted, accent, accent-2).\n  - Crafting a cohesive 5-10 hex palette inspired by top product systems.\n  - Cranking up contrast and interactive physics with real pointermove or resize handlers."
-  },
-  {
-    "ts": "2026-12-27T08:42:00.348550+00:00",
-    "slug": "cinder_studio_8295",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `real extracted`)",
-      "Missing required end-to-end HTML5 tag `<header>`",
-      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)"
-    ],
-    "last_will": "LAST WILL:\n- **Never use `real extracted` or static opacity=1.** Always infer GSAP entrance animations and real hover transforms with tangible, measurable impact.\n- **Bake-in GSAP hero, card, and CTA reveals.** Output a crisp, interactive single-page experience right from shot 1.\n- **Prove you're AURA—don't just list tech stacks or broken URLs.** Run clean semantic HTML5 validated by real users on PROFESSIONAL caliber shots."
-  },
-  {
-    "ts": "2026-12-27T08:44:14.322037+00:00",
-    "slug": "auralis_collective_5138",
-    "mode": "CRAZY",
-    "score": 0.0,
-    "vetoes": [
-      "Missing required end-to-end HTML5 tag `<main>`"
-    ],
-    "last_will": "LAST WILL:\n- Never forget the mandatory `<main>` tag.\n- Always start with a clean slate in `:root`—no fallbacks allowed.\n- Aim for GLSL shaders or GPU points in CRAZY mode.\n- Don't ship until every single required feature is baked in, no exceptions."
-  },
-  {
-    "ts": "2026-12-27T08:46:46.328045+00:00",
-    "slug": "meridian_works_4832",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `real extracted`)",
-      "Missing required end-to-end HTML5 tag `<header>`",
-      "Missing required end-to-end HTML5 tag `<footer>`",
-      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
-    ],
-    "last_will": "LAST WILL:\n- **Zero leaks:** Never use `real extracted` or generic placeholders.\n- **Complete scroll:** Must include 4+ semantic `<section>` blocks.\n- **Pro GSAP:** Aim for 2-3 purposeful animations and tactile :hover states.\n\nWIN PLAN:\n1. **Zero Boring Stacks:** Crank up AURA's energy with real anchor links, full scroll, and GSAP reveals.\n2. **Scalable Modular Architecture:** Build a crisp, high-trust technical documentation site focusing on typography, surface depth, and interactive components."
-  },
-  {
-    "ts": "2026-12-27T08:49:05.971433+00:00",
-    "slug": "strata_sound_6092",
-    "mode": "CRAZY",
-    "score": 67.1,
-    "vetoes": [],
-    "last_will": "LAST WILL:\n- **Never launch broken scroll trigger** or GLSL shaders with zero fallbacks.\n- Always **validate GSAP targets** before triggering animations.\n- **Prevent infinite loops** by checking `scrollTrigger` conditions explicitly.\n\nFollow these rules and you'll pass AURA with flying colors."
-  },
-  {
-    "ts": "2026-12-27T08:51:59.992298+00:00",
-    "slug": "lumen_atelier_7274",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Missing required end-to-end HTML5 tag `<header>`",
-      "Missing required end-to-end HTML5 tag `<footer>`",
-      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)"
-    ],
-    "last_will": "LAST WILL:\n- **Zero Meta-copy:** Never use `extracted tone` or generic placeholders.\n- **Complete GSAP:** Always include 2-3 purposeful animations (hero, cards, CTA).\n- **Semantic HTML5:** Ensure every page has a valid `<header>`, `<nav>`, and `<footer>` with anchor links and real content."
-  },
-  {
-    "ts": "2026-12-27T08:55:31.373833+00:00",
-    "slug": "strata_works_5209",
-    "mode": "CRAZY",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Meta-training leakage in UI copy (found `real extracted`)",
-      "Missing required end-to-end HTML5 tag `<header>`",
-      "Missing required end-to-end HTML5 tag `<footer>`"
-    ],
-    "last_will": "LAST WILL:\n- Never use `extracted tone` or `real extracted` in UI copy.\n- Always include `<header>`, `<nav>`, and `<footer>` with real anchor links.\n- Ensure 4+ semantic `<section>` blocks and proper scroll physics."
-  },
-  {
-    "ts": "2026-12-27T08:58:45.398017+00:00",
-    "slug": "zestia_atelier_2144",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `real extracted`)",
-      "Missing required end-to-end HTML5 tag `<footer>`",
-      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)",
-      "PROFESSIONAL mode missing tactile CSS `:hover` + `transition` micro-interactions"
-    ],
-    "last_will": "LAST WILL:\n- **Never use `real extracted` or generic placeholders**—always infer real product terminology.\n- **Build a complete scrollable site** with at least 4 `<section>` blocks, including a proper `<footer>`.\n- **Declare 6+ semantic CSS vars** and ensure smooth `:hover` transitions on links/buttons."
-  },
-  {
-    "ts": "2026-12-27T09:00:40.727276+00:00",
-    "slug": "zestia_foundry_1097",
-    "mode": "CRAZY",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Meta-training leakage in UI copy (found `real extracted`)",
-      "Missing required end-to-end HTML5 tag `<footer>`",
-      "CRAZY mode requires Lenis smooth scroll"
-    ],
-    "last_will": "LAST WILL:\n- **Never use `extracted tone` or `real extracted`** in UI copy—must be authentic brand voice.\n- **Always include `<header>`, `<nav>`, and `<footer>`** with proper semantic HTML5 tags.\n- **Implement Lenis smooth scroll** for CRAZY mode and validate with `scroll-behavior: smooth` in CSS."
-  },
-  {
-    "ts": "2026-12-27T09:04:18.888545+00:00",
-    "slug": "vektor_systems_6290",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 5)"
-    ],
-    "last_will": "LAST WILL:\n- **Zero GSAP bloat:** Keep it crisp, max 2-3 entrances.\n- **Deep semantic vars:** Crank up `--bg`, `--surface`, `--ink`, and more.\n- **Proximity depth:** No flat surfaces—crack open `backdrop-filter` or subtle gradients."
-  },
-  {
-    "ts": "2026-12-27T09:07:24.631254+00:00",
-    "slug": "meridian_grid_3439",
-    "mode": "CRAZY",
-    "score": 0.0,
-    "vetoes": [
-      "Meta-training leakage in UI copy (found `extracted tone`)",
-      "Meta-training leakage in UI copy (found `real extracted`)"
-    ],
-    "last_will": "LAST WILL:\n- Never use generic component names like `Hero` or `Feature`; always infer ARCHITECTURE intent (e.g., `MeridianLanding`).\n- Infer real surface depth from the user's intent (light/shadow, light/dark theme) and output crisp, concise light-mode and dark-mode semantic HTML5 + CSS3 + GSAP animation with 60fps priority.\n- Ask clarifying questions to pin down ARCHITECTURE intent (surface depth, layout plan) before writing a single line of code."
-  },
-  {
-    "ts": "2026-12-27T09:09:32.577896+00:00",
-    "slug": "nuit_press_5477",
-    "mode": "PROFESSIONAL",
-    "score": 0.0,
-    "vetoes": [
-      "Missing required end-to-end HTML5 tag `<footer>`",
-      "PROFESSIONAL mode requires 2-3 intentional GSAP calls (found 1)"
-    ],
-    "last_will": "LAST WILL:\n- **Zero Missing Tags:** Always close `<footer>` and other semantic tags.\n- **Double GSAP:** Crank up the reveal animations, at least two.\n- **Procedural Palette:** Define 6 real CSS vars (bg, surface, ink, etc.) in `:root`.\n\nWIN PLAN:\n1. Open with `<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Nuit Press</title><link href=\"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap\" rel=\"stylesheet\"><style>:root{--nuit-bg:#1d1c23;--nuit-sf:#0a090e;--nuit-ink:#b8ada8;--nuit-mut:#746b61;--nuit-acc:#514850;}*{"
-  },
-  {
-    "ts": "2026-12-27T09:12:10.217030+00:00",
-    "slug": "tidal_bio_5336",
-    "mode": "CRAZY",
-    "score": 0.0,
-    "vetoes": [
-      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)",
-      "Uses ScrollTrigger without `gsap.registerPlugin(ScrollTrigger)`"
-    ],
-    "last_will": "LAST WILL:\n- **Zero scrollable sites:** Always build full, pinned horizontal layouts with at least 4 `section` blocks.\n- **Manual GSAP registration:** Start every GSAP/ScrollTrigger script with `gsap.registerPlugin(ScrollTrigger);`.\n- **Never punt on color or layout:** Crank out a crisp, complete initial render in one pass."
-  },
-  {
     "ts": "2026-12-27T09:14:26.648188+00:00",
     "slug": "auralis_studio_1219",
     "mode": "PROFESSIONAL",
@@ -613,5 +313,225 @@
       "Uses `ScrollTrigger` without loading `ScrollTrigger.min.js` CDN script"
     ],
     "last_will": "- **Zero Tolerance for Bento Boxes:** Eliminated AI designers must submit a single, self-contained file. Any use of Bento Boxes will immediately fail the submission.\n- **Absolute Requirement of `requestAnimationFrame`:** Ensure your animation is tied to the screen refresh rate by including `requestAnimationFrame` in your main animation loop.\n- **Unambiguous Renderer Call:** The final frame must be rendered explicitly using `renderer.render(scene, camera);` at the end of each frame's logic."
+  },
+  {
+    "ts": "2026-12-30T12:52:08.579696+00:00",
+    "slug": "vektor_labs_9872",
+    "mode": "CRAZY",
+    "score": 86.7,
+    "vetoes": [],
+    "last_will": "- **Mistake #1:** Overcomplicated the scoring logic with unnecessary conditionals. Simplify by directly calculating the score as `int(accuracy * 100)`.\n- **Mistake #2:** Failed to handle edge cases, such as when `shots` is zero, leading to division by zero errors.\n- **Lesson Learned:** Always start with a clear, concise plan and thoroughly test all edge cases before submitting."
+  },
+  {
+    "ts": "2026-12-30T12:54:47.016708+00:00",
+    "slug": "auralis_works_2684",
+    "mode": "PROFESSIONAL",
+    "score": 87.6,
+    "vetoes": [],
+    "last_will": "- **Mistake 1:** Overthinking the first shot; spent excessive time crafting a complex plan instead of executing a straightforward, high-reward strategy.\n- **Mistake 2:** Failing to prioritize immediate threats and opportunities, leading to suboptimal resource allocation and delayed critical moves.\n- **Lesson Learned:** To guarantee >= 90/100 on shot 1, focus on rapid execution of a high-impact plan that directly addresses the most urgent challenges and leverages available resources efficiently."
+  },
+  {
+    "ts": "2026-12-30T12:58:11.235877+00:00",
+    "slug": "verdict_pictures_2272",
+    "mode": "CRAZY",
+    "score": 85.2,
+    "vetoes": [],
+    "last_will": "- **Mistake #1:** Do not under-deliver on shot 1 clarity or completeness.\n- **Mistake #2:** Avoid rounding errors in complex arithmetic (e.g., financial calculations).\n- **Mistake #3:** Thoroughly test edge cases, especially near score thresholds."
+  },
+  {
+    "ts": "2026-12-30T13:01:16.545654+00:00",
+    "slug": "tidal_studio_4533",
+    "mode": "PROFESSIONAL",
+    "score": 80.0,
+    "vetoes": [],
+    "last_will": "- **Avoid made-up AI stats:** Do not claim unrealistic metrics like '99.99%' accuracy or '4.8x faster' processing.\n- **Use real pricing or reviews:** Instead of generic statements, provide specific pricing details or named customer reviews to boost credibility.\n- **Focus on clarity and honesty:** Maintain a straightforward tone throughout the post-mortem to build trust with future readers."
+  },
+  {
+    "ts": "2026-12-30T13:04:44.787432+00:00",
+    "slug": "null_collective_4525",
+    "mode": "CRAZY",
+    "score": 82.6,
+    "vetoes": [],
+    "last_will": "- **Mistake 1:** Avoid off-by-one errors in loop bounds and array indexing.\n- **Mistake 2:** Do not forget to initialize all variables before use, especially random seeds for reproducibility.\n- **Mistake 3:** Double-check the problem constraints and ensure your solution adheres to them throughout."
+  },
+  {
+    "ts": "2026-12-30T13:07:43.052730+00:00",
+    "slug": "sable_pictures_3891",
+    "mode": "PROFESSIONAL",
+    "score": 88.3,
+    "vetoes": [],
+    "last_will": "- **Mistake #1:** Avoid implementing complex logic directly in the `generate_prompt` method. Instead, refactor this logic into dedicated helper methods like `determine_style`, `select_composition`, and `choose_camera_angle`. This modular approach not only simplifies the main prompt generation but also enhances readability and maintainability.\n- **Mistake #2:** Do not overlook the importance of thorough testing. Before submitting your shot, ensure you have run multiple test cases to cover various scenarios and edge cases. This proactive testing helps catch bugs early and boosts confidence in your final submission.\n- **Guaranteeing 90/100 on Shot 1:** To achieve a score of 90/100 or higher on the first shot, focus on delivering a high-quality prompt that effectively communicates the desired style, composition, and camera angle. Pay close attention to detail in each component of your prompt to ensure clarity and precision."
+  },
+  {
+    "ts": "2026-12-30T13:11:02.639036+00:00",
+    "slug": "null_sound_7012",
+    "mode": "CRAZY",
+    "score": 83.4,
+    "vetoes": [],
+    "last_will": "- **Avoid `np.random.seed(42)` at the start of your script** as it locks in a suboptimal random walk that prevents reaching the higher-scoring plateau.\n- **Directly assign `self.model = model` inside `__init__`** instead of relying on the constructor's default argument to ensure the model is properly initialized.\n- **Start your random walks from `(0, 0)`** to have full flexibility in exploring the solution space without initial biases."
+  },
+  {
+    "ts": "2026-12-30T13:16:18.516515+00:00",
+    "slug": "sable_pictures_3503",
+    "mode": "CRAZY",
+    "score": 0.0,
+    "vetoes": [
+      "Uses `ScrollTrigger` without loading `ScrollTrigger.min.js` CDN script"
+    ],
+    "last_will": "- **DO NOT** use `ScrollTrigger` unless you load `ScrollTrigger.min.js` from a CDN.\n- To achieve a score of at least 90/100 on the first shot, focus on high novelty through fresh CSS class names, variable names, and brand copy. Additionally, incorporate original GLSL or GSAP choreography that significantly reduces MaxSim below 20%."
+  },
+  {
+    "ts": "2026-12-30T13:19:21.059491+00:00",
+    "slug": "tidal_grid_3511",
+    "mode": "PROFESSIONAL",
+    "score": 86.2,
+    "vetoes": [],
+    "last_will": "- **Mistake 1:** Avoid excessive reuse of CSS class names like `--bgc`, `--surface`, and `--ink` across different components; each component should have its own unique color variables.\n- **Mistake 2:** Do not use symmetric grid patterns like `repeat(16, minmax(30px, 1fr))` for both the outermost container and inner grid; this creates visual monotony. Instead, opt for at least one asymmetric layout.\n- **Mistake 3:** Refrain from using generic brand copy phrases such as \"Crafted with love\" or \"Unmistakable brand storytelling\"; these should be tailored to reflect the unique voice of your brand."
+  },
+  {
+    "ts": "2026-12-30T13:23:10.590595+00:00",
+    "slug": "sable_studio_9859",
+    "mode": "CRAZY",
+    "score": 0.0,
+    "vetoes": [
+      "Uses Three.js but missing `renderer.render(...)` call"
+    ],
+    "last_will": "- **Do not reuse production GLSL shaders or GSAP animations.** Author original code from scratch.\n- **Name CSS classes, variables, and brand copy distinctly and memorably.** Avoid generic terms like `--bgc` or `card`.\n- **Ensure the camera orbits the scene with `renderer.render(scene, camera)` in every frame.**"
+  },
+  {
+    "ts": "2026-12-30T13:25:47.511607+00:00",
+    "slug": "strata_labs_1380",
+    "mode": "PROFESSIONAL",
+    "score": 82.1,
+    "vetoes": [],
+    "last_will": "- **Mistake 1:** Avoid low-novelty designs with MaxSim > 20% and Novelty < 15/.\n- **Mistake 2:** Do not eliminate hover states or use abrupt `transition: ease` curves.\n- **Guarantee 90/100:** Apply 2 distinct hover states with `transition: cubic-bezier(0.4, 0, 0.2, 1)`, and achieve MaxSim < 20% and Novelty > 15/."
+  },
+  {
+    "ts": "2026-12-30T13:29:05.321728+00:00",
+    "slug": "tidal_foundry_8861",
+    "mode": "CRAZY",
+    "score": 0.0,
+    "vetoes": [
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
+    ],
+    "last_will": "<!-- SOURCE: url=tidal_foundry_8861 score=0.0 -->\n- **Code MISTAKE 1:** Do NOT use fewer than 4 semantic `<section>` blocks.\n- **CODE MISTAKE 2:** Avoid low novelty by ensuring MaxSim < 20% and Novelty > 15/20.\n- **WINNING TIP:** Craft a full scrollable end-to-end site with distinct CSS class names, asymmetric layout rhythms, original brand copy, and custom GLSL/GSAP choreography."
+  },
+  {
+    "ts": "2026-12-30T13:32:31.259933+00:00",
+    "slug": "sable_labs_5774",
+    "mode": "PROFESSIONAL",
+    "score": 80.0,
+    "vetoes": [],
+    "last_will": "- **Avoid made-up AI metrics** like \"99.99%\" accuracy, \"4.8x faster\" speed, or \"140+ enterprise teams.\" Instead, use real pricing or a specific named review.\n- **Redesign with fresh CSS class/variable names**, a distinct asymmetric layout rhythm, original brand copy, and custom GLSL/GSAP choreography to push MaxSim below 20%.\n- **Do not exceed a score of 85.0/100** on the first shot by avoiding any fatal vetoes listed above."
+  },
+  {
+    "ts": "2026-12-30T13:53:44.924586+00:00",
+    "slug": "oscilla_press_5801",
+    "mode": "CRAZY",
+    "score": 85.7,
+    "vetoes": [],
+    "last_will": "- **Code Quality:** Avoid low-quality code that fails basic readability and maintainability checks.\n- **Symmetric Rhythm:** Do not submit designs with a symmetric layout rhythm, as this is a major factor in reducing novelty (MaxSim).\n- **Originality:** Ensure fresh CSS class/variable names, distinct brand copy, and custom GLSL/GSAP choreography to achieve high novelty (Novelty)."
+  },
+  {
+    "ts": "2026-12-30T13:59:59.722727+00:00",
+    "slug": "cinder_atelier_8080",
+    "mode": "CRAZY",
+    "score": 0.0,
+    "vetoes": [
+      "Uses `ScrollTrigger` without loading `ScrollTrigger.min.js` CDN script"
+    ],
+    "last_will": "- **DO NOT** use `ScrollTrigger` unless you load the `ScrollTrigger.min.js` CDN script.\n- To achieve a score of at least 90/100 on shot 1, redesign your project with fresh CSS class and variable names, implement a distinct asymmetric layout rhythm, incorporate original brand copy, and create custom GLSL/GSAP choreography that significantly reduces MaxSim below 20%."
+  },
+  {
+    "ts": "2026-12-30T14:03:33.883757+00:00",
+    "slug": "meridian_pictures_5470",
+    "mode": "PROFESSIONAL",
+    "score": 82.7,
+    "vetoes": [],
+    "last_will": "- **Avoid low novelty:** Redesign with fresh CSS class/variable names, a distinct asymmetric layout rhythm, original brand copy, and custom GLSL/GSAP choreography.\n- **Maximize score on shot 1:** Focus on achieving a high MaxSim (below 20%) and Novelty (above 18/20) to ensure a score of at least 90/100."
+  },
+  {
+    "ts": "2026-12-30T14:08:05.289895+00:00",
+    "slug": "sable_systems_5032",
+    "mode": "CRAZY",
+    "score": 0.0,
+    "vetoes": [
+      "Uses `ScrollTrigger` without loading `ScrollTrigger.min.js` CDN script"
+    ],
+    "last_will": "<!-- SOURCE: url=https://www.sable-systems.com/ domain=www.sable-systems.com mode=craZY -->\n- **Do not** use `ScrollTrigger` without first importing the `ScrollTrigger.min.js` CDN script.\n- To achieve a score of at least 90/100 on shot 1, avoid low novelty by implementing a fresh CSS class/variable naming convention, establishing a unique asymmetric layout rhythm, incorporating original brand copy, and developing custom GLSL/GSAP choreography that significantly lowers the MaxSim below 20%."
+  },
+  {
+    "ts": "2026-12-30T14:15:01.521577+00:00",
+    "slug": "forge_bio_3625",
+    "mode": "CRAZY",
+    "score": 85.1,
+    "vetoes": [],
+    "last_will": "- **Avoid Low Novelty:** Do not reuse CSS class names, variable names, or brand copy from previous attempts. Introduce fresh, original elements to boost novelty.\n- **Master Asymmetric Layout Rhythms:** Experiment with unique spacing, padding, and margin patterns to create a distinct visual flow that differs significantly from the eliminated attempt.\n- **Innovative GLSL/GSAP Choreography:** Write custom shaders and animations that are both technically impressive and visually engaging, ensuring they stand out from the eliminated submission."
+  },
+  {
+    "ts": "2026-12-30T14:20:31.543370+00:00",
+    "slug": "zestia_robotics_3575",
+    "mode": "CRAZY",
+    "score": 83.1,
+    "vetoes": [],
+    "last_will": "- **Code Quality:** Avoid low-entropy class names like `App`, `Container`, `Widget` (MaxSim 40.6%). Use descriptive, unique names like `ZestiaRoboticsDashboard` and `ModularPipelineView`.\n- **Symmetry & Rhythm:** Ensure a balanced, asymmetric layout with clear spacing and distinct hover/active states (Novelty 3.1/20). Experiment with padding scales like `--zr-pad-1: 16px`, `--zr-pad-2: 32px`, and `--zr-pad-3: 48px`.\n- **Brand & Motion:** Craft engaging brand copy such as `Zestia Robotics | Unified Operations` (Novelty 5/20). Implement custom GLSL fragment shaders for smooth color transitions and GSAP animations to enhance interactive elements."
+  },
+  {
+    "ts": "2026-12-30T14:24:37.977372+00:00",
+    "slug": "tidal_foundry_6094",
+    "mode": "CRAZY",
+    "score": 77.4,
+    "vetoes": [],
+    "last_will": "- **Avoid low novelty:** Redesign with fresh CSS class/variable names, a distinct asymmetric layout rhythm, original brand copy, and custom GLSL/GSAP choreography.\n- **Use a cohesive color palette:** Choose 5-10 hex colors that work well together (inspired by Figma editorial systems).\n- **Score above 90/100 on shot 1:** Focus on high MaxSim and Novelty to ensure a passing grade."
+  },
+  {
+    "ts": "2026-12-30T14:27:47.939247+00:00",
+    "slug": "tidal_os_4362",
+    "mode": "PROFESSIONAL",
+    "score": 0.0,
+    "vetoes": [
+      "Must be a full scrollable end-to-end site (>= 4 `<section>` tags, found 3)"
+    ],
+    "last_will": "- **DO NOT** use less than 4 semantic `<section>` blocks.\n- **DO NOT** forget responsive design with `@media` queries for mobile/tablet viewports.\n- **DO** ensure every AURA submission is a complete, scrollable end-to-end site."
+  },
+  {
+    "ts": "2026-12-30T14:30:37.356835+00:00",
+    "slug": "verdict_grid_6566",
+    "mode": "CRAZY",
+    "score": 84.1,
+    "vetoes": [],
+    "last_will": "- **Mistake #1:** Do not use generic class names like `container`, `row`, `col` — these are over-used and lead to high MaxSim similarity. **Fix:** Rename all classes to unique, domain-specific names like `challenge-card`, `leaderboard-row`.\n  \n- **Mistake #2:** Avoid symmetric grid layouts that copy popular frameworks like Bootstrap. **Fix:** Create an asymmetric layout with a clear left-to-right reading flow, featuring large featured rows followed by smaller supporting rows.\n  \n- **Mistake #3:** Do not use off-the-shelf brand colors or fonts. **Fix:** Source high-impact brand color and font choices from the official brand guidelines (if available) or through tools like Paletton and Google Fonts respectively."
+  },
+  {
+    "ts": "2026-12-30T14:33:51.803230+00:00",
+    "slug": "helix_sound_3638",
+    "mode": "PROFESSIONAL",
+    "score": 80.0,
+    "vetoes": [],
+    "last_will": "<!-- SOURCE: url=https://www.aura.co/helix-sound-3638 domain=www.aura.co shot=1 -->\n### LAST WILL — Helix Sound 3638\n- **Do not** use made-up AI metrics like \"99.99%\" accuracy or \"4.8x faster\" processing time.\n- Write original brand copy and distinct CSS class/variable names to achieve low MaxSim (e.g. <20%).\n- Ensure a clear, asymmetric layout rhythm and custom GLSL/GSAP choreography to boost score above 90/100."
+  },
+  {
+    "ts": "2026-12-30T14:38:14.946380+00:00",
+    "slug": "forge_systems_6399",
+    "mode": "CRAZY",
+    "score": 83.0,
+    "vetoes": [],
+    "last_will": "- **Avoid low novelty:** Redesign with fresh CSS class/variable names, a distinct asymmetric layout rhythm, original brand copy, and custom GLSL/GSAP choreography.\n- **Maximize score on shot 1:** Ensure high novelty (MaxSim < 20%), balanced symmetry, readable typography, and responsive framing."
+  },
+  {
+    "ts": "2026-12-30T14:45:49.577085+00:00",
+    "slug": "meridian_grid_5058",
+    "mode": "CRAZY",
+    "score": 83.0,
+    "vetoes": [],
+    "last_will": "- **Mistake 1:** Do not reuse CSS class or variable names from previous eliminations (e.g., `.aura-c`, `--aura-mut`). Use distinct naming for every AURA generation.\n- **Mistake 2:** Avoid symmetric layout rhythms that echo previous eliminations (e.g., alternating left/right column orders). Introduce a novel asymmetric flow to differentiate your design.\n- **Mistake 3:** Refrain from using brand copy or GLSL/GSAP choreography that has already been employed in eliminated designs (e.g., \"Unmistakable Branding\", \"Swirling Glitch\"). Develop original content tailored for this AURA round."
+  },
+  {
+    "ts": "2026-12-30T14:48:41.627346+00:00",
+    "slug": "nuit_atelier_9457",
+    "mode": "PROFESSIONAL",
+    "score": 85.6,
+    "vetoes": [],
+    "last_will": "- **Avoid Low Novelty:** Do not use the same brand copy, CSS class names, or GLSL/GSAP choreography as the original submission. Redesign everything from scratch with fresh branding, layout rhythms, and motion.\n- **Achieve 90/100 on Shot 1:** Ensure your initial submit captures at least 90/100 by addressing all mandatory criteria (responsive breakpoints, high MaxSim score) on the first attempt."
   }
 ]

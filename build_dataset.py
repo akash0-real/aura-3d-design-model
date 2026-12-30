@@ -20,6 +20,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+from templates_v7 import render_crazy_v7, render_professional_v7
+
 SYSTEM_PROMPT = (
     "You are AURA, a specialized Web Design & Creative Technology model trained on award-winning websites and Figma color systems across TWO strict modes:\n"
     "- **PROFESSIONAL**: Product companies, SaaS, agencies. End-to-end semantic HTML5 (<header>, <nav>, >=4 <section>s, <footer>), "
@@ -616,13 +618,13 @@ def make_dynamic_prompt(site: dict, variant: int) -> str:
 def build_record(site: dict, variant: int) -> dict:
     mode = site["mode"]
     t = site["tokens"]
-    html = render_professional_html(site, variant) if mode == "PROFESSIONAL" else render_crazy_html(site, variant)
+    html = render_professional_v7(site, variant) if mode == "PROFESSIONAL" else render_crazy_v7(site, variant)
     response = (
         f"<!-- SOURCE: url={site['url']} domain={site['domain']} mode={mode} -->\n"
         f"### Art Direction — {site['title']}\n"
         f"- **Mode:** `{mode}` ({t['mode_tone']} theme)\n"
         f"- **Palette:** `--bg: {t['bg']}`, `--surface: {t['surface']}`, `--ink: {t['ink']}`, `--accent: {t['accent']}`, `--accent-2: {t['accent_2']}`\n"
-        f"- **End-to-End Scope:** Header + Nav + 4 Semantic Sections + Footer\n\n"
+        f"- **End-to-End Scope:** Sticky Header (3 nav links) + Full-Viewport Hero + Interactive Showcase + Asymmetric Story + Upfront Pricing + Named Reviews + Multi-Column Footer\n\n"
         f"```html\n{html}\n```"
     )
     return {
@@ -635,22 +637,30 @@ def build_record(site: dict, variant: int) -> dict:
 
 
 def main() -> None:
+    import argparse
+    parser = argparse.ArgumentParser(description="Build AURA v7 full-scroll multi-section dataset")
+    parser.add_argument("--from-cache", action="store_true", help="Reuse cached data/site_dna.json instead of re-scraping URLs")
+    args = parser.parse_args()
+
     root = Path(__file__).resolve().parent
     data_dir = root / "data"
     urls = json.loads((root / "urls.json").read_text(encoding="utf-8"))
     figma_palettes = json.loads((data_dir / "figma_palettes.json").read_text(encoding="utf-8"))
 
-    scraped = []
-    with ThreadPoolExecutor(max_workers=10) as pool:
-        futs = {pool.submit(scrape_site, e, figma_palettes): e["slug"] for e in urls}
-        for fut in as_completed(futs):
-            res = fut.result()
-            if res:
-                scraped.append(res)
-
-    order = {e["slug"]: i for i, e in enumerate(urls)}
-    scraped.sort(key=lambda r: order.get(r["slug"], 999))
-    (data_dir / "site_dna.json").write_text(json.dumps(scraped, indent=2, ensure_ascii=False), encoding="utf-8")
+    dna_path = data_dir / "site_dna.json"
+    if args.from_cache and dna_path.exists():
+        scraped = json.loads(dna_path.read_text(encoding="utf-8"))
+    else:
+        scraped = []
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            futs = {pool.submit(scrape_site, e, figma_palettes): e["slug"] for e in urls}
+            for fut in as_completed(futs):
+                res = fut.result()
+                if res:
+                    scraped.append(res)
+        order = {e["slug"]: i for i, e in enumerate(urls)}
+        scraped.sort(key=lambda r: order.get(r["slug"], 999))
+        dna_path.write_text(json.dumps(scraped, indent=2, ensure_ascii=False), encoding="utf-8")
 
     pro_sites = [s for s in scraped if s["mode"] == "PROFESSIONAL"]
     crazy_sites = [s for s in scraped if s["mode"] == "CRAZY"]
@@ -661,17 +671,12 @@ def main() -> None:
     with (data_dir / "train.jsonl").open("w", encoding="utf-8") as f:
         for i, s in enumerate(train_sites):
             f.write(json.dumps(build_record(s, i), ensure_ascii=False) + "\n")
-        self_learned = data_dir / "self_learned.jsonl"
-        if self_learned.exists():
-            for line in self_learned.read_text(encoding="utf-8").splitlines():
-                if line.strip():
-                    f.write(line.strip() + "\n")
 
     with (data_dir / "val.jsonl").open("w", encoding="utf-8") as f:
         for i, s in enumerate(val_sites):
             f.write(json.dumps(build_record(s, i + 1), ensure_ascii=False) + "\n")
 
-    print(f"Built v5 end-to-end dataset ({len(scraped)}/{len(urls)} live websites + {len(figma_palettes)} Figma palettes):")
+    print(f"Built v7 full-scroll multi-section dataset ({len(scraped)}/{len(urls)} sites + {len(figma_palettes)} Figma palettes):")
     print(f"  -> data/train.jsonl ({len(train_sites)} unique sites)")
     print(f"  -> data/val.jsonl   ({len(val_sites)} unique held-out sites)")
 

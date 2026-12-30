@@ -209,6 +209,16 @@ def validate_html_candidate(html: str, mode: str, full_reply: str = "") -> list[
         errors.append("`gsap.to(..., { opacity: 0 })` hides content permanently (use `gsap.from(..., { opacity: 0 })` instead)")
 
     # Layout killers & invalid CSS
+    css_blocks_raw = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", html, re.S | re.I))
+    if css_blocks_raw.count("{") != css_blocks_raw.count("}"):
+        errors.append(f"Unbalanced CSS braces (`{{`={css_blocks_raw.count('{')} vs `}}`={css_blocks_raw.count('}')})")
+    if len(html) < 5800:
+        errors.append(f"Too shallow / 1-scroll toy page ({len(html)} chars < 5800 minimum for a full multi-section website)")
+    m_main_cls = re.search(r'<main[^>]+class\s*=\s*["\']([^"\']+)["\']', html_no_script, re.I)
+    if m_main_cls:
+        for cls in m_main_cls.group(1).split():
+            if re.search(rf"\.{re.escape(cls)}\s*\{{[^}}]*grid-template-columns\s*:\s*repeat\(\s*(?:12|16)\b", css_blocks_raw, re.I):
+                errors.append(f"Layout collapse bug: `<main class=\"{cls}\">` puts all sections into a multi-column horizontal grid instead of stacking full-width vertical bands")
     if re.search(r"justify-content\s*:[^;]+;\s*space-between\s*;", html, re.I):
         errors.append("Invalid CSS syntax (`space-between;` missing property name)")
     if re.search(r"\b(?:main|footer)\s*\{[^}]*position\s*:\s*fixed\b", html, re.I):

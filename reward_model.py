@@ -154,6 +154,11 @@ def score_candidate(
         novelty = 0.0
     else:
         novelty = round(20.0 * max(0.0, 1.0 - (max_sim / MAX_JACCARD)), 1)
+        if max_sim >= 0.22:
+            feedback.append(
+                f"Low novelty (MaxSim {max_sim:.1%}, Novelty {novelty:.1f}/20). "
+                "Redesign with fresh CSS class/variable names, a distinct asymmetric layout rhythm, original brand copy, and custom GLSL/GSAP choreography to push MaxSim below 20%."
+            )
 
     # Anti-slop craft penalty for invented AI stats
     html_low = html.lower()

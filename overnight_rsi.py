@@ -152,13 +152,14 @@ def main() -> None:
             worst_reply, worst_rb = None, None
             passed = False
 
+            shot_temp = 0.68
             for shot in range(1, args.max_shots + 1):
                 try:
                     reply = call_lm_studio(
                         args.endpoint,
                         messages,
-                        temperature=0.58 if shot == 1 else 0.38,
-                        max_tokens=2800,
+                        temperature=shot_temp,
+                        max_tokens=4800,
                         model=args.model,
                     )
                 except Exception as exc:
@@ -187,15 +188,34 @@ def main() -> None:
                     break
 
                 critique = [f"- [VETO] {e}" for e in rb.veto_errors] + [f"- [BOOST] {f}" for f in rb.feedback]
-                messages.append({"role": "assistant", "content": reply})
-                messages.append({
-                    "role": "user",
-                    "content": (
-                        f"SHOT {shot} FAILED ({rb.summary()} — need >= {args.min_reward:.0f}/100, 0 vetoes). "
-                        "FINAL SHOT before elimination (-3 pts). Fix EVERY item below and output ONLY Art Direction + complete runnable ```html ... ```:\n"
+                if not rb.veto_errors:
+                    shot_temp = 0.84
+                    mode_hint = (
+                        "Keep it strictly PROFESSIONAL (NO Three.js/WebGL, 2-3 GSAP gsap.from() calls, tactile :hover + transition). "
+                        "Boldly redesign the asymmetric layout rhythm, CSS class/variable names, visual composition, and authentic brand copy from scratch."
+                        if mode == "PROFESSIONAL"
+                        else "Keep EVERY 3D/CRAZY technical requirement intact (<script type=\"importmap\">, <script type=\"module\"> import * as THREE from 'three', WebGLRenderer + renderer.render + requestAnimationFrame, Lenis, ScrollTrigger.min.js + gsap.registerPlugin(ScrollTrigger), pointermove/resize). "
+                        "Boldly redesign the layout rhythm, CSS class/variable names, GLSL shader math / THREE.Points geometry, and authentic brand copy from scratch."
+                    )
+                    retry_user = (
+                        f"{user_brief}\n\n"
+                        f"RETRY (previous attempt passed all technical gates at {rb.summary()} with 0 vetoes, but missed {args.min_reward:.0f}/100 due to template similarity). "
+                        f"{mode_hint}\nFix EVERY item below and output ONLY Art Direction + complete runnable ```html ... ```:\n"
                         + "\n".join(critique)
-                    ),
-                })
+                    )
+                else:
+                    shot_temp = 0.55
+                    retry_user = (
+                        f"{user_brief}\n\n"
+                        f"RETRY (previous attempt FAILED at {rb.summary()} — need >= {args.min_reward:.0f}/100, 0 vetoes). "
+                        "Start fresh, fix EVERY item below, and output ONLY Art Direction + complete runnable ```html ... ```:\n"
+                        + "\n".join(critique)
+                    )
+                # Fresh single-turn retry prevents 7B models from copying Shot 1 verbatim and doubles Shot 2 speed
+                messages = [
+                    {"role": "system", "content": SYSTEM_PROMPT + PURE_CODE_GUARD + graveyard_ctx},
+                    {"role": "user", "content": retry_user},
+                ]
 
             if passed and best_rb and best_reply:
                 points += 2
